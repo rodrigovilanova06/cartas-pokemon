@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.7';
+const VERSAO='2026-12-22.8';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -54,7 +54,8 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036
 const keepY=fn=>{const y=window.scrollY;fn();window.scrollTo(0,y)};
 
 /* ---------- sets e cartas ---------- */
-const getSet=id=>CAT.byId[id]||S.sets[id];
+/* um favorito guardado só tem o nome: sem catálogo ainda não dá para o usar */
+const getSet=id=>CAT.byId[id]||(S.sets[id]&&!S.sets[id].catalog?S.sets[id]:undefined);
 const allSets=()=>CAT.sets.concat(Object.values(S.sets).filter(s=>!s.catalog&&!CAT.byId[s.id]));
 let _cb=null;
 function cardsOf(id){
@@ -219,6 +220,12 @@ function mktRender(c){
 
 /* ---------- vistas ---------- */
 function render(){
+  try{desenhar()}catch(e){
+    console.error(e);
+    $('#app').innerHTML=`<h1>As minhas cartas</h1><div class="card2"><p><b>Algo correu mal neste ecrã</b><br><span class="note">As tuas cartas continuam guardadas neste aparelho. Não apagues a app. Podes guardar já uma cópia.</span></p><p class="note">${esc(String(e&&e.message||e).slice(0,160))} · versão ${VERSAO}</p><div class="btns"><button class="btn alt" data-act="exportJson">Guardar cópia</button><button class="btn" data-act="recarregar">Tentar de novo</button></div></div>`;
+  }
+}
+function desenhar(){
   _cb=null;
   const v=S.view==='set'?(S.from||'home'):S.view;
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',(b.dataset.v===v||(v==='history'&&b.dataset.v==='more'))?'page':'false'));
@@ -719,6 +726,7 @@ async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast
 
 /* ---------- ações ---------- */
 const A={
+  recarregar(){location.reload()},
   nav(t){S.view=S.from=t.dataset.v;if(S.view==='catalog')S.openSer=[];render();scrollTo(0,0)},
   openSet(t){Object.assign(S,{from:S.view==='catalog'?'catalog':'home',view:'set',setId:t.dataset.id,filter:'all',q:'',stab:'cards'});PK.setId=S.setId;render();scrollTo(0,0)},
   back(){S.view=S.from||'home';render();scrollTo(0,0)},
