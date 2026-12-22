@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.18';
+const VERSAO='2026-12-22.19';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -121,19 +121,19 @@ async function loadCatalog(){
     });
     CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;
   }catch(e){CAT.failed=true}
-  render();if(CAT.ready){atualizarPrecos();if(typeof trChegou==='function')trChegou()}
+  render();if(CAT.ready){atualizarPrecos();if(typeof trChegou==='function')trChegou();if(typeof coChegou==='function')coChegou();if(typeof cqVer==='function')cqVer()}
 }
 
 /* ---------- guardar ---------- */
 let saveBad=false;
 function saveLocal(){try{localStorage.setItem(lsKey(),JSON.stringify({sets:S.sets,cards:S.cards}));saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
 function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.getItem(lsKey())||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{}}}catch(e){}_cb=null}
-function persist(){_cb=null;saveLocal()}
+function persist(){_cb=null;saveLocal();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
   store.active=id;saveCols();loadLocal();
   Object.assign(S,{view:'home',from:'home',q:'',cq:''});
-  closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());atualizarPrecos();
+  closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());cqVer();atualizarPrecos();
 }
 function colsSheet(){
   openSheet(`<h3>As minhas coleções</h3>
@@ -444,8 +444,10 @@ function rHistory(){
   <div class="list">${rows.map(({c,a})=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc((getSet(c.setId)||{}).name||'')} · ${esc(a.method)}${a.from?' · '+esc(a.from):''}</small></span><span class="r">${fmtDate(a.date)}${a.price?'<br>'+eur(a.price):''}</span></button>`).join('')||'<div class="empty">Sem registos com este método.</div>'}</div>`;
 }
 function rMore(){
-  return`<h1>Mais</h1><p class="sub">Preços, cópias de segurança e dados</p>
-  ${ctCartao()}
+  const tabs=`<h1>Mais</h1><div class="seg stabs" role="tablist" style="margin-top:10px">${[['def','Definições'],['conq','Conquistas']].map(([k,l])=>`<button role="tab" data-act="mtab" data-t="${k}" aria-pressed="${(S.mtab||'def')===k}">${l}</button>`).join('')}</div>`;
+  if(S.mtab==='conq')return tabs+rConquistas();
+  return tabs+`${ctCartao()}
+  ${tmCartao()}
   <div class="card2"><p><b>Valor das cartas</b><br><span class="note">Atualiza sozinho na primeira vez que abres a app em cada dia. <span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
   <div class="card2"><p><b>Histórico</b><br><span class="note">Todas as aquisições, da mais recente para a mais antiga.</span></p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
   <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>

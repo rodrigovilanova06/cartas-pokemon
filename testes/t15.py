@@ -58,8 +58,7 @@ with P() as p:
         g.click('[data-act=coAba][data-t=amigos]');g.click('[data-act=coQr]');g.wait_for_selector('#co-qr svg');foto(g,f'q1_{w}');link=g.evaluate('coLink()');g.evaluate('closeSheet()')
         if w==390:
             ident=g.evaluate('coEu().id')
-            z=abre(390,844,'dark','rui@gmail.com');z.evaluate("quickAdd('base1','2');quickAdd('base1','2')");z.goto(U+link[link.index('#'):]);z.reload();z.wait_for_function('CAT.ready')
-            z.evaluate('l=>{location.hash=l}',link[link.index('#'):]);z.wait_for_selector('#co-boas');z.fill('#co-nome','Rui');z.check('#co-id');z.click('#co-boas .btn');z.click('#co-sim')
+            z=abre(390,844,'dark','rui@gmail.com');z.evaluate("quickAdd('base1','2');quickAdd('base1','2')");z.goto(U+'versao.json');z.goto(U+link[link.index('#'):]);z.wait_for_selector('#co-boas');z.fill('#co-nome','Rui');z.check('#co-id');z.click('#co-boas .btn');z.click('#co-sim')
             t=z.inner_text('#app');assert 'Ana <b>' in t and 'Exemplo' not in t and 'Pikachu' in t and ident[:4] in t,t
             assert z.evaluate("coPessoa('%s').col.map(c=>c.s.id+c.q.reduce((a,b)=>a+b,0)).sort().join()"%ident)=='base11,sv3pt53';foto(z,'z1')
             z.click('[data-act=coDm]');assert 'ainda não recebe' in z.inner_text('.codemo');z.fill('#co-txt','Olá!');z.click('.cocomp button');z.wait_for_timeout(2700);assert z.locator('.com').count()==1;foto(z,'z2')
