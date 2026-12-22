@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.10';
+const VERSAO='2026-12-22.11';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -84,12 +84,14 @@ function versoes(c,s){
   else{have=sl.filter(f=>n[f]);if(!have.length&&fs.length&&sl.length===1)have=sl}
   return{n,slots:sl,have,miss:sl.filter(f=>!have.includes(f)),distinct:Math.max(fs.length,have.length),dup:fs.reduce((t,f)=>t+n[f]-1,0)};
 }
-/* cartas que contam para completar: as numeradas até ao total; em sets só com códigos (TG, SWSH…), todas */
+/* contam para completar todas as cartas do set, incluindo as secretas e especiais acima do número impresso */
 function noTotal(s,num){
   if(!s.catalog)return isNum(num)&&+num>=1&&+num<=s.total;
-  if(!s.core){const l=s.cards.filter(k=>isNum(k.num)&&+k.num>=1&&+k.num<=s.total);s.core=new Set((l.length?l:s.cards).map(k=>k.num));s.vtot=s.cards.reduce((t,k)=>t+(s.core.has(k.num)?slotsOf(s,k).length:0),0)}
+  if(!s.core){s.core=new Set(s.cards.map(k=>k.num));s.vtot=s.cards.reduce((t,k)=>t+slotsOf(s,k).length,0);s.temNum=s.cards.some(k=>isNum(k.num)&&+k.num>=1&&+k.num<=s.total)}
   return s.core.has(num);
 }
+/* só para as mostrar num grupo à parte na lista */
+const especial=(s,num)=>s.catalog?(noTotal(s,num),!s.core.has(num)||(s.temNum&&!(isNum(num)&&+num>=1&&+num<=s.total))):!noTotal(s,num);
 const totalDe=s=>{if(!s.catalog)return s.total;noTotal(s,'');return s.vtot};
 function setStats(s){
   const total=totalDe(s);let owned=0,nums=0,inRange=0,secrets=0,dupes=0,copies=0,spent=0;
@@ -103,7 +105,7 @@ function rowsFor(s){
   if(s.cards)s.cards.forEach(k=>{rows.push({num:k.num,name:k.name,rarity:k.rarity,card:by[k.num]});seen.add(k.num)});
   else for(let i=1;i<=s.total;i++){const n=String(i);rows.push({num:n,name:by[n]?by[n].name:'',rarity:'',card:by[n]});seen.add(n)}
   Object.values(by).sort(cmpNum).forEach(c=>{if(!seen.has(c.num))rows.push({num:c.num,name:c.name,rarity:'',card:c})});
-  rows.forEach(r=>r.extra=!noTotal(s,r.num));
+  rows.forEach(r=>r.extra=especial(s,r.num));
   return rows.filter(r=>!r.extra).concat(rows.filter(r=>r.extra));
 }
 async function loadCatalog(){
@@ -366,7 +368,7 @@ function setListHtml(s){
   if(!rows.length)return`<div class="empty">${f==='miss'&&!nq&&s.total?'Não te falta nenhuma carta. 🎉':'Nada para mostrar aqui.'}</div>`;
   const main=rows.filter(r=>!r.extra),ext=rows.filter(r=>r.extra);
   const draw=l=>S.mode==='grid'?`<div class="grid">${l.map(r=>chipH(r,s)).join('')}</div>`:`<div class="list">${l.map(r=>rowH(r,s)).join('')}</div>`;
-  return(main.length?draw(main):'')+(ext.length?`<h2>${s.catalog?'Secretas e extras':'Cartas fora do total'}</h2>`+draw(ext):'');
+  return(main.length?draw(main):'')+(ext.length?`<h2>${s.catalog?'Secretas e especiais':'Cartas fora do total'}</h2>`+draw(ext):'');
 }
 function rSet(){
   const s=getSet(S.setId);
@@ -792,7 +794,7 @@ const A={
   addCopy(t){const c=S.cards[t.dataset.id],l=c.acqs[c.acqs.length-1];const s=getSet(c.setId);openAdd({setId:c.setId,num:c.num,method:l.method,from:l.from,fin:s&&s.catalog?versoes(c,s).miss[0]||'':''})},
   editAcq(t){openAdd({edit:{cardId:t.dataset.id,acqId:t.dataset.a}})},
   delAcq(t){const c=S.cards[t.dataset.id];if(!c)return;confirmSheet('Apagar este registo?','Remove esta cópia da coleção.','Apagar',()=>{c.acqs=c.acqs.filter(a=>a.id!==t.dataset.a);if(!c.acqs.length){fotosApagar(c);delete S.cards[c.id]}persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
-  copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>!r.extra).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},
+  copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>noTotal(s,r.num)).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},
   copyDupes(){copy('Repetidas:\n'+dupRows().map(({s,cs})=>s.name+': '+cs.map(c=>'#'+c.num+(c.name?' '+c.name:'')+' ('+dupTxt(c,s)+')').join(', ')).join('\n'),'Lista copiada')},
   async exportJson(t){t.disabled=true;try{await exportarTudo()}catch(e){toast('Não consegui criar a cópia. Tenta de novo.')}t.disabled=false},
   exportCsv(){guardar('cartas-pokemon.csv',csvText(),'text/csv;charset=utf-8')},
