@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.13';
+const VERSAO='2026-12-22.14';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -121,7 +121,7 @@ async function loadCatalog(){
     });
     CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;
   }catch(e){CAT.failed=true}
-  render();if(CAT.ready)atualizarPrecos();
+  render();if(CAT.ready){atualizarPrecos();if(typeof trChegou==='function')trChegou()}
 }
 
 /* ---------- guardar ---------- */
@@ -410,9 +410,9 @@ const dupTxt=(c,s)=>Object.entries(versoes(c,s).n).filter(([,n])=>n>1).map(([f,n
 const dupRows=()=>mySets().map(s=>({s,cs:cardsOf(s.id).filter(c=>versoes(c,s).dup).sort(cmpNum)})).filter(g=>g.cs.length);
 function rDupes(){
   const g=dupRows();
-  if(!g.length)return`<h1>Repetidas</h1><div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.</p></div>`;
+  if(!g.length)return`<h1>Repetidas</h1><div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.</p></div><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`;
   let n=0;g.forEach(({s,cs})=>cs.forEach(c=>n+=versoes(c,s).dup));
-  return`<h1>Repetidas</h1><p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc(dupTxt(c,s))}</small></span><span class="r"><span class="badge">+${versoes(c,s).dup}</span></span></button>`).join('')}</div>`).join('')+`<div class="btns"><button class="btn alt" data-act="copyDupes">Copiar lista</button></div>`;
+  return`<h1>Repetidas</h1><p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc(dupTxt(c,s))}</small></span><span class="r"><span class="badge">+${versoes(c,s).dup}</span></span></button>`).join('')}</div>`).join('')+`<div class="btns"><button class="btn alt" data-act="copyDupes">Copiar lista</button></div>`;
 }
 function rHistory(){
   let rows=[];Object.values(S.cards).forEach(c=>(c.acqs||[]).forEach(a=>rows.push({c,a})));
@@ -431,7 +431,7 @@ function rMore(){
   <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). A cópia leva também as tuas fotos; a folha não.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b><br><span class="note">Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.</span></p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando: leva as cartas e as fotos.</span></p></div>
+  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando: leva as cartas e as fotos.</span></p></div>
   <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.<br>Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }

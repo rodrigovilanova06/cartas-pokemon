@@ -236,3 +236,16 @@ textarea.code{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monos
 .item.split .rowmain{padding-left:12px;gap:10px}
 .rowmain>.cico{width:58px;height:81px}
 .bkl1 .mini,.pkrow .mini{width:42px}
+/* trocas */
+#trcam{position:fixed;inset:0;z-index:30;background:#000}
+.trframe{aspect-ratio:1;width:min(76vw,360px)}
+.trler{margin-top:0}
+.trqr svg{display:block;width:min(100%,340px);margin:0 auto;border-radius:16px}
+.trset,.trrow{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:56px;border-bottom:1px solid var(--line)}
+.trset:last-child,.trrow:last-child{border-bottom:0}
+.trset input,.trrow input{width:24px;height:24px;flex:none;accent-color:var(--acc);margin:0}
+.trset .t,.trrow .t{flex:1;min-width:0}
+.trset b,.trrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trset small,.trrow small{display:block;color:var(--mute);font-size:13px}
+.trrow .r{flex:none;font-size:14px;font-weight:600}
+.trsoma{margin-top:16px}
