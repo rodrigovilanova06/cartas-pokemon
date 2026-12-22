@@ -219,3 +219,5 @@ textarea.code{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monos
 .sccmp figcaption{font-size:13px;color:var(--mute);margin-top:4px}
 .semimg::before{content:"Sem imagem";display:grid;place-items:center;aspect-ratio:63/88;border-radius:10px;background:var(--line);color:var(--mute)}
 .scmini{width:46px;height:64px;object-fit:contain;flex:none}
+.qk.part{border:2px solid var(--acc);background:var(--accsoft)}
+.chip.half{border:2px solid var(--acc);color:var(--acc);background:linear-gradient(135deg,var(--accsoft) 50%,var(--card) 50%)}

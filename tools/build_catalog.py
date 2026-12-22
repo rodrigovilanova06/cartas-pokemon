@@ -1,4 +1,6 @@
 import json,re,glob,os,sys,unicodedata
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from versoes import codigos,parse
 P,T,OUT=sys.argv[1:4]
 nrm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',(s or '').lower()))
 def nn(v):
@@ -8,11 +10,12 @@ ts={}
 for f in glob.glob(T+'/data/*/*.ts'):
     t=open(f).read(); m=re.search(r'\bid: *["\']([^"\']+)',t); d=f[:-3]
     if not m or not os.path.isdir(d) or 'TCG Pocket' in f: continue
-    n=re.search(r'\ben: *(["\'])(.+?)\1',t); cards={}
+    n=re.search(r'\ben: *(["\'])(.+?)\1',t); cards={};vers={};logo={}
     for c in glob.glob(glob.escape(d)+'/*.ts'):
         x=open(c).read(); k=re.search(r'\bname: *\{[^}]*?\ben: *(?:"([^"]+)"|\'([^\']+)\')',re.sub(r'(?s)\b(attacks|abilities|item): *\[.*?\n\t\],?','',x))
-        cards[os.path.basename(c)[:-3]]=(k.group(1) or k.group(2)) if k else ''
-    ts[m.group(1)]=dict(name=n.group(2) if n else '',cards=cards)
+        n0=os.path.basename(c)[:-3];cards[n0]=(k.group(1) or k.group(2)) if k else '';vers[n0]=codigos(x);logo[n0]='set-logo' in x
+    ts[m.group(1)]=dict(name=n.group(2) if n else '',cards=cards,vers=vers,logo=logo)
+def logo_h(tid,n):return ts[tid]['logo'].get(n)
 MAN={'me55':'30th','me55c':'30th-c','sm35':'sm3.5','sm75':'sm7.5','sma':'sma','swsh35':'swsh3.5','swsh45':'swsh4.5','swsh45sv':'swsh4.5sv','pgo':'swsh10.5','swsh12pt5':'swsh12.5','swsh12pt5gg':'swsh12.5gg','zsv10pt5':'sv10.5b','rsv10pt5':'sv10.5w','cel25c':'cel25cc','bp':'bog','base6':'lc'}
 sets=json.load(open(P+'/sets/en.json')); sets.sort(key=lambda s:s['releaseDate'],reverse=True)
 out=[];tot=hit=0;bad=[]
@@ -31,7 +34,7 @@ for s in sets:
     for c in cs:
         l=loc.get(nn(c['number'])); r=[c['number'],c['name'],c.get('rarity','')]
         a=nrm(c['name'])
-        if l and (l[1]==a or a in l[1] or l[1] in a): r.append(l[0]);h+=1
+        if l and (l[1]==a or a in l[1] or l[1] in a): r.append(l[0]);h+=1;vv=ts[tid]['vers'][l[0]];vv=vv.replace('N','NR') if s['id'] in('ex11','ex12','ex13','ex14','ex15','ex16') and 'R' not in vv and 'N' in vv else vv.replace('H','HR') if s['id'] in('ex11','ex12','ex13','ex14','ex15','ex16') and 'R' not in vv and logo_h(tid,l[0]) else vv;vv and r.append(vv)
         rows.append(r)
     tot+=len(cs);hit+=h
     if h<len(cs)*.95: bad.append((s['id'],s['name'],tid,h,len(cs)))

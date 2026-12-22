@@ -77,14 +77,14 @@ const rarPt=r=>r?(RAR[r.toLowerCase()]?RAR[r.toLowerCase()]+' ('+r+')':r):'Não 
 function scMostrar(i){
   const o=SC.r.lista[i];SC.s=o.s;SC.k=o.k;SC.fin='';
   const s=o.s,k=o.k,own=S.cards[s.id+'_'+k.num],im=imgUrl(s,k.num,true),certo=i===0&&SC.r.certo;
-  const vs=variantsOf(s,k),row=(l,v)=>`<div class="strow"><span>${l}</span><b>${v}</b></div>`;
+  const vs=variantsOf(s,k),V=own&&own.acqs.length?versoes(own,s):null,falta=V&&V.miss[0]||vs[0],row=(l,v)=>`<div class="strow"><span>${l}</span><b>${v}</b></div>`;
   scEl().innerHTML=`<div class="scbody">${scX}<h3>É esta carta?</h3>
   <p class="note">${certo?'Compara a tua foto com a carta encontrada.':'<b>Não tenho a certeza.</b> Compara bem o número e o set.'}</p>
   <div class="sccmp"><figure><img src="${SC.foto}" alt="A tua foto"><figcaption>A tua foto</figcaption></figure><figure><img id="scim" src="${esc(im)}" alt="Carta encontrada: ${esc(k.name)}"><figcaption>Encontrada</figcaption></figure></div>
-  <div class="card2"><div class="strows">${row('Nome',esc(k.name))}${row('Set',esc(s.name)+(s.code?' · '+esc(s.code):''))}${row('Número',esc(k.num)+(isNum(k.num)&&s.total?' / '+s.total:''))}${row('Raridade',esc(rarPt(k.rarity)))}${own&&own.acqs.length?row('Já tens',own.acqs.length+(own.acqs.length===1?' cópia':' cópias')):''}</div></div>
-  <div class="two"><label class="fld"><span>Versão</span><select id="sc-fin">${vs.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>
+  <div class="card2"><div class="strows">${row('Nome',esc(k.name))}${row('Set',esc(s.name)+(s.code?' · '+esc(s.code):''))}${row('Número',esc(k.num)+(isNum(k.num)&&s.total?' / '+s.total:''))}${row('Raridade',esc(rarPt(k.rarity)))}${own&&own.acqs.length?row('Já tens',esc(Object.entries(V.n).map(([f,n])=>f+(n>1?' ×'+n:'')).join(', '))):''}</div></div>
+  <div class="two"><label class="fld"><span>Versão</span><select id="sc-fin">${vs.map(v=>`<option ${v===falta?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
   <label class="fld"><span>Como obtive</span><select id="sc-met">${METHODS.map(m=>`<option ${m===SC.method?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
-  ${vs.length>2?'<p class="note" style="margin-top:-6px">A foto não distingue Normal de Reverse Holo. Escolhe a versão certa.</p>':''}
+  ${vs.length>2?'<p class="note" style="margin-top:-6px">A foto não distingue as versões. Escolhe a certa: cada uma conta como uma carta.</p>':''}
   <label class="fld"><span>Preço que pagaste (€, opcional)</span><input id="sc-pr" inputmode="decimal" placeholder="0,00"></label>
   <button class="btn wide" data-act="scSim">✓ Está certo, adicionar</button>
   <div class="btns"><button class="btn alt" data-act="scNao">Não é esta</button><button class="btn alt" data-act="scOutra">Repetir foto</button></div></div>`;

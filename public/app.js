@@ -2,9 +2,18 @@
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
-const PATTERN_SETS=['sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5'];
+const BOLAS={P:'Poké Ball',M:'Master Ball',L:'Love Ball',F:'Friend Ball',Q:'Quick Ball',D:'Dusk Ball',T:'Team Rocket'};
+/* versões reais desta carta (códigos do catálogo) */
+function decVers(v){
+  const o=[],h=!v.includes('N')&&v.includes('H')?' Holo':'';
+  if(v.includes('N'))o.push('Normal');if(v.includes('H'))o.push('Holo');if(v.includes('R'))o.push('Reverse Holo');
+  for(const b in BOLAS)if(v.includes(b))o.push(BOLAS[b]);
+  if(v.includes('S'))o.push('Shadowless'+h);if(v.includes('1'))o.push('1ª Edição'+h);
+  return o;
+}
 function variantsOf(s,k){
   if(!s||!s.catalog||!k)return FIN_GEN;
+  if(k.vs)return k.vs.concat('Outra');
   const r=String(k.rarity||'').toLowerCase(),y=+String(s.date||'').slice(0,4)||0;
   let v;
   if(!r||r==='promo'||r==='classic collection'||s.id==='basep')return['Normal','Outra'];
@@ -14,13 +23,10 @@ function variantsOf(s,k){
     if(FIRST_ED.includes(s.id)){v.push(plain?'1ª Edição':'1ª Edição Holo');if(s.id==='base1')v.push(plain?'Shadowless':'Shadowless Holo')}
   }else if(plain){
     v=['Normal','Reverse Holo'];
-    if(PATTERN_SETS.includes(s.id))v.push('Poké Ball','Master Ball');
   }else if(rh){
     v=['Holo','Reverse Holo'];
-    if(PATTERN_SETS.includes(s.id))v.push('Poké Ball','Master Ball');
   }else{
     v=['Holo'];
-    if(PATTERN_SETS.includes(s.id)&&r==='double rare')v.push('Master Ball');
   }
   v.push('Outra');return v;
 }
@@ -60,10 +66,28 @@ function mySets(){
   Object.values(S.cards).forEach(c=>{if(c.acqs&&c.acqs.length)ids.add(c.setId)});
   return[...ids].map(getSet).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
 }
+/* cada versão (Normal, Reverse…) conta como uma carta */
+const slotsOf=(s,k)=>variantsOf(s,k).filter(v=>v!=='Outra');
+const kOf=(s,num)=>s&&s.byNum&&s.byNum[num];
+function versoes(c,s){
+  const n={};(c&&c.acqs||[]).forEach(a=>{const f=finOf(a,c,s);n[f]=(n[f]||0)+1});
+  const fs=Object.keys(n),k=s&&s.catalog&&kOf(s,c?c.num:'');
+  let sl=k?slotsOf(s,k):null,have;
+  if(!sl){sl=['única'];have=fs.length?sl:[]}
+  else{have=sl.filter(f=>n[f]);if(!have.length&&fs.length&&sl.length===1)have=sl}
+  return{n,slots:sl,have,miss:sl.filter(f=>!have.includes(f)),distinct:Math.max(fs.length,have.length),dup:fs.reduce((t,f)=>t+n[f]-1,0)};
+}
+/* cartas que contam para completar: as numeradas até ao total; em sets só com códigos (TG, SWSH…), todas */
+function noTotal(s,num){
+  if(!s.catalog)return isNum(num)&&+num>=1&&+num<=s.total;
+  if(!s.core){const l=s.cards.filter(k=>isNum(k.num)&&+k.num>=1&&+k.num<=s.total);s.core=new Set((l.length?l:s.cards).map(k=>k.num));s.vtot=s.cards.reduce((t,k)=>t+(s.core.has(k.num)?slotsOf(s,k).length:0),0)}
+  return s.core.has(num);
+}
+const totalDe=s=>{if(!s.catalog)return s.total;noTotal(s,'');return s.vtot};
 function setStats(s){
-  let owned=0,inRange=0,dupes=0,copies=0,spent=0;
-  cardsOf(s.id).forEach(c=>{const n=c.acqs.length;owned++;copies+=n;if(n>1)dupes+=n-1;if(isNum(c.num)&&+c.num>=1&&+c.num<=s.total)inRange++;c.acqs.forEach(a=>spent+=+a.price||0)});
-  return{owned,inRange,secrets:owned-inRange,missing:Math.max(0,s.total-inRange),dupes,copies,spent,pct:s.total?Math.round(inRange/s.total*100):0};
+  const total=totalDe(s);let owned=0,nums=0,inRange=0,secrets=0,dupes=0,copies=0,spent=0;
+  cardsOf(s.id).forEach(c=>{const v=versoes(c,s);owned+=v.distinct;copies+=c.acqs.length;dupes+=v.dup;if(noTotal(s,c.num)){inRange+=v.have.length;nums++}else secrets+=v.distinct;c.acqs.forEach(a=>spent+=+a.price||0)});
+  return{total,owned,nums,inRange,secrets,missing:Math.max(0,total-inRange),dupes,copies,spent,pct:total?Math.min(100,inRange>=total?100:inRange?Math.max(1,Math.floor(inRange/total*100)):0):0};
 }
 function totals(){const t={owned:0,copies:0,dupes:0};mySets().forEach(s=>{const x=setStats(s);t.owned+=x.owned;t.copies+=x.copies;t.dupes+=x.dupes});return t}
 function rowsFor(s){
@@ -72,7 +96,7 @@ function rowsFor(s){
   if(s.cards)s.cards.forEach(k=>{rows.push({num:k.num,name:k.name,rarity:k.rarity,card:by[k.num]});seen.add(k.num)});
   else for(let i=1;i<=s.total;i++){const n=String(i);rows.push({num:n,name:by[n]?by[n].name:'',rarity:'',card:by[n]});seen.add(n)}
   Object.values(by).sort(cmpNum).forEach(c=>{if(!seen.has(c.num))rows.push({num:c.num,name:c.name,rarity:'',card:c})});
-  rows.forEach(r=>r.extra=!(isNum(r.num)&&+r.num>=1&&+r.num<=s.total));
+  rows.forEach(r=>r.extra=!noTotal(s,r.num));
   return rows.filter(r=>!r.extra).concat(rows.filter(r=>r.extra));
 }
 async function loadCatalog(){
@@ -81,7 +105,7 @@ async function loadCatalog(){
     const r=await fetch('/catalog.json');if(!r.ok)throw new Error('http');
     CAT.sets=[];CAT.byId={};
     (await r.json()).forEach(x=>{
-      const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:''}));
+      const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:'',vs:k[4]?decVers(k[4]):null}));
       const byNum={};cards.forEach(k=>{byNum[k.num]=k});
       const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,cards,byNum,catalog:true};
       CAT.sets.push(s);CAT.byId[s.id]=s;
@@ -127,9 +151,10 @@ function mktOf(c,s,fin){
 function cardValue(c,s){let v=0,n=0;(c.acqs||[]).forEach(a=>{const m=mktOf(c,s,finOf(a,c,s));if(m&&m.currency==='EUR'){v+=m.price;n++}});return{v,n}}
 function collValue(){let v=0,n=0;Object.values(S.cards).forEach(c=>{if(!c.acqs||!c.acqs.length)return;const r=cardValue(c,getSet(c.setId));if(r.n){v+=r.v;n++}});return{v,n}}
 const pidOf=c=>{const s=CAT.byId[c.setId],k=s&&s.byNum[c.num];return(k&&k.pid)||''};
+const chavePr=(c,s)=>'v2|'+finsOf(c,s).join('|');
 const owned=()=>Object.values(S.cards).filter(c=>c.acqs&&c.acqs.length);
 /* fica por ver se ainda não foi consultada hoje, ou se entrou uma versão nova desde então */
-const porVer=c=>c.pc!==today()||finsOf(c,getSet(c.setId)).join('|')!==c.pf;
+const porVer=c=>c.pc!==today()||chavePr(c,getSet(c.setId))!==c.pf;
 function priceLine(){
   if(PR.run)return`A atualizar preços… ${PR.done} de ${PR.total}`;
   const l=owned().filter(pidOf);if(!l.length)return'';
@@ -155,7 +180,7 @@ async function atualizarPrecos(force){
         if(c){
           const s=getSet(c.setId),fs=finsOf(c,s);
           if(j)fs.forEach(f=>{const m=precoDe(j,f);if(m){if(!m.at)m.at=today();(c.mkts=c.mkts||{})[f]=m}});
-          c.pc=today();c.pf=fs.join('|');
+          c.pc=today();c.pf=chavePr(c,s);
         }
         seg=0;
       }catch(e){PR.bad++;seg++}
@@ -217,7 +242,7 @@ const imgUrl=(s,num,small)=>s&&s.catalog&&s.byNum&&s.byNum[num]?(s.scry?'https:/
 function homeSetBtn(s,star){
   const x=setStats(s),col=serCol(s.series||s.name);
   let v=0;cardsOf(s.id).forEach(c=>v+=cardValue(c,s).v);
-  return`<button class="set" data-act="openSet" data-id="${esc(s.id)}">${s.total?ring(x.pct,56,6,col):`<span class="cnt">${x.owned}</span>`}<span class="sx"><strong>${star?'<span class="fstar">★</span> ':''}${esc(s.name)}</strong><small>${s.catalog?esc(s.series)+' · '+whenOf(s):'Set personalizado'}</small><span class="meta">${s.total?`<span><b>${x.inRange}</b> de ${s.total}</span><span><b>${x.missing}</b> em falta</span>`:`<span><b>${x.owned}</b> cartas</span>`}${x.dupes?`<span><b>${x.dupes}</b> repetidas</span>`:''}${v?`<span>≈ <b>${eur(v)}</b></span>`:''}</span></span></button>`;
+  return`<button class="set" data-act="openSet" data-id="${esc(s.id)}">${x.total?ring(x.pct,56,6,col):`<span class="cnt">${x.owned}</span>`}<span class="sx"><strong>${star?'<span class="fstar">★</span> ':''}${esc(s.name)}</strong><small>${s.catalog?esc(s.series)+' · '+whenOf(s):'Set personalizado'}</small><span class="meta">${x.total?`<span><b>${x.inRange}</b> de ${x.total}</span><span><b>${x.missing}</b> em falta</span>`:`<span><b>${x.owned}</b> cartas</span>`}${x.dupes?`<span><b>${x.dupes}</b> repetidas</span>`:''}${v?`<span>≈ <b>${eur(v)}</b></span>`:''}</span></span></button>`;
 }
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
@@ -230,8 +255,8 @@ function rHome(){
   return hero+tabs+body;
 }
 function setRow(s){
-  const n=cardsOf(s.id).length?setStats(s).inRange:0,pc=s.total?Math.min(100,n/s.total*100):0,fill=n?Math.max(pc,1.5):0;
-  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${s.total} cartas · ${whenOf(s)}</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span></button>`;
+  const T=totalDe(s),n=cardsOf(s.id).length?setStats(s).inRange:0,pc=T?Math.min(100,n/T*100):0,fill=n?Math.max(pc,1.5):0;
+  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${T} cartas · ${whenOf(s)}</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span></button>`;
 }
 function cardIco(num,own,rar){
   const t=String(num),fs=t.length<=2?17:t.length===3?14:t.length===4?11:9;
@@ -239,7 +264,7 @@ function cardIco(num,own,rar){
 }
 function sumSets(l){
   let tot=0,own=0,d1='',d2='';
-  l.forEach(s=>{tot+=s.total;if(cardsOf(s.id).length)own+=setStats(s).inRange;if(s.date){if(!d1||s.date<d1)d1=s.date;if(!d2||s.date>d2)d2=s.date}});
+  l.forEach(s=>{tot+=totalDe(s);if(cardsOf(s.id).length)own+=setStats(s).inRange;if(s.date){if(!d1||s.date<d1)d1=s.date;if(!d2||s.date>d2)d2=s.date}});
   const a=whenOf({date:d1}),b=whenOf({date:d2});
   return{tot,own,txt:`${own}/${tot} cartas · ${a===b?a:a+' a '+b}`};
 }
@@ -267,29 +292,29 @@ const dn=r=>r.name||(r.card&&r.card.name)||'';
 const FIN_SHORT={'Reverse Holo':'Reverse','1ª Edição':'1ª Ed.','1ª Edição Holo':'1ª Ed. Holo'};
 function verChips(s,r){
   const k=s.byNum&&s.byNum[r.num];if(!s.catalog||!k)return'';
-  const vs=variantsOf(s,k).filter(v=>v!=='Outra'),have=new Set((r.card?r.card.acqs:[]).map(a=>a.fin||vs[0])),ex=[...have].filter(x=>!vs.includes(x));
+  const vs=slotsOf(s,k),V=r.card?versoes(r.card,s):null,have=new Set(V?V.have:[]),ex=V?Object.keys(V.n).filter(x=>!have.has(x)):[];ex.forEach(x=>have.add(x));
   return`<span class="vers">${vs.concat(ex).map(v=>`<i class="vc rc${tier(k.rarity)} ${have.has(v)?'on':''}">${have.has(v)?'✓ ':''}${esc(FIN_SHORT[v]||v)}</i>`).join('')}</span>`;
 }
 function rowH(r,s){
-  const c=r.card,n=c?c.acqs.length:0,own=n>0,cv=own?cardValue(c,s):null,val=own?(cv.n?'≈ '+eur(cv.v):'Sem valor'):'',da=`data-num="${esc(r.num)}"`;
-  return`<div class="item split ${own?'own':'miss'}"><button class="rowmain" data-act="chip" ${da}>${cardIco(r.num,own,r.rarity)}<span class="t"><b>${esc(dn(r)||(own?'Sem nome':'—'))}</b>${val?`<small>${val}</small>`:''}${verChips(s,r)}</span></button>${own?`<button class="qk on" data-act="chip" ${da} aria-label="Tenho ${n}">✓${n>1?'×'+n:''}</button>`:`<button class="qk" data-act="quick" ${da} aria-label="Marcar como tenho">+</button>`}</div>`;
+  const c=r.card,n=c?c.acqs.length:0,own=n>0,V=own?versoes(c,s):null,cv=own?cardValue(c,s):null,val=own?(cv.n?'≈ '+eur(cv.v):'Sem valor'):'',da=`data-num="${esc(r.num)}"`;
+  return`<div class="item split ${own?'own':'miss'}"><button class="rowmain" data-act="chip" ${da}>${cardIco(r.num,own,r.rarity)}<span class="t"><b>${esc(dn(r)||(own?'Sem nome':'—'))}</b>${val?`<small>${val}</small>`:''}${verChips(s,r)}</span></button>${own&&!V.miss.length?`<button class="qk on" data-act="chip" ${da} aria-label="Completa, tenho ${n}">✓${V.dup?'×'+n:''}</button>`:own?`<button class="qk part" data-act="quick" ${da} aria-label="Tenho ${V.have.length} de ${V.slots.length}. Adicionar ${esc(V.miss[0])}">+</button>`:`<button class="qk" data-act="quick" ${da} aria-label="Marcar como tenho">+</button>`}</div>`;
 }
-function chipH(r){
-  const c=r.card,own=c&&c.acqs.length;
-  return`<button class="chip ${own?'own':''}" data-act="chip" data-num="${esc(r.num)}" title="${esc(dn(r))}" aria-label="Carta ${esc(r.num)} ${esc(dn(r))}${own?' (tenho)':' (falta)'}">${esc(r.num)}${own&&c.acqs.length>1?`<span class="x">×${c.acqs.length}</span>`:''}</button>`;
+function chipH(r,s){
+  const c=r.card,own=c&&c.acqs.length,V=own?versoes(c,s):null;
+  return`<button class="chip ${own?(V.miss.length?'half':'own'):''}" data-act="chip" data-num="${esc(r.num)}" title="${esc(dn(r))}" aria-label="Carta ${esc(r.num)} ${esc(dn(r))} (${own?'tenho '+V.have.length+' de '+V.slots.length+' versões':'falta'})">${esc(r.num)}${own&&V.dup?`<span class="x">+${V.dup}</span>`:''}</button>`;
 }
 function setListHtml(s){
   const f=S.filter,qs=S.q.trim(),nq=nrm(qs);
   const rows=rowsFor(s).filter(r=>{
     const nn=r.card?r.card.acqs.length:0;
-    if(!(f==='all'||(f==='have'&&nn>0)||(f==='miss'&&nn===0)||(f==='dup'&&nn>1)))return false;
+    if(f!=='all'){const V=nn?versoes(r.card,s):null;if(!((f==='have'&&nn>0)||(f==='miss'&&(!nn||V.miss.length))||(f==='dup'&&nn&&V.dup)))return false}
     if(!nq)return true;
     if(/^\d+$/.test(qs))return r.num===String(+qs)||nrm(dn(r)).includes(nq);
     return nrm(dn(r)+' '+r.num).includes(nq);
   });
   if(!rows.length)return`<div class="empty">${f==='miss'&&!nq&&s.total?'Não te falta nenhuma carta. 🎉':'Nada para mostrar aqui.'}</div>`;
   const main=rows.filter(r=>!r.extra),ext=rows.filter(r=>r.extra);
-  const draw=l=>S.mode==='grid'?`<div class="grid">${l.map(chipH).join('')}</div>`:`<div class="list">${l.map(r=>rowH(r,s)).join('')}</div>`;
+  const draw=l=>S.mode==='grid'?`<div class="grid">${l.map(r=>chipH(r,s)).join('')}</div>`:`<div class="list">${l.map(r=>rowH(r,s)).join('')}</div>`;
   return(main.length?draw(main):'')+(ext.length?`<h2>${s.catalog?'Secretas e extras':'Cartas fora do total'}</h2>`+draw(ext):'');
 }
 function rSet(){
@@ -301,41 +326,40 @@ function rSet(){
   const x=setStats(s),F=[['all','Todas'],['have','Tenho'],['miss','Faltam'],['dup','Repetidas']];
   const sub=s.catalog?`${esc(s.series)} · ${whenOf(s)}${s.code?' · '+esc(s.code):''}`:'Set personalizado';
   return`<div class="stk2"><div class="shero" style="--h:${hueOf(s.series||s.name)}"><div class="top"><button class="ibtn" data-act="back" aria-label="Voltar">←</button><h1>${esc(s.name)}</h1><button class="ibtn" data-act="add" aria-label="Registar carta">＋</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
-  <div class="shbody"><div class="tx"><p>${sub}</p><p class="big">${s.total?`${x.inRange} de ${s.total}`:`${x.owned} cartas`}${s.total&&x.pct===100?'<span class="done">Completo 🎉</span>':''}</p><p>${x.dupes} repetidas${x.secrets>0&&s.total?' · '+x.secrets+' extras':''}${x.spent?' · '+eur(x.spent)+' gastos':''}</p></div>${s.total?ring(x.pct,76,8,'#fff','rgba(255,255,255,.28)'):''}</div></div>
+  <div class="shbody"><div class="tx"><p>${sub}</p><p class="big">${x.total?`${x.inRange} de ${x.total}`:`${x.owned} cartas`}${x.total&&x.pct===100?'<span class="done">Completo 🎉</span>':''}</p><p>${s.catalog&&x.total!==s.core.size?'Cada versão conta como uma carta<br>':''}${x.dupes} repetidas${x.secrets>0&&x.total?' · '+x.secrets+' extras':''}${x.spent?' · '+eur(x.spent)+' gastos':''}</p></div>${x.total?ring(x.pct,76,8,'#fff','rgba(255,255,255,.28)'):''}</div></div>
   <div class="seg stabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
   ${S.stab==='stats'?'':`<input class="q" id="q" type="search" placeholder="Procurar carta por nome ou número" value="${esc(S.q)}" autocomplete="off">
   <div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
   </div>
-  ${S.stab==='stats'?statsHtml(s,x):`<div id="setlist">${setListHtml(s)}</div>${s.total&&x.missing?`<div class="btns"><button class="btn alt" data-act="copyMissing">Copiar lista das que faltam</button></div>`:''}`}`;
+  ${S.stab==='stats'?statsHtml(s,x):`<div id="setlist">${setListHtml(s)}</div>${x.total&&x.missing?`<div class="btns"><button class="btn alt" data-act="copyMissing">Copiar lista das que faltam</button></div>`:''}`}`;
 }
 function statsHtml(s,x){
-  const cs=cardsOf(s.id),inT=k=>isNum(k.num)&&+k.num>=1&&+k.num<=s.total;
-  let vOwn=0,vTot=0,val=0,priced=0,first='',last='';const meth={};
+  const cs=cardsOf(s.id);let val=0,priced=0,first='',last='';const meth={};
   cs.forEach(c=>{
-    const k=s.byNum&&s.byNum[c.num];
-    if(s.catalog&&k&&inT(k)){const vs=variantsOf(s,k).filter(v=>v!=='Outra');new Set(c.acqs.map(a=>a.fin||vs[0])).forEach(f=>{if(vs.includes(f))vOwn++})}
     const cv=cardValue(c,s);if(cv.n){val+=cv.v;priced++}
     c.acqs.forEach(a=>{meth[a.method]=(meth[a.method]||0)+1;if(a.date){if(!first||a.date<first)first=a.date;if(!last||a.date>last)last=a.date}});
   });
-  if(s.catalog)s.cards.forEach(k=>{if(inT(k))vTot+=variantsOf(s,k).filter(v=>v!=='Outra').length});
   const row=(l,v)=>`<div class="strow"><span>${l}</span><b>${v}</b></div>`;
-  let out=`<div class="card2"><div class="bar"><i style="width:${s.total?x.pct:0}%"></i></div><div class="strows">${s.total?row('Cartas do set',x.inRange+' de '+s.total+' ('+x.pct+'%)')+row('Em falta',x.missing):row('Cartas',x.owned)}${x.secrets>0&&s.total?row('Extras fora do total',x.secrets):''}${vTot?row('Versões',vOwn+' de '+vTot):''}${row('Cópias no total',x.copies)}${row('Repetidas',x.dupes)}</div></div>
-  <div class="card2"><div class="strows">${row('Gasto',eur(x.spent))}${row('Valor estimado',priced?'≈ '+eur(val):'—')}${row('Cartas com valor',priced+' de '+cs.length)}${first?row('Primeira aquisição',fmtDate(first)):''}${last&&last!==first?row('Última aquisição',fmtDate(last)):''}</div></div>`;
-  if(s.catalog&&s.total){
-    const g={};s.cards.forEach(k=>{if(!inT(k))return;const r=k.rarity||'Sem raridade',o=g[r]||(g[r]={t:0,o:0,tr:tier(k.rarity)}),c=S.cards[s.id+'_'+k.num];o.t++;if(c&&c.acqs.length)o.o++});
-    out+=`<h2>Por raridade</h2><div class="card2">${Object.entries(g).sort((a,b)=>b[1].t-a[1].t).map(([r,o])=>`<div class="rr"><div class="rh"><span><i class="dot tr${o.tr}"></i>${esc(r)}</span><b>${o.o}/${o.t}</b></div><div class="bar sm2"><i style="width:${o.o/o.t*100}%"></i></div></div>`).join('')}</div>`;
+  let out=`<div class="card2"><div class="bar"><i style="width:${x.pct}%"></i></div><div class="strows">${x.total?row('Cartas do set, com versões',x.inRange+' de '+x.total+' ('+x.pct+'%)')+row('Em falta',x.missing):row('Cartas',x.owned)}${s.catalog?row('Números com pelo menos uma versão',x.nums+' de '+s.core.size):''}${x.secrets>0&&x.total?row('Extras fora do total',x.secrets):''}${row('Cópias no total',x.copies)}${row('Repetidas',x.dupes)}</div></div>
+  <div class="card2"><div class="strows">${row('Gasto',eur(x.spent))}${row('Valor estimado',priced?'≈ '+eur(val):'—')}${row('Números com valor',priced+' de '+cs.length)}${first?row('Primeira aquisição',fmtDate(first)):''}${last&&last!==first?row('Última aquisição',fmtDate(last)):''}</div></div>`;
+  if(s.catalog){
+    const bloco=(t,g)=>`<h2>${t}</h2><div class="card2">${Object.entries(g).sort((a,b)=>b[1].t-a[1].t).map(([r,o])=>`<div class="rr"><div class="rh"><span><i class="dot tr${o.tr}"></i>${esc(r)}</span><b>${o.o}/${o.t}</b></div><div class="bar sm2"><i style="width:${o.o/o.t*100}%"></i></div></div>`).join('')}</div>`;
+    const gv={},gr={},som=(g,n,tr,t,o)=>{const q=g[n]||(g[n]={t:0,o:0,tr});q.t+=t;q.o+=o};
+    s.cards.forEach(k=>{if(!noTotal(s,k.num))return;const sl=slotsOf(s,k),c=S.cards[s.id+'_'+k.num],h=c&&c.acqs.length?versoes(c,s).have:[];som(gr,k.rarity||'Sem raridade',tier(k.rarity),sl.length,h.length);sl.forEach(f=>som(gv,f,0,1,h.includes(f)?1:0))});
+    out+=bloco('Por versão',gv)+bloco('Por raridade',gr);
   }
   const M=Object.entries(meth).sort((a,b)=>b[1]-a[1]);
   if(M.length)out+=`<h2>Como obtive</h2><div class="card2"><div class="strows">${M.map(([m,n])=>row(esc(m),n+(n===1?' cópia':' cópias'))).join('')}</div></div>`;
   if(!cs.length)out+='<p class="sub" style="margin-top:12px">Ainda não registaste cartas deste set.</p>';
   return out;
 }
-const dupRows=()=>mySets().map(s=>({s,cs:cardsOf(s.id).filter(c=>c.acqs.length>1).sort(cmpNum)})).filter(g=>g.cs.length);
+const dupTxt=(c,s)=>Object.entries(versoes(c,s).n).filter(([,n])=>n>1).map(([f,n])=>f+' ×'+n).join(', ');
+const dupRows=()=>mySets().map(s=>({s,cs:cardsOf(s.id).filter(c=>versoes(c,s).dup).sort(cmpNum)})).filter(g=>g.cs.length);
 function rDupes(){
   const g=dupRows();
-  if(!g.length)return`<h1>Repetidas</h1><div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando registares uma carta que já tens, aparece aqui, ótimo para trocas.</p></div>`;
-  let n=0;g.forEach(({cs})=>cs.forEach(c=>n+=c.acqs.length-1));
-  return`<h1>Repetidas</h1><p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${c.acqs.length-1} a mais</small></span><span class="r"><span class="badge">×${c.acqs.length}</span></span></button>`).join('')}</div>`).join('')+`<div class="btns"><button class="btn alt" data-act="copyDupes">Copiar lista</button></div>`;
+  if(!g.length)return`<h1>Repetidas</h1><div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.</p></div>`;
+  let n=0;g.forEach(({s,cs})=>cs.forEach(c=>n+=versoes(c,s).dup));
+  return`<h1>Repetidas</h1><p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc(dupTxt(c,s))}</small></span><span class="r"><span class="badge">+${versoes(c,s).dup}</span></span></button>`).join('')}</div>`).join('')+`<div class="btns"><button class="btn alt" data-act="copyDupes">Copiar lista</button></div>`;
 }
 function rHistory(){
   let rows=[];Object.values(S.cards).forEach(c=>(c.acqs||[]).forEach(a=>rows.push({c,a})));
@@ -433,7 +457,7 @@ function openAdd(pre={}){
       if(k)L.push('Catálogo: '+k.name+(k.rarity?' · '+k.rarity:''));
       else if(s.catalog)L.push('Este número não está na lista do set.');
       else if(s.total&&isNum(n)&&+n>s.total)L.push('Fora do total do set.');
-      if(c&&c.acqs.length)L.push('Já tens '+c.acqs.length+(c.acqs.length>1?' cópias':' cópia')+'. Esta será a '+(c.acqs.length+1)+'.ª.');
+      if(c&&c.acqs.length)L.push('Já tens: '+Object.entries(versoes(c,s).n).map(([f,n])=>f+(n>1?' ×'+n:'')).join(', ')+'.');
       auto=(c&&c.name)||(k&&k.name)||'';if(!nm.value)nm.value=auto;
     }
     $('#f-hint').innerHTML=L.map(esc).join('<br>');
@@ -591,9 +615,10 @@ function quickAdd(setId,num){
   const s=getSet(setId);if(!s)return;
   const k=s.byNum&&s.byNum[num],id=setId+'_'+num,aid=uid(),c=S.cards[id]||(S.cards[id]={id,setId,num,name:'',acqs:[]});
   if(k&&!c.name)c.name=k.name;
-  c.acqs.push({id:aid,date:today(),method:S.lastMethod||'Compra',price:null,from:'',cond:'',notes:'',fin:variantsOf(s,k)[0]});
+  const fin=s.catalog&&k?(versoes(c,s).miss[0]||variantsOf(s,k)[0]):variantsOf(s,k)[0];
+  c.acqs.push({id:aid,date:today(),method:S.lastMethod||'Compra',price:null,from:'',cond:'',notes:'',fin});
   S.lastSet=setId;persist();keepY(render);precosJa();
-  toast('#'+num+(c.name?' '+c.name:'')+' registada',()=>{const d=S.cards[id];if(!d)return;d.acqs=d.acqs.filter(a=>a.id!==aid);if(!d.acqs.length)delete S.cards[id];persist();keepY(render)});
+  toast('#'+num+(c.name?' '+c.name:'')+(k?' · '+fin:'')+' registada',()=>{const d=S.cards[id];if(!d)return;d.acqs=d.acqs.filter(a=>a.id!==aid);if(!d.acqs.length)delete S.cards[id];persist();keepY(render)});
 }
 
 /* ---------- cópias ---------- */
@@ -647,11 +672,11 @@ const A={
   retryCat(){loadCatalog()},
   toggleSer(t){const se=t.dataset.s,was=(S.openSer||[]).includes(se);S.openSer=was?[]:[se];$('#catlist').innerHTML=catListHtml();if(!was){const b=document.querySelector('.shead[aria-expanded=true]');if(b)b.scrollIntoView({block:'start'})}},
   closeSheet(){closeSheet()},
-  addCopy(t){const c=S.cards[t.dataset.id],l=c.acqs[c.acqs.length-1];openAdd({setId:c.setId,num:c.num,method:l.method,from:l.from})},
+  addCopy(t){const c=S.cards[t.dataset.id],l=c.acqs[c.acqs.length-1];const s=getSet(c.setId);openAdd({setId:c.setId,num:c.num,method:l.method,from:l.from,fin:s&&s.catalog?versoes(c,s).miss[0]||'':''})},
   editAcq(t){openAdd({edit:{cardId:t.dataset.id,acqId:t.dataset.a}})},
   delAcq(t){const c=S.cards[t.dataset.id];if(!c)return;confirmSheet('Apagar este registo?','Remove esta cópia da coleção.','Apagar',()=>{c.acqs=c.acqs.filter(a=>a.id!==t.dataset.a);if(!c.acqs.length){fotosApagar(c);delete S.cards[c.id]}persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
-  copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>!r.extra&&!r.card).map(r=>r.num).join(', '),'Lista copiada')},
-  copyDupes(){copy('Repetidas:\n'+dupRows().map(({s,cs})=>s.name+': '+cs.map(c=>'#'+c.num+(c.name?' '+c.name:'')+' (×'+c.acqs.length+')').join(', ')).join('\n'),'Lista copiada')},
+  copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>!r.extra).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},
+  copyDupes(){copy('Repetidas:\n'+dupRows().map(({s,cs})=>s.name+': '+cs.map(c=>'#'+c.num+(c.name?' '+c.name:'')+' ('+dupTxt(c,s)+')').join(', ')).join('\n'),'Lista copiada')},
   exportJson(){guardar('cartas-pokemon.json',JSON.stringify(exportData(),null,1),'application/json')},
   exportCsv(){guardar('cartas-pokemon.csv',csvText(),'text/csv;charset=utf-8')},
   importSheet(){importSheet()},
