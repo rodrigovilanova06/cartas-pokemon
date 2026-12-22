@@ -168,7 +168,7 @@ async function atualizarPrecos(force){
   PR.run=false;
   if(key!==lsKey()){atualizarPrecos();return}
   persist();
-  if($('#sheet').hidden)keepY(render);else drawPrice();
+  if($('#sheet').hidden&&!($('#scan')&&!$('#scan').hidden))keepY(render);else drawPrice();
   const mc=$('#mkt');if(mc&&S.cards[mc.dataset.id])mktRender(S.cards[mc.dataset.id]);
   if(PR.bad)toast('Alguns preços não foram atualizados. Tento de novo quando voltares a abrir a app.');
   else if(force)toast('Preços atualizados');
@@ -226,7 +226,7 @@ function rHome(){
   const tabs=`<div class="seg stabs" role="tablist">${[['mine','Os meus sets ('+sets.length+')'],['fav','★ Favoritos ('+favs.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav')body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
-  else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Escolhe um set no separador Sets e assinala as cartas que tens. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="importSheet">Importar cópia</button></div></div>`;
+  else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
   return hero+tabs+body;
 }
 function setRow(s){
@@ -354,7 +354,7 @@ function rMore(){
   <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). As fotos não vão na cópia.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b><br><span class="note">Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.</span></p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. Ninguém mais os vê, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando.</span></p></div>
+  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando.</span></p></div>
   <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
@@ -508,7 +508,7 @@ function bkRow(e,i){
 }
 function bkList(){
   const L=$('#bk-list');if(!L)return;
-  L.innerHTML=BK.e.length?BK.e.map(bkRow).join(''):'<p class="note" style="text-align:center;margin:14px 0">Ainda não há cartas. Escolhe-as de um set.</p>';bkSum();
+  L.innerHTML=BK.e.length?BK.e.map(bkRow).join(''):'<p class="note" style="text-align:center;margin:14px 0">Digitaliza uma carta de cada vez ou escolhe várias da lista.</p>';bkSum();
 }
 function bkSum(){
   const n=bkCopies(),b=$('#bk-save');if(!b)return;
@@ -519,7 +519,7 @@ function bkSum(){
 function bkOpen(keep){
   if(!keep)bkReset();
   openSheet(`<h3>Adicionar cartas</h3>
-  <div class="bkbtns"><button type="button" class="btn" data-act="pkOpen">☰ Escolher cartas</button></div>
+  <div class="bkbtns"><button type="button" class="btn" data-act="scan">📷 Digitalizar</button><button type="button" class="btn alt" data-act="pkOpen">☰ Escolher da lista</button></div>
   <div id="bk-list"></div>
   <div class="card2 bkform" style="margin-top:14px">
    <div class="two"><label class="fld"><span>Data</span><input id="bk-date" type="date" value="${esc(BK.date)}"></label>
