@@ -50,7 +50,7 @@ function casar(nome,fundo,sets){
   });
   out.sort((a,b)=>b.sc-a.sc||String(b.s.date).localeCompare(String(a.s.date)));
   const t=out[0],u=out[1];
-  return{lista:out.slice(0,8),certo:!!t&&t.par&&t.v>=.75&&(!u||t.sc-u.sc>=.8),bom:!!t&&(t.par||t.sc>=7)};
+  return{lista:out.slice(0,16),certo:!!t&&t.par&&t.v>=.75&&(!u||t.sc-u.sc>=.8),bom:!!t&&(t.par||t.sc>=7)};
 }
 /* ---------- imagem ---------- */
 let _tw=null,_prog=()=>{};
