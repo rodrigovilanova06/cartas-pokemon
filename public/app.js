@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.16';
+const VERSAO='2026-12-22.17';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -116,7 +116,7 @@ async function loadCatalog(){
     (await r.json()).forEach(x=>{
       const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:'',vs:k[4]?decVers(k[4],k[2],x.date):null}));
       const byNum={};cards.forEach(k=>{byNum[k.num]=k});
-      const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',cards,byNum,catalog:true};
+      const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',t:x.t||'',cards,byNum,catalog:true};
       CAT.sets.push(s);CAT.byId[s.id]=s;
     });
     CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;
@@ -278,9 +278,28 @@ function rHome(){
   else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
   return hero+tabs+body;
 }
+/* logótipos dos sets: primeiro a TCGdex (webp); se faltar, a biblioteca Pokémon TCG; se faltar, só o texto */
+const LOGO={};/* id -> quantas fontes já falharam nesta sessão */
+function logoUrls(s){
+  const u=[s.scry?'https://images.scrydex.com/pokemon/'+s.id+'-logo/logo':'https://images.pokemontcg.io/'+s.id+'/logo.png'];
+  if(s.t&&s.sr)u.unshift('https://assets.tcgdex.net/en/'+s.sr+'/'+s.t+'/logo.webp');
+  return u;
+}
+function setLogo(s){
+  if(!s||!s.catalog)return'';const u=logoUrls(s)[LOGO[s.id]||0];
+  return u?`<span class="slogo"><img data-l="${esc(s.id)}" src="${esc(u)}" alt="" loading="lazy" decoding="async"></span>`:'';
+}
+/* desenho da série = o do primeiro set dela; POP e NP só têm o da organização; "Other" mistura coleções */
+const SERLOGO={'Mega Evolution':'me1','Scarlet & Violet':'sv1','Sword & Shield':'swsh1','Sun & Moon':'sm1','XY':'xy1','Black & White':'bw1','HeartGold & SoulSilver':'hgss1','Platinum':'pl1','Diamond & Pearl':'dp1','POP':'pop1','EX':'ex1','NP':'np','E-Card':'ecard1','Neo':'neo1','Gym':'gym1','Base':'base1'};
+document.addEventListener('error',e=>{
+  const t=e.target;if(!t.dataset||!t.dataset.l)return;
+  const s=getSet(t.dataset.l),u=s?logoUrls(s):[],i=u.indexOf(t.getAttribute('src'))+1;
+  if(s&&navigator.onLine!==false)LOGO[s.id]=Math.max(LOGO[s.id]||0,i);
+  if(i&&u[i])t.src=u[i];else if(t.parentNode)t.parentNode.remove();
+},true);
 function setRow(s){
   const T=totalDe(s),n=cardsOf(s.id).length?setStats(s).inRange:0,pc=T?Math.min(100,n/T*100):0,fill=n?Math.max(pc,1.5):0;
-  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${T} cartas · ${whenOf(s)}</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span></button>`;
+  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${T} cartas · ${whenOf(s)}</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
 }
 function cardIco(num,own,rar){
   const t=String(num),fs=t.length<=2?17:t.length===3?14:t.length===4?11:9;
@@ -330,7 +349,7 @@ function catListHtml(){
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
     const fill=x.own?Math.max(Math.min(100,x.own/x.tot*100),1.5):0;
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}" style="border-bottom:4px solid hsl(${hueOf(se)} 62% 46%)"><span class="sx"><b>${esc(se)}</b><small>${x.txt}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}" style="border-bottom:4px solid hsl(${hueOf(se)} 62% 46%)"><span class="sx"><b>${esc(se)}</b><small>${x.txt}</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('');
 }
 function rCatalog(){

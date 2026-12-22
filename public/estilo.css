@@ -325,3 +325,12 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 #en-f label:not(:first-child){margin-top:15px}
 .en-aviso{margin-top:12px}
 @media(prefers-color-scheme:dark){.en-abas i{background:#4a443e}}
+/* logótipos dos sets */
+.slogo{flex:none;width:104px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.slogo img{width:92px;height:46px;object-fit:contain;display:block}
+#catlist .item{gap:10px;padding-right:12px}
+#catlist .slogo~.chev{margin-left:-4px}
+#catlist .item .t b,#catlist .shead b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word}
+#catlist .item .t small,#catlist .shead small{white-space:normal}
+@media(max-width:370px){.slogo{width:84px;height:48px}.slogo img{width:74px;height:40px}}
+@media(min-width:700px){.slogo{width:138px;height:70px}.slogo img{width:122px;height:58px}}

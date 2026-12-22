@@ -16,6 +16,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão.
 
 ## Decisões do dono
+- Em Séries & Sets, cada série e cada set mostra à direita o logótipo oficial em fundo branco. As imagens vêm da TCGdex e da biblioteca Pokémon TCG por ligação; não são copiadas para o projeto.
 - A entrada (`public/conta.js`) é só de demonstração, a pedido do dono. Nunca guardar nem enviar a palavra-passe, e manter o aviso visível enquanto não houver contas a sério.
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
