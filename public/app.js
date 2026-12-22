@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.11';
+const VERSAO='2026-12-22.12';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -272,7 +272,7 @@ function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
   const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.copies}</b><span>no total</span></div><div><b>${t.dupes}</b><span>repetidas</span></div></div>${t.owned?`<div class="hval">${cv.n?`Valor estimado ≈ <b>${eur(cv.v)}</b> · ${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}`:''}<small class="prline">${priceLine()}</small></div>`:''}</div>`;
-  const tabs=`<div class="seg stabs" role="tablist">${[['mine','Os meus sets ('+sets.length+')'],['fav','★ Favoritos ('+favs.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg stabs" role="tablist">${[['fav','★ Favoritos ('+favs.length+')'],['mine','Os meus sets ('+sets.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav')body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
