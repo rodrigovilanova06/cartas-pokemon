@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import http.server,threading,re
 from playwright.sync_api import sync_playwright as P
 class H(http.server.SimpleHTTPRequestHandler):
@@ -7,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8129),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
 with P() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=b.new_context(viewport={'width':390,'height':844},service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=ctx(b,viewport={'width':390,'height':844},service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
     g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(800)
     print('com Normal+Holo+Reverse:',g.evaluate("CAT.sets.flatMap(s=>s.cards.filter(k=>['Normal','Holo','Reverse Holo'].every(v=>slotsOf(s,k).includes(v)))).length"))
     print(g.evaluate("""(()=>{const s=CAT.byId.sv3pt5,k=s.cards.find(k=>k.vs&&k.vs.join()==='Holo,Reverse Holo'),id='sv3pt5_'+k.num;S.cards[id]={id,setId:s.id,num:k.num,name:k.name,acqs:[{id:'a',fin:'Normal',date:today(),method:'Compra'}]};persist();const v=versoes(S.cards[id],s);openCard(id);return JSON.stringify([k.name,v.have,v.miss])+document.querySelector('.panel').innerText.replace(/\\n/g,' ').slice(0,150)})()"""))

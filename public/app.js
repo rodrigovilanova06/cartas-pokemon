@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.15';
+const VERSAO='2026-12-22.16';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -426,6 +426,7 @@ function rHistory(){
 }
 function rMore(){
   return`<h1>Mais</h1><p class="sub">Preços, cópias de segurança e dados</p>
+  ${ctCartao()}
   <div class="card2"><p><b>Valor das cartas</b><br><span class="note">Atualiza sozinho na primeira vez que abres a app em cada dia. <span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
   <div class="card2"><p><b>Histórico</b><br><span class="note">Todas as aquisições, da mais recente para a mais antiga.</span></p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
   <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
@@ -830,7 +831,7 @@ async function verVersao(){
     const r=await fetch('/versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const v=String((await r.json()).v||'');if(!v||v===VERSAO)return;
     /* não interrompe quem está a escrever ou a digitalizar */
-    if(!$('#sheet').hidden||($('#scan')&&!$('#scan').hidden)||PR.run){setTimeout(verVersao,20000);return}
+    if(ctAberto()||!$('#sheet').hidden||($('#scan')&&!$('#scan').hidden)||PR.run){setTimeout(verVersao,20000);return}
     if(sessionStorage.getItem('v-tentada')===v)return;sessionStorage.setItem('v-tentada',v);
     location.reload();
   }catch(e){}

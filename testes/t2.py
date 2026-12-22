@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import subprocess,functools,http.server,threading,re
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from playwright.sync_api import sync_playwright as P
@@ -23,7 +24,7 @@ sv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),H2);threading.Thread(targe
 import time
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-video-capture=/tmp/f.mjpeg'])
-    x=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+    x=ctx(b,viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
     g=x.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:m.type=='error' and 'ERR_' not in m.text and E.append(m.text))
     g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900);g.click('[data-act=bulk]');g.click('.panel [data-act=scan]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(900);g.screenshot(path='/tmp/c1.png')
     PR="!SC.q.some(e=>e.st==='fila'||e.st==='ler')"

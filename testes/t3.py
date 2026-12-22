@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import re,json,http.server,threading
 from playwright.sync_api import sync_playwright as P
 class H(http.server.SimpleHTTPRequestHandler):
@@ -7,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
 with P() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=b.new_context(viewport={'width':390,'height':844},service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=ctx(b,viewport={'width':390,'height':844},service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
     g=x.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.goto('http://127.0.0.1:8124/');g.wait_for_timeout(800)
     print('totais',g.evaluate("['sv3pt5','sv8pt5','sv9','me2pt5','base1','swsh9tg','swshp'].map(i=>i+' '+totalDe(CAT.byId[i])+' em '+CAT.byId[i].total)"))
     print('sem versao',g.evaluate("CAT.sets.flatMap(s=>s.cards.filter(k=>!slotsOf(s,k).length)).length"))

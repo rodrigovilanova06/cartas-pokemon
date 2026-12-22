@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 # Digitalizar: carta torta fica direita com 2 mm a volta; avisos de falsa; ajuste a mao.
 src=open(RAIZ+'/testes/t2.py').read()
 i=src.index("import time\nwith P()");exec(src[:i])
@@ -21,7 +22,7 @@ trocada=boa.copy();d=ImageDraw.Draw(trocada);d.rectangle((180,60,900,160),fill=(
 PR="!SC.q.some(e=>e.st==='fila'||e.st==='ler')"
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
-    x=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');rede=[True]
+    x=ctx(b,viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');rede=[True]
     x.route(re.compile('https://'),lambda r:r.fulfill(body=OF,content_type='image/png',headers={'access-control-allow-origin':'*'}) if rede[0] and '25' in r.request.url and 'fonts' not in r.request.url and 'api.' not in r.request.url else r.abort())
     g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.goto('http://127.0.0.1:8123/');g.wait_for_function('CAT.ready');g.click('#app [data-act=scan]')
     def foto(f):

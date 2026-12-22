@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import http.server,threading,re,json,os
 from PIL import Image
 from playwright.sync_api import sync_playwright as P
@@ -13,7 +14,7 @@ for i in range(3):
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
     def nova():
-        x=b.new_context(viewport={'width':390,'height':844},service_workers='block',accept_downloads=True);x.route(re.compile('https://'),lambda r:r.abort());g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.goto('http://127.0.0.1:8125/');g.wait_for_timeout(800);return g
+        x=ctx(b,viewport={'width':390,'height':844},service_workers='block',accept_downloads=True);x.route(re.compile('https://'),lambda r:r.abort());g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.goto('http://127.0.0.1:8125/');g.wait_for_timeout(800);return g
     H1="(async()=>{const o=[];for(const c of Object.values(S.cards))for(const f of c.fotos||[]){const b=await ft('readonly',s=>s.get(f));const h=await crypto.subtle.digest('SHA-256',await b.arrayBuffer());o.push(c.id+':'+[...new Uint8Array(h)].slice(0,6).join('-'))}return o.sort().join(' ')})()"
     g=nova();g.evaluate("(()=>{for(const n of ['1','25'])quickAdd('sv3pt5',n)})()")
     for cid,f in(('sv3pt5_1',fs[:1]),('sv3pt5_25',fs[1:])):

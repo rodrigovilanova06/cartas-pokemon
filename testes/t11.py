@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 # Trocas: duas pessoas, link nos dois sentidos, QR lido de volta, dados estranhos.
 import functools,http.server,threading,re
 from playwright.sync_api import sync_playwright as P
@@ -9,7 +10,7 @@ U='http://127.0.0.1:8131/'
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
     def pessoa(js):
-        x=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+        x=ctx(b,viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
         g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));g.goto(U);g.wait_for_function('CAT.ready');g.add_style_tag(content='#toast{display:none}');g.evaluate("window.mais=(s,n,f)=>{const i=s+'_'+n,c=S.cards[i]||(S.cards[i]={id:i,setId:s,num:n,name:getSet(s).byNum[n].name,acqs:[]});c.acqs.push({id:uid(),date:today(),method:'Compra',fin:f})};0");g.evaluate(js);g.evaluate('persist();render()');return g
     # A: 25 Normal x2 (2,50 €), 1 Normal; B: 1 Normal x3, 25 so Reverse; B tem ainda uma repetida de outro set
     a=pessoa("mais('sv3pt5','25','Normal');mais('sv3pt5','25','Normal');mais('sv3pt5','4','Normal');S.cards.sv3pt5_25.mkts={Normal:{price:2.5,currency:'EUR'}}")

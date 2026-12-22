@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import http.server,threading,re,io
 from PIL import Image
 from playwright.sync_api import sync_playwright as P
@@ -11,7 +12,7 @@ def im(c):
     b=io.BytesIO();Image.new('RGB',(245,342),c).save(b,'PNG');return b.getvalue()
 A,B=im((60,120,200)),im((200,90,60));N=[]
 with P() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=b.new_context(viewport={'width':390,'height':844},service_workers='block')
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);x=ctx(b,viewport={'width':390,'height':844},service_workers='block')
     def rota(r):
         u=r.request.url;N.append(u)
         if 'assets.tcgdex' in u and '/swsh9tg/' not in u and '/002/' not in u and '/003/' not in u:return r.fulfill(body=A,content_type='image/png')

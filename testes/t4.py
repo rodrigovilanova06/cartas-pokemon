@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 src=open(RAIZ+'/testes/t2.py').read()
 i=src.index("    g.goto(")
 exec(compile(src[:i]+'''    x.unroute(re.compile('https://')) if False else None

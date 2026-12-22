@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import json,re,functools,http.server,threading
 from playwright.sync_api import sync_playwright as P
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory=RAIZ+'/public')
@@ -13,7 +14,7 @@ def api(r):
     if fail[0]: return r.fulfill(status=500,headers={'access-control-allow-origin':'*'},body='x')
     r.fulfill(status=200,headers={'access-control-allow-origin':'*'},content_type='application/json',body=json.dumps({'variants_detailed':[{'type':'normal','size':'standard','pricing':cm(1,2.5,4)},{'type':'reverse','size':'standard','pricing':cm(1,2.5,4)}]}))
 with P() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);c=b.new_context(viewport={'width':390,'height':844},service_workers='block',accept_downloads=True)
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);c=ctx(b,viewport={'width':390,'height':844},service_workers='block',accept_downloads=True)
     c.route('https://api.tcgdex.net/**',api);c.route(re.compile('https://(images|fonts)'),lambda r:r.abort())
     g=c.new_page();errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
     g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(1000)

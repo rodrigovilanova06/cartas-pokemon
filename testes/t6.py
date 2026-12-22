@@ -1,5 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
 import http.server,threading,re
 from playwright.sync_api import sync_playwright as P
 V=[__import__('json').load(open(RAIZ+'/public/versao.json'))['v']]
@@ -10,7 +11,7 @@ sv=http.server.ThreadingHTTPServer(('127.0.0.1',8126),H);threading.Thread(target
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
     for nome,w,h in(('pequeno',360,640),('iphone',390,844)):
-        x=b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+        x=ctx(b,viewport={'width':w,'height':h},is_mobile=True,has_touch=True,device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
         x.route('**/versao.json*',lambda r:r.fulfill(json={'v':V[0]}))
         g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));n=[0];g.on('load',lambda _:n.__setitem__(0,n[0]+1))
         g.goto('http://127.0.0.1:8126/');g.wait_for_timeout(800);g.evaluate("quickAdd('sv3pt5','25');quickAdd('sv3pt5','25')")
