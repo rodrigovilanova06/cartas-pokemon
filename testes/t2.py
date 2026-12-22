@@ -26,13 +26,21 @@ with P() as p:
     x=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
     g=x.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.on('console',lambda m:m.type=='error' and 'ERR_' not in m.text and E.append(m.text))
     g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900);g.click('[data-act=bulk]');g.click('.panel [data-act=scan]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(900);g.screenshot(path='/tmp/c1.png')
-    t=time.time();g.click('.scshot');g.wait_for_selector('.scbody h3',timeout=60000);print('1ª',round(time.time()-t,1),'s');g.wait_for_timeout(300);g.screenshot(path='/tmp/c2.png');print(g.inner_text('.scbody')[:420]);print(g.evaluate('SC.r.nome.concat(SC.r.fundo)'))
-    g.select_option('#sc-fin','Reverse Holo');g.click('[data-act=scSim]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(500)
-    t=time.time();g.click('.scshot');g.wait_for_selector('.scbody h3',timeout=60000);print('2ª',round(time.time()-t,1),'s','Já tens' in g.inner_text('.scbody'))
-    g.click('[data-act=scNao]');print(g.locator('.scbody .item').count(),'alternativas');g.click('[data-act=scOutra]');g.wait_for_selector('.scshot:enabled')
-    g.set_input_files('#scfile','/tmp/f.png');g.wait_for_selector('.scbody h3',timeout=60000);print('galeria:',g.inner_text('.scbody')[:170].replace('\n',' | '))
+    PR="!SC.q.some(e=>e.st==='fila'||e.st==='ler')"
+    t=time.time()
+    for _ in range(2):g.wait_for_selector('.scshot:enabled');g.click('.scshot')
+    assert g.locator('.scshot').count()==1  # a camara continua aberta
+    g.wait_for_function(PR,timeout=90000);print('2 fotos',round(time.time()-t,1),'s',g.inner_text('#scres'));g.screenshot(path='/tmp/c1.png')
+    g.click('#scfim');g.wait_for_timeout(300);g.screenshot(path='/tmp/c2.png',full_page=False);print(g.inner_text('#sclista')[:300].replace('\n',' | '))
+    assert g.evaluate('Object.keys(S.cards).length')==0  # nada entra antes de confirmar
+    v=g.evaluate("SC.q.map(e=>[e.k&&e.s.id+' '+e.k.num,e.fin,e.direita])");print(v);assert v==[['sv3pt5 25','Normal',True],['sv3pt5 25','Reverse Holo',True]],v
+    g.click('[data-act=scFechar]');assert 'Sair sem adicionar' in g.inner_text('#scan');g.click('#scan [data-act=scRever]')
+    g.click('[data-act=scNao] >> nth=0');g.fill('#sc-proc','bulbasaur 1');g.wait_for_timeout(200);print(g.locator('#sc-ach .item').count(),'a mao');g.click('.scbody .btns [data-act=scRever]')
+    g.click('[data-act=scOutra]')
     for n,im in cenas.items():
         W,H=im.size;k=2*W/2160;fw=int(741*k*1.06);fh=int(fw*88/63);im.crop(((W-fw)//2,(H-fh)//2-int(H*.047),(W+fw)//2,(H+fh)//2-int(H*.047))).save('/tmp/q.png')
-        t=time.time();g.set_input_files('#scfile','/tmp/q.png') if g.locator('#scfile').count() else (g.click('[data-act=scOutra]'),g.wait_for_selector('.scshot:enabled'),g.set_input_files('#scfile','/tmp/q.png'))
-        g.wait_for_selector('.scbody h3',timeout=60000);print(n,round(time.time()-t,1),'s',g.evaluate("[SC.r.certo,SC.r.lista[0]&&SC.r.lista[0].s.name+' '+SC.r.lista[0].k.num]"))
-    g.click('[data-act=scFechar]');print(g.inner_text('.hero').replace('\n',' '),E)
+        t=time.time();g.set_input_files('#scfile','/tmp/q.png');g.wait_for_timeout(1500);g.wait_for_function(PR,timeout=90000)
+        r=g.evaluate("(e=>[e.lido.certo,e.s&&e.s.name+' '+e.k.num,e.direita])(SC.q.at(-1))");print(n,round(time.time()-t,1),'s',r);assert r[1]=='151 25',r
+    g.set_input_files('#scfile','/tmp/f.png');g.wait_for_timeout(1500);g.wait_for_function(PR,timeout=90000);print('foto inteira',g.evaluate("(e=>[e.s&&e.s.name+' '+e.k.num,e.direita])(SC.q.at(-1))"))
+    g.click('#scfim');n=g.evaluate('SC.q.length');g.click('[data-act=scTira] >> nth=0');assert g.evaluate('SC.q.length')==n-1
+    g.click('[data-act=scFechar]');g.click('[data-act=scSair]');assert g.evaluate('Object.keys(S.cards).length')==0;print(E);assert not E

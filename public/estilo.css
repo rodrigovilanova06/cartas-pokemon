@@ -36,10 +36,10 @@ body.cat{background:var(--bg)}
 .cph{margin:6px 0 10px}
 .cph .mh,.mkt .mh{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
 .phgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--line)}
+.ph{position:relative;aspect-ratio:67/92;border-radius:12px;overflow:hidden;background:var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .phx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1}
-.phadd{aspect-ratio:3/4;border-radius:12px;border:2px dashed var(--line);background:none;color:var(--mute);font:inherit;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.phadd{aspect-ratio:67/92;border-radius:12px;border:2px dashed var(--line);background:none;color:var(--mute);font:inherit;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .phadd span{font-size:12px}
 .bkform{margin-top:6px}
 .bkbtns{display:flex;gap:10px;margin:12px 0 4px}.bkbtns .btn{flex:1}
@@ -249,3 +249,32 @@ textarea.code{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monos
 .trset small,.trrow small{display:block;color:var(--mute);font-size:13px}
 .trrow .r{flex:none;font-size:14px;font-weight:600}
 .trsoma{margin-top:16px}
+/* digitalizar em série */
+.scfim{justify-self:end;border:0;background:var(--acc);border-radius:99px;min-height:48px;padding:0 16px;color:var(--accink);font-weight:700}
+.scres{position:absolute;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100% - 32px);background:rgba(0,0,0,.72);color:#fff;border-radius:14px;padding:9px 14px;font-weight:600;font-size:15px;text-align:center}
+.scres:empty{display:none}.scres.mau{background:#b3261e}
+.sccam.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .25s forwards;pointer-events:none}
+@keyframes fl{to{opacity:0}}
+.scc{display:grid;grid-template-columns:84px 1fr auto 36px;gap:0 12px;align-items:start;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px;margin-bottom:12px}
+.scc.falta{box-shadow:0 0 0 2px #e8960c}
+.scc .t{min-width:0;grid-column:2}.scc .t b{display:block;font-size:17px}.scc .t small{display:block;color:var(--mute);font-size:13px}
+.scc .x{grid-column:4;grid-row:1;border:0;background:none;color:var(--mute);font-size:18px;min-width:36px;min-height:44px;padding:0}
+.scft{border:0;padding:0;background:var(--line);border-radius:8px;overflow:hidden;width:84px;aspect-ratio:67/92;display:block}
+.scft img{width:100%;height:100%;object-fit:contain;display:block}
+.scofi{grid-column:3;grid-row:1;width:56px;border-radius:4px}
+.scb{grid-column:1/-1;margin-top:12px}
+.scv{display:flex;flex-wrap:wrap;gap:8px}
+.scv button{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:0 15px;font-weight:600;font-size:14px}
+.scv [aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.scl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.scl .lnk{min-height:40px}
+.scdu{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.scaut{border-radius:14px;padding:11px 13px;margin-top:8px;background:var(--bg);font-size:14px}
+.scaut p{margin:3px 0 6px}.scaut.bom b{color:var(--ok)}
+.scaut.mau{background:var(--accsoft);outline:2px solid var(--acc)}.scaut.mau>b{color:var(--acc);font-size:16px}
+.scguia summary{min-height:32px;font-weight:600;cursor:pointer}.scguia ul{margin:4px 0;padding-left:20px}.scguia li{margin-bottom:5px}
+.scbody>.scfoto{display:block;max-width:44%;margin:0 0 12px}
+.scaj{position:relative;margin:0 auto;touch-action:none;user-select:none}
+.scaj img{width:100%;height:100%;display:block;pointer-events:none}
+.scaj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scaj polygon{fill:rgba(226,54,43,.12);stroke:#ff3b2f;stroke-width:2;vector-effect:non-scaling-stroke}
+.scaj circle{fill:rgba(255,255,255,.35);stroke:#ff3b2f;stroke-width:3;vector-effect:non-scaling-stroke}

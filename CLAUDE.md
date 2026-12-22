@@ -12,10 +12,12 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - Textos sempre em português de Portugal, a tratar por tu.
 
 ## Ficheiros
-- `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
+- `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/recorte.js`: cantos, endireitar e recortar com 2 mm, comparação com a imagem oficial. `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão.
 
 ## Decisões do dono
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
 - Na lista há uma linha por carta, com imagem, número à direita e as versões por baixo com certinhos.
+- Digitalizar é em série: as fotos todas primeiro, depois rever e escolher a versão de cada carta, e só então entram na coleção.
+- O aviso de carta falsa mostra só sinais de alerta. Nunca escrever que uma carta é verdadeira: uma foto não o prova.

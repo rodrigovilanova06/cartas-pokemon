@@ -3,9 +3,12 @@ RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src=open(RAIZ+'/testes/t2.py').read()
 i=src.index("    g.goto(")
 exec(compile(src[:i]+'''    x.unroute(re.compile('https://')) if False else None
-    g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900);g.click('#app [data-act=scan]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(700)
-    g.click('.scshot');g.wait_for_selector('#sc-fin');g.click('[data-act=scSim]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(500)
-    g.click('.scshot');g.wait_for_selector('#sc-fin');print('sugere',g.input_value('#sc-fin'));g.click('[data-act=scSim]');g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(500);g.click('[data-act=scFechar]')
+    g.goto('http://127.0.0.1:8123/');g.wait_for_timeout(900);g.click('#app [data-act=scan]')
+    for _ in range(2):g.wait_for_selector('.scshot:enabled');g.wait_for_timeout(700);g.click('.scshot')
+    g.wait_for_function("!SC.q.some(e=>e.st==='fila'||e.st==='ler')",timeout=90000);g.click('#scfim')
+    for i in range(g.locator('[data-act=scEesta]').count()):g.click('[data-act=scEesta] >> nth=0')
+    g.locator('.scv').nth(1).locator('button',has_text='Normal').click();g.click('.scv >> nth=1 >> text=Reverse Holo');g.fill('#sc-pr','5,01');g.click('#sc-ok');g.wait_for_selector('#scan',state='hidden')
+    ac=g.evaluate("S.cards.sv3pt5_25.acqs.map(a=>[a.fin,a.price])");print(ac);assert ac==[['Normal',2.51],['Reverse Holo',2.5]],ac
     g.click('[data-act=htab][data-t=mine]');g.click('[data-act=openSet]');g.click('[data-act=chip][data-num="25"] >> nth=0');g.wait_for_selector('.ph img')
     q=lambda:[t.replace('\\n',' ') for t in g.locator('.cprow').all_inner_texts()]
     print('fotos',g.locator('.ph img').count(),g.evaluate("(()=>{const i=document.querySelector('.ph img');return i.naturalWidth+'x'+i.naturalHeight})()"),q())

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.14';
+const VERSAO='2026-12-22.15';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -678,10 +678,10 @@ function cpMuda(id,f,d){
   toast(nome+' retirada',()=>{const k=S.cards[id];if(!k)return;k.acqs.splice(x.i,0,x.a);persist();keepY(render);if($('#mkt')&&$('#mkt').dataset.id===id)reabrir(id)});
 }
 /* guarda na carta a foto tirada ao digitalizar */
-async function guardarFoto(id,cv){
+async function guardarFoto(id,cv){/* canvas ou imagem já feita */
   if(!cv)return;
   try{
-    const b=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)),f=uid();
+    const b=cv instanceof Blob?cv:await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)),f=uid();
     await ft('readwrite',o=>o.put(b,f));const c=S.cards[id];
     if(!c){ft('readwrite',o=>o.delete(f)).catch(()=>{});return}
     (c.fotos=c.fotos||[]).push(f);persist();if($('#cphotos')&&$('#cphotos').dataset.id===id)photosRender();
