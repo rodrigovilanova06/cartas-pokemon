@@ -1,11 +1,16 @@
 'use strict';
-const VERSAO='2026-12-22.9';
+const VERSAO='2026-12-22.10';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
 const BOLAS={P:'Poké Ball',M:'Master Ball',L:'Love Ball',F:'Friend Ball',Q:'Quick Ball',D:'Dusk Ball',T:'Team Rocket'};
 /* versões reais desta carta (códigos do catálogo) */
-function decVers(v){
+function decVers(v,rar,data){
+  /* Holo e Reverse não têm Normal. Quando a fonte traz as três, uma é promocional: nas raras holo sai a Normal, nas outras sai a Holo */
+  if(/N/.test(v)&&/H/.test(v)&&/R/.test(v)){
+    const r=String(rar||'').toLowerCase(),holo=/holo/.test(r)||(!/^(common|uncommon|rare)$/.test(r))||(r==='rare'&&String(data)>='2023-03');
+    v=v.replace(holo?'N':'H','');
+  }
   const o=[],h=!v.includes('N')&&v.includes('H')?' Holo':'';
   if(v.includes('N'))o.push('Normal');if(v.includes('H'))o.push('Holo');if(v.includes('R'))o.push('Reverse Holo');
   for(const b in BOLAS)if(v.includes(b))o.push(BOLAS[b]);
@@ -107,7 +112,7 @@ async function loadCatalog(){
     const r=await fetch('/catalog.json');if(!r.ok)throw new Error('http');
     CAT.sets=[];CAT.byId={};
     (await r.json()).forEach(x=>{
-      const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:'',vs:k[4]?decVers(k[4]):null}));
+      const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:'',vs:k[4]?decVers(k[4],k[2],x.date):null}));
       const byNum={};cards.forEach(k=>{byNum[k.num]=k});
       const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',cards,byNum,catalog:true};
       CAT.sets.push(s);CAT.byId[s.id]=s;
@@ -144,7 +149,12 @@ function colForm(title,val,cb){
 const PR={run:false,done:0,total:0,bad:0};
 const okM=m=>m&&typeof m.price==='number'&&m.price>=0;
 function defFin(c,s){const k=s&&s.byNum&&s.byNum[c.num];return variantsOf(s,k)[0]}
-function finOf(a,c,s){return a.fin||defFin(c,s)}
+function finOf(a,c,s){
+  if(!a.fin)return defFin(c,s);
+  /* registada como Normal numa carta que só existe em Holo: conta como Holo */
+  if(a.fin==='Normal'){const k=s&&s.catalog&&kOf(s,c.num);if(k&&k.vs&&!k.vs.includes('Normal')&&k.vs.includes('Holo'))return'Holo'}
+  return a.fin;
+}
 const finsOf=(c,s)=>[...new Set((c.acqs||[]).map(a=>finOf(a,c,s)))];
 function mktOf(c,s,fin){
   if(c.mkts&&okM(c.mkts[fin]))return c.mkts[fin];
@@ -473,6 +483,7 @@ function openAdd(pre={}){
   if(ed){ed.a=ed.c&&ed.c.acqs.find(a=>a.id===pre.edit.acqId);if(!ed.a)return}
   const setId=ed?ed.c.setId:(getSet(pre.setId)?pre.setId:(getSet(S.lastSet)?S.lastSet:(mySets()[0]?.id||'')));
   const a=ed?ed.a:{date:today(),method:pre.method||S.lastMethod||'Compra',price:null,from:pre.from||'',cond:'',notes:'',fin:pre.fin||''};
+  const finA=ed?(a.fin?finOf(a,ed.c,getSet(setId)):''):a.fin;
   const opts=(arr,sel)=>arr.map(o=>`<option value="${esc(o)}" ${o===sel?'selected':''}>${esc(o||'—')}</option>`).join('');
   openSheet(`<h3>${ed?'Editar registo':'Registar carta'}</h3><form id="addform" autocomplete="off">
   <div class="fld"><span>Set</span>${ed?'':'<input class="q" id="f-setq" type="search" placeholder="Procurar set…" autocomplete="off">'}<select id="f-set" ${ed?'disabled':''}>${setOptionsHtml(setId,'',!ed)}</select></div>
@@ -504,8 +515,8 @@ function openAdd(pre={}){
     $('#f-hint').innerHTML=L.map(esc).join('<br>');
   };
   const finRefresh=first=>{
-    const {s,k}=cur(),sel=$('#f-fin'),list=variantsOf(s,k).slice(),v=first?a.fin:sel.value;
-    if(ed&&a.fin&&!list.includes(a.fin))list.unshift(a.fin);
+    const {s,k}=cur(),sel=$('#f-fin'),list=variantsOf(s,k).slice(),v=first?finA:sel.value;
+    if(ed&&finA&&!list.includes(finA))list.unshift(finA);
     sel.innerHTML=opts(list,'');sel.value=v&&list.includes(v)?v:list[0];
   };
   $('#f-set').onchange=()=>{hint();finRefresh()};
@@ -680,7 +691,7 @@ function openCard(id){
   openSheet(`<h3>#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note">${esc(s?.name||'')} · ${c.acqs.length} ${c.acqs.length===1?'cópia':'cópias'}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
   ${copiasHtml(c,s)}<div class="mkt" id="mkt" data-id="${esc(id)}"></div><div class="cph" id="cphotos" data-id="${esc(id)}"></div><label class="fld"><span>Nome</span><input id="c-name" value="${esc(c.name)}" placeholder="Nome da carta"></label>
-  ${c.acqs.map((a,i)=>`<div class="acq"><div class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></div><p>${fmtDate(a.date)}${a.from?' · '+esc(a.from):''}${a.fin?' · '+esc(a.fin):''}${a.cond?' · '+esc(a.cond):''}</p>${a.notes?`<p>${esc(a.notes)}</p>`:''}<div class="a"><button data-act="editAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Editar</button><button class="d" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Apagar</button></div></div>`).join('')}
+  ${c.acqs.map((a,i)=>`<div class="acq"><div class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></div><p>${fmtDate(a.date)}${a.from?' · '+esc(a.from):''}${a.fin?' · '+esc(finOf(a,c,s)):''}${a.cond?' · '+esc(a.cond):''}</p>${a.notes?`<p>${esc(a.notes)}</p>`:''}<div class="a"><button data-act="editAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Editar</button><button class="d" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Apagar</button></div></div>`).join('')}
   <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="addCopy" data-id="${esc(id)}">+ Cópia com detalhes</button></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
   mktRender(c);photosRender();
