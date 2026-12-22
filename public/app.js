@@ -376,9 +376,9 @@ function rMore(){
   <div class="card2"><p><b>Valor das cartas</b><br><span class="note">Atualiza sozinho na primeira vez que abres a app em cada dia. <span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
   <div class="card2"><p><b>Histórico</b><br><span class="note">Todas as aquisições, da mais recente para a mais antiga.</span></p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
   <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
-  <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). As fotos não vão na cópia.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
+  <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). A cópia leva também as tuas fotos; a folha não.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b><br><span class="note">Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.</span></p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando.</span></p></div>
+  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando: leva as cartas e as fotos.</span></p></div>
   <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
@@ -656,21 +656,49 @@ function quickAdd(setId,num){
 }
 
 /* ---------- cópias ---------- */
-const exportData=()=>({app:'cartas-pokemon',version:2,exported:new Date().toISOString(),sets:Object.values(S.sets),cards:Object.values(S.cards).map(({fotos,...c})=>c)});
+const exportData=()=>({app:'cartas-pokemon',version:2,exported:new Date().toISOString(),sets:Object.values(S.sets),cards:Object.values(S.cards)});
 function csvText(){
   const q=v=>{v=String(v??'');if(/^[=+@-]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
   const rows=[['Set','Número','Nome','Data','Método','Preço','Onde / com quem','Versão','Estado','Notas','Valor de mercado','Moeda']];
   Object.values(S.cards).sort((a,b)=>((getSet(a.setId)||{}).name||'').localeCompare((getSet(b.setId)||{}).name||'')||cmpNum(a,b)).forEach(c=>c.acqs.forEach(a=>{const s=getSet(c.setId),m=mktOf(c,s,finOf(a,c,s));rows.push([(s||{}).name||'',c.num,c.name,a.date,a.method,a.price==null?'':String(a.price).replace('.',','),a.from,a.fin||'',a.cond,a.notes,m?String(m.price).replace('.',','):'',m?m.currency:''])}));
   return'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');
 }
+const mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
+const paraTexto=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+/* cópia completa: as fotos seguem em base64, uma a uma, para não encher a memória */
+async function exportarTudo(){
+  const d=exportData(),ids=d.cards.flatMap(c=>c.fotos||[]),partes=[JSON.stringify(d).slice(0,-1)+',"fotos":{'];let n=0,falta=0;
+  for(const id of ids){
+    if(n%10===0)toast('A preparar a cópia… '+n+' de '+ids.length+(ids.length===1?' foto':' fotos'));
+    let b=null;try{b=await ft('readonly',o=>o.get(id))}catch(e){}
+    if(!b){falta++;continue}
+    partes.push(new Blob([(n?',':'')+JSON.stringify(id)+':"'+await paraTexto(b)+'"']));n++;
+  }
+  partes.push('}}');const f=new Blob(partes,{type:'application/json'});
+  guardar('cartas-pokemon-'+today()+'.json',f,'application/json');
+  toast('Cópia guardada: '+d.cards.length+(d.cards.length===1?' carta':' cartas')+' e '+n+(n===1?' foto':' fotos')+' ('+mb(f.size)+')'+(falta?'. '+falta+' foto(s) não foram encontradas.':''));
+}
 function guardar(nome,texto,tipo){
-  const u=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Ficheiro guardado nas transferências');
+  const u=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Ficheiro guardado nas transferências');
 }
 function importSheet(){
-  openSheet(`<h3>Importar cópia</h3><p class="note">Escolhe o ficheiro JSON exportado ou cola o texto abaixo. As cartas juntam-se às atuais; se a mesma carta existir nas duas, fica a da cópia.</p><label class="fld"><span>Ficheiro</span><input type="file" id="i-file" accept=".json,application/json"></label><textarea class="code" id="i-text" placeholder="Ou cola aqui o texto da cópia"></textarea><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" id="i-go">Importar</button></div>`);
-  $('#i-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#i-text').value=await f.text()};
-  $('#i-go').onclick=()=>{
-    let j;try{j=JSON.parse($('#i-text').value);if(!j||!Array.isArray(j.sets)||!Array.isArray(j.cards))throw 0}catch(e){return toast('Texto inválido. Usa uma cópia exportada da app.')}
+  openSheet(`<h3>Importar cópia</h3><p class="note">Escolhe o ficheiro JSON exportado ou cola o texto abaixo. As cartas juntam-se às atuais; se a mesma carta existir nas duas, fica a da cópia. As fotos juntam-se às que já tens.</p><label class="fld"><span>Ficheiro</span><input type="file" id="i-file" accept=".json,application/json"></label><textarea class="code" id="i-text" placeholder="Ou cola aqui o texto da cópia"></textarea><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" id="i-go">Importar</button></div>`);
+  let ficheiro=null;
+  $('#i-file').onchange=async e=>{ficheiro=e.target.files[0]||null;if(ficheiro)$('#i-text').value=''};
+  $('#i-go').onclick=async()=>{
+    const bt=$('#i-go'),col=lsKey();bt.disabled=true;bt.textContent='A importar…';const livre=()=>{bt.disabled=false;bt.textContent='Importar'};
+    let j;try{j=JSON.parse($('#i-text').value.trim()||(ficheiro?await ficheiro.text():''));if(!j||!Array.isArray(j.sets)||!Array.isArray(j.cards))throw 0}catch(e){livre();return toast('Texto inválido. Usa uma cópia exportada da app.')}
+    /* fotos primeiro: só entram na carta as que ficaram mesmo guardadas */
+    const novas=new Set(),fj=j.fotos&&typeof j.fotos==='object'?Object.entries(j.fotos):[];let mal=0;
+    for(const[k,v]of fj){
+      try{
+        if(!/^\w{4,40}$/.test(k)||typeof v!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(v))throw 0;
+        const t=atob(v.slice(v.indexOf(',')+1)),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);
+        await ft('readwrite',o=>o.put(new Blob([a],{type:v.slice(5,v.indexOf(';'))}),k));novas.add(k);
+      }catch(e){mal++}
+      if((novas.size+mal)%10===0)bt.textContent='A importar… '+(novas.size+mal)+'/'+fj.length;
+    }
+    if(col!==lsKey()){livre();return toast('Mudaste de coleção a meio. Importa de novo.')}
     let nc=0;const T=(v,n)=>String(v||'').slice(0,n),okId=v=>/^[\w.-]{1,60}$/.test(String(v));
     const mk=m=>({price:m.price,currency:m.currency,basis:T(m.basis,60),source:T(m.source,40),url:'',note:T(m.note,200),at:T(m.at,10)});
     j.sets.forEach(s=>{if(s&&okId(s.id)&&s.name)S.sets[s.id]={id:String(s.id),name:T(s.name,80),total:+s.total||0,createdAt:+s.createdAt||Date.now(),...(s.catalog?{catalog:true}:{})}});
@@ -678,9 +706,9 @@ function importSheet(){
       if(!c||!okId(c.id)||!c.setId||!Array.isArray(c.acqs))return;
       const old=S.cards[c.id],ms={};
       if(c.mkts&&typeof c.mkts==='object')Object.entries(c.mkts).forEach(([k,m])=>{if(okM(m)&&(m.currency==='EUR'||m.currency==='USD'))ms[T(k,30)]=mk(m)});
-      S.cards[c.id]={id:String(c.id),setId:String(c.setId),num:String(c.num),name:T(c.name,80),mkts:ms,...(old&&old.fotos?{fotos:old.fotos}:{}),acqs:c.acqs.filter(Boolean).map(a=>({id:okId(a.id)?String(a.id):uid(),date:a.date||today(),method:a.method||'Outro',price:a.price==null||isNaN(+a.price)?null:+a.price,from:a.from||'',cond:a.cond||'',notes:a.notes||'',fin:a.fin||''}))};nc++;
+      S.cards[c.id]={id:String(c.id),setId:String(c.setId),num:String(c.num),name:T(c.name,80),mkts:ms,...(l=>l.length?{fotos:l}:{})([...new Set([...(old&&old.fotos||[]),...(Array.isArray(c.fotos)?c.fotos.filter(f=>novas.has(f)):[])])]),acqs:c.acqs.filter(Boolean).map(a=>({id:okId(a.id)?String(a.id):uid(),date:a.date||today(),method:a.method||'Outro',price:a.price==null||isNaN(+a.price)?null:+a.price,from:a.from||'',cond:a.cond||'',notes:a.notes||'',fin:a.fin||''}))};nc++;
     });
-    persist();closeSheet();S.htab='mine';render();toast(nc+(nc===1?' carta importada':' cartas importadas'));atualizarPrecos();
+    persist();closeSheet();S.htab='mine';render();toast(nc+(nc===1?' carta':' cartas')+(novas.size?' e '+novas.size+(novas.size===1?' foto':' fotos'):'')+' importadas'+(mal?'. '+mal+' foto(s) falharam: pode faltar espaço.':''));atualizarPrecos();
   };
 }
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Não foi possível copiar')}}
@@ -713,7 +741,7 @@ const A={
   delAcq(t){const c=S.cards[t.dataset.id];if(!c)return;confirmSheet('Apagar este registo?','Remove esta cópia da coleção.','Apagar',()=>{c.acqs=c.acqs.filter(a=>a.id!==t.dataset.a);if(!c.acqs.length){fotosApagar(c);delete S.cards[c.id]}persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
   copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>!r.extra).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},
   copyDupes(){copy('Repetidas:\n'+dupRows().map(({s,cs})=>s.name+': '+cs.map(c=>'#'+c.num+(c.name?' '+c.name:'')+' ('+dupTxt(c,s)+')').join(', ')).join('\n'),'Lista copiada')},
-  exportJson(){guardar('cartas-pokemon.json',JSON.stringify(exportData(),null,1),'application/json')},
+  async exportJson(t){t.disabled=true;try{await exportarTudo()}catch(e){toast('Não consegui criar a cópia. Tenta de novo.')}t.disabled=false},
   exportCsv(){guardar('cartas-pokemon.csv',csvText(),'text/csv;charset=utf-8')},
   importSheet(){importSheet()},
   colsSheet(){colsSheet()},
