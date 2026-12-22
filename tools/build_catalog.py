@@ -1,0 +1,45 @@
+import json,re,glob,os,sys,unicodedata
+P,T,OUT=sys.argv[1:4]
+nrm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',(s or '').lower()))
+def nn(v):
+    v=re.sub(r'[^A-Z0-9]','',str(v).upper()); return str(int(v)) if v.isdigit() else v
+# tcgdex
+ts={}
+for f in glob.glob(T+'/data/*/*.ts'):
+    t=open(f).read(); m=re.search(r'\bid: *["\']([^"\']+)',t); d=f[:-3]
+    if not m or not os.path.isdir(d) or 'TCG Pocket' in f: continue
+    n=re.search(r'\ben: *(["\'])(.+?)\1',t); cards={}
+    for c in glob.glob(glob.escape(d)+'/*.ts'):
+        x=open(c).read(); k=re.search(r'\bname: *\{[^}]*?\ben: *(?:"([^"]+)"|\'([^\']+)\')',re.sub(r'(?s)\b(attacks|abilities|item): *\[.*?\n\t\],?','',x))
+        cards[os.path.basename(c)[:-3]]=(k.group(1) or k.group(2)) if k else ''
+    ts[m.group(1)]=dict(name=n.group(2) if n else '',cards=cards)
+MAN={'me55':'30th','me55c':'30th-c','sm35':'sm3.5','sm75':'sm7.5','sma':'sma','swsh35':'swsh3.5','swsh45':'swsh4.5','swsh45sv':'swsh4.5sv','pgo':'swsh10.5','swsh12pt5':'swsh12.5','swsh12pt5gg':'swsh12.5gg','zsv10pt5':'sv10.5b','rsv10pt5':'sv10.5w','cel25c':'cel25cc','bp':'bog','base6':'lc'}
+sets=json.load(open(P+'/sets/en.json')); sets.sort(key=lambda s:s['releaseDate'],reverse=True)
+out=[];tot=hit=0;bad=[]
+for s in sets:
+    cs=json.load(open(f"{P}/cards/en/{s['id']}.json"))
+    # candidate sets scored by number+name agreement
+    best=(0,None)
+    for tid,t in ts.items():
+        by={nn(k):nrm(v) for k,v in t['cards'].items()}
+        sc=sum(1 for c in cs if by.get(nn(c['number']))==nrm(c['name']))
+        if tid==MAN.get(s['id'],s['id']) : sc+=.5
+        if sc>best[0]: best=(sc,tid)
+    tid=best[1] if best[0]>=max(3,.4*len(cs)) else None
+    loc={nn(k):(k,nrm(v)) for k,v in ts[tid]['cards'].items()} if tid else {}
+    rows=[];h=0
+    for c in cs:
+        l=loc.get(nn(c['number'])); r=[c['number'],c['name'],c.get('rarity','')]
+        a=nrm(c['name'])
+        if l and (l[1]==a or a in l[1] or l[1] in a): r.append(l[0]);h+=1
+        rows.append(r)
+    tot+=len(cs);hit+=h
+    if h<len(cs)*.95: bad.append((s['id'],s['name'],tid,h,len(cs)))
+    o=dict(id=s['id'],name=s['name'],series=s['series'],pt=s.get('printedTotal',0),n=len(cs),code=s.get('ptcgoCode',''),date=s['releaseDate'].replace('/','-'),c=rows)
+    if tid:o['t']=tid
+    if 'scrydex' in cs[0]['images']['large']:o['h']=1
+    out.append(o)
+def srt(k):return (0,int(k[0])) if k[0].isdigit() else (1,0)
+for o in out:o['c'].sort(key=lambda r:(srt(r),r[0]))
+open(OUT,'w').write('[\n'+',\n'.join(json.dumps(o,ensure_ascii=False,separators=(',',':')) for o in out)+'\n]\n')
+print(len(out),'sets',tot,'cards, mapped',hit);[print(b) for b in bad]

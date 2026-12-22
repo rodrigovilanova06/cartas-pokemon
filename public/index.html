@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>As minhas cartas Pokémon</title>
+<meta name="description" content="Regista a tua coleção de cartas Pokémon e vê o valor atualizado todos os dias.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e2362b">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" aria-label="Principal">
+  <button data-act="nav" data-v="home"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="12" height="16" rx="2"/><path d="M8 2.5h10.5a2 2 0 0 1 2 2V17"/></svg>Coleção</button>
+  <button data-act="nav" data-v="catalog"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Sets</button>
+  <button class="navadd" data-act="bulk" aria-label="Adicionar cartas"><span>+</span></button>
+  <button data-act="nav" data-v="dupes"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Repetidas</button>
+  <button data-act="nav" data-v="more"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Mais</button>
+</nav>
+<div id="sheet" hidden><div class="bd" data-act="closeSheet"></div><div class="panel" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script src="/precos.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
