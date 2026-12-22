@@ -7,3 +7,5 @@ App estática (sem servidor nem chaves). A Vercel publica a pasta `public/` a ca
 - `public/camara.js` e `public/ler.js`: digitalização com a câmara. A leitura (Tesseract, em `public/ocr/`, licença Apache 2.0) corre no aparelho.
 - `public/catalog.json`: sets e cartas. Para incluir sets novos, clonar `PokemonTCG/pokemon-tcg-data` e `tcgdex/cards-database` e correr
   `python3 tools/build_catalog.py pokemon-tcg-data cards-database public/catalog.json`
+
+Ao publicar, muda `VERSAO` em `public/app.js` e o valor em `public/versao.json` (iguais): as apps abertas recarregam sozinhas.

@@ -1,4 +1,5 @@
 'use strict';
+const VERSAO='2026-12-22.6';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -379,7 +380,7 @@ function rMore(){
   <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). A cópia leva também as tuas fotos; a folha não.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b><br><span class="note">Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.</span></p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
   <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando: leva as cartas e as fotos.</span></p></div>
-  <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.</span></p></div>
+  <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.<br>Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
 
@@ -768,6 +769,22 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 window.addEventListener('storage',e=>{if(e.key===lsKey()&&$('#sheet').hidden&&!PR.run){loadLocal();keepY(render)}});
+
+/* ---------- atualização da app ---------- */
+async function verVersao(){
+  try{
+    const r=await fetch('/versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=String((await r.json()).v||'');if(!v||v===VERSAO)return;
+    /* não interrompe quem está a escrever ou a digitalizar */
+    if(!$('#sheet').hidden||($('#scan')&&!$('#scan').hidden)||PR.run){setTimeout(verVersao,20000);return}
+    if(sessionStorage.getItem('v-tentada')===v)return;sessionStorage.setItem('v-tentada',v);
+    location.reload();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verVersao()});
+window.addEventListener('pageshow',e=>{if(e.persisted)verVersao()});
+setInterval(()=>{if(!document.hidden)verVersao()},600e3);
+setTimeout(verVersao,3000);
 
 /* ---------- arranque ---------- */
 loadLocal();render();loadCatalog();
