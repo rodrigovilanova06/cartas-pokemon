@@ -74,10 +74,17 @@ async function trQr(){
   if(url.length>TRMAX){box.innerHTML='<p class="note">A lista é grande demais para um QR. Usa o link, ou desmarca alguns sets.</p>';return}
   try{
     await trScript('/qr/qrcode.min.js','qrcode');if(url!==TR.url||!$('#tr-qr'))return;
-    const q=qrcode(0,'L');q.addData(url,'Byte');q.make();
-    const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
-    $('#tr-qr').innerHTML=`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Código QR da minha lista de trocas"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#000" d="${d}"/></svg>`;
+    $('#tr-qr').innerHTML=trSvg(url,'Código QR da minha lista de trocas');
   }catch(e){if($('#tr-qr'))$('#tr-qr').innerHTML='<p class="note">Não consegui criar o QR. Usa o link.</p>'}
+}
+async function trDesenhaQr(id,url,nome){
+  const b=()=>document.getElementById(id);
+  try{await trScript('/qr/qrcode.min.js','qrcode');if(b())b().innerHTML=trSvg(url,nome)}catch(e){if(b())b().innerHTML='<p class="note">Não consegui criar o QR. Usa o link.</p>'}
+}
+function trSvg(url,nome){
+  const q=qrcode(0,'L');q.addData(url,'Byte');q.make();
+  const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
+  return`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${esc(nome)}"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#000" d="${d}"/></svg>`;
 }
 async function trPartilhar(dados,copiado){
   if(navigator.share){try{await navigator.share(dados);return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -87,6 +94,7 @@ const trMeuLink=()=>location.origin+'/#troca='+trCod(trNome(),new Set(trMeus().m
 
 /* ---------- a lista da outra pessoa ---------- */
 function trReceber(txt){
+  TR.com=null;
   const o=trLer(txt);
   if(!o)return toast('Isto não é um link de trocas desta app');
   if(o.outra&&!o.tem.length&&!o.faltam.length)return toast('As duas apps têm versões diferentes. Fechem e voltem a abrir as duas.');
@@ -99,7 +107,7 @@ function trReceber(txt){
   const quem=o.nome||'a outra pessoa',vazio=!owned().length;
   const lista=(l,k)=>l.map((x,i)=>{const p=trPos(x.s)[x.i];return`<label class="trrow"><input type="checkbox" data-trk="${k}" data-i="${i}">${cardMini(x.s,p.k.num,true,p.k.rarity)}<span class="t"><b>${esc(p.k.name)}</b><small>#${esc(p.k.num)} · ${esc(x.s.name)}${x.novo?' · set novo para ti':''}</small><small>${esc(p.f)}</small></span><span class="r">${x.cent?'≈ '+eur(x.cent/100):'Sem valor'}</span></label>`}).join('');
   openSheet(`<h3>Troca com ${esc(quem)}</h3>
-  ${vazio?`<div class="card2"><p><b>Ainda não há cartas neste navegador</b></p><p class="note">Se tens a app no ecrã principal do telemóvel, as tuas cartas estão lá. Copia o link, abre a app e escolhe Repetidas → Trocar com alguém → Colar link.</p><button class="btn wide" data-act="trCopiarRec">Copiar este link</button></div>`:''}
+  ${vazio?`<div class="card2"><p><b>Ainda não há cartas neste navegador</b></p><p class="note">Se tens a app no ecrã principal do telemóvel, as tuas cartas estão lá. Copia o link, abre a app e escolhe Comunidade → Trocas → Trocar com alguém → Colar link.</p><button class="btn wide" data-act="trCopiarRec">Copiar este link</button></div>`:''}
   ${o.outra?'<p class="note">Alguns sets não puderam ser comparados, porque as duas apps têm versões diferentes.</p>':''}
   <h2>Podes receber (${TR.recebo.length})</h2>${TR.recebo.length?`<div class="list">${lista(TR.recebo,'recebo')}</div>`:'<p class="note">Não tem repetida nenhuma carta que te falte.</p>'}
   <h2>Podes dar (${TR.dou.length})</h2>${TR.dou.length?`<div class="list">${lista(TR.dou,'dou')}</div>`:'<p class="note">Não tens repetida nenhuma carta das que procura.</p>'}
@@ -137,7 +145,7 @@ async function trCam(){
   d.innerHTML=`<div class="sccam"><video id="trv" playsinline muted autoplay></video><div class="scframe trframe"></div><button type="button" class="scx" data-act="trCamX" aria-label="Fechar">✕</button><p class="sctip" id="trtip">A abrir a câmara…</p><div class="scbar"><button type="button" class="scgal" data-act="trGal">Galeria</button></div><input type="file" id="trfile" accept="image/*" hidden></div>`;
   document.body.append(d);
   const tip=t=>{const e=$('#trtip');if(e)e.textContent=t};
-  const achou=t=>{if(!/#troca=/.test(t)){tip('Este QR não é de uma lista de trocas');return false}trCamFechar();trReceber(t);return true};
+  const achou=t=>{if(/#amigo=/.test(t)){trCamFechar();coReceber(t);return true}if(!/#troca=/.test(t)){tip('Este QR não é desta app');return false}trCamFechar();trReceber(t);return true};
   $('#trfile').onchange=async e=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);
     try{await trScript('/qr/jsQR.min.js','jsQR');const i=new Image();i.src=u;await i.decode();if(run!==TR.run)return;const t=trVer(i,i.naturalWidth,i.naturalHeight);if(t)achou(t);else tip('Não encontrei nenhum QR nessa imagem')}

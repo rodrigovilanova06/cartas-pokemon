@@ -19,7 +19,7 @@ with P() as p:
     g.click('[data-act=quick][data-num="25"]');g.wait_for_timeout(100);g.screenshot(path='/tmp/v1.png')
     for f in('miss','have','dup'):g.click(f'[data-f={f}]');print(f,g.locator('#setlist .item').count())
     g.click('[data-f=all]');g.click('.item.split:first-child .rowmain');g.click('[data-act=addCopy]');g.click('#addform [type=submit]');g.wait_for_timeout(200);print(st())
-    g.click('[data-f=dup]');print('dup',g.locator('#setlist .item').count());g.click('[data-t=stats]');g.screenshot(path='/tmp/v2.png');g.click('[data-v=dupes]');print(g.inner_text('#app').replace('\n',' '))
+    g.click('[data-f=dup]');print('dup',g.locator('#setlist .item').count());g.click('[data-t=stats]');g.screenshot(path='/tmp/v2.png');g.click('[data-v=comm]');g.click('[data-act=coAba][data-t=trocas]');print(g.inner_text('#app').replace('\n',' '))
     g.click('[data-v=home]');g.click('[data-act=htab][data-t=mine]');g.screenshot(path='/tmp/v3.png');print(g.inner_text('.set').replace('\n',' '))
     # completar um set inteiro
     print(g.evaluate("(()=>{const s=CAT.byId.swsh9tg;s.cards.forEach(k=>slotsOf(s,k).forEach(f=>{const id=s.id+'_'+k.num,c=S.cards[id]||(S.cards[id]={id,setId:s.id,num:k.num,name:'',acqs:[]});c.acqs.push({id:uid(),fin:f,date:today(),method:'Compra'})}));_cb=null;return JSON.stringify(setStats(s))})()"),E)

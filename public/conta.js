@@ -49,7 +49,7 @@ function ctGuardar(o){
   try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}
   const d=document.getElementById('entrada');d.classList.add('sai');document.documentElement.classList.remove('fechada');
   setTimeout(()=>d.remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:380);
-  if(typeof S!=='undefined'&&S.view==='more')render();
+  if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render();
 }
 document.addEventListener('submit',e=>{
   if(e.target.id!=='en-f')return;e.preventDefault();

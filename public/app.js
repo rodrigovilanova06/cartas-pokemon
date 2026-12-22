@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.17';
+const VERSAO='2026-12-22.18';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -243,7 +243,7 @@ function desenhar(){
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',(b.dataset.v===v||(v==='history'&&b.dataset.v==='more'))?'page':'false'));
   document.body.classList.toggle('cat',S.view==='catalog');
   if(render.ro){render.ro.disconnect();render.ro=null}
-  $('#app').innerHTML=({home:rHome,set:rSet,catalog:rCatalog,dupes:rDupes,history:rHistory,more:rMore})[S.view]();
+  $('#app').innerHTML=({home:rHome,set:rSet,catalog:rCatalog,comm:()=>rComm(),history:rHistory,more:rMore})[S.view]();
   miniRepor($('#app'));
   /* no set, o cabeçalho sobe ao deslizar; ficam presos só a pesquisa e os filtros */
   const k2=$('.stk2'),q2=k2&&($('#q')||k2.querySelector('.stabs'));
@@ -790,7 +790,7 @@ async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast
 /* ---------- ações ---------- */
 const A={
   recarregar(){location.reload()},
-  nav(t){S.view=S.from=t.dataset.v;if(S.view==='catalog')S.openSer=[];render();scrollTo(0,0)},
+  nav(t){S.view=S.from=t.dataset.v;if(S.view==='comm'&&window.coVai){CO.pag='';CO.hist=[]}if(S.view==='catalog')S.openSer=[];render();scrollTo(0,0)},
   openSet(t){Object.assign(S,{from:S.view==='catalog'?'catalog':'home',view:'set',setId:t.dataset.id,filter:'all',q:'',stab:'cards'});PK.setId=S.setId;render();scrollTo(0,0)},
   back(){S.view=S.from||'home';render();scrollTo(0,0)},
   add(){openAdd({setId:S.setId})},

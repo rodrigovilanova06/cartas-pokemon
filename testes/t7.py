@@ -18,7 +18,7 @@ with P() as p:
     def est(n):g.wait_for_timeout(2500);print(n,g.evaluate("({pronto:CAT.ready,falhou:CAT.failed,v:typeof VERSAO==='undefined'?'antiga':VERSAO,sets:CAT.sets.length,app:document.querySelector('#app').innerText.length})"))
     g.goto('http://127.0.0.1:8127/');est('1');g.evaluate("quickAdd('sv3pt5','25');quickAdd('sv3pt5','25');quickAdd('swshp','SWSH061');S.sets.cX={id:'cX',name:'Meu',total:0,createdAt:1};S.cards.cX_1={id:'cX_1',setId:'cX',num:'1',name:'a',acqs:[{id:'q'}]};S.sets.sv3pt5={id:'sv3pt5',name:'151',total:165,catalog:true};S.cards.x_1={id:'x_1',setId:'naoexiste',num:'1',name:'z',acqs:[{id:'q2'}]};persist()")
     g.reload();est('com cartas');D[0]=RAIZ+'/public';g.reload();est('nova');g.reload();est('nova2')
-    for v in('catalog','dupes','more','home'):g.click(f'[data-v={v}]')
+    for v in('catalog','comm','more','home'):g.click(f'[data-v={v}]')
     g.evaluate("S.htab='fav';render()")
 
     print('favoritos',g.inner_text('.set').replace('\n',' '))

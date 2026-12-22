@@ -15,7 +15,7 @@ with P() as p:
     # A: 25 Normal x2 (2,50 €), 1 Normal; B: 1 Normal x3, 25 so Reverse; B tem ainda uma repetida de outro set
     a=pessoa("mais('sv3pt5','25','Normal');mais('sv3pt5','25','Normal');mais('sv3pt5','4','Normal');S.cards.sv3pt5_25.mkts={Normal:{price:2.5,currency:'EUR'}}")
     c=pessoa("for(let i=0;i<3;i++)mais('sv3pt5','1','Normal');mais('sv3pt5','25','Reverse Holo');mais('sv1','1','Normal');mais('sv1','1','Normal');S.cards.sv3pt5_1.mkts={Normal:{price:1,currency:'EUR'}}")
-    a.click('#nav [data-v=dupes]');a.click('[data-act=trAbrir]');a.fill('#tr-nome','<b>Zé</b>.~');a.wait_for_timeout(500);a.wait_for_selector('#tr-qr svg');url=a.evaluate('TR.url');a.screenshot(path='/tmp/tr1.png')
+    a.click('#nav [data-v=comm]');a.click('[data-act=coAba][data-t=trocas]');a.click('[data-act=trAbrir]');a.fill('#tr-nome','<b>Zé</b>.~');a.wait_for_timeout(500);a.wait_for_selector('#tr-qr svg');url=a.evaluate('TR.url');a.screenshot(path='/tmp/tr1.png')
     print('link',len(url))
     # o QR desenhado lê-se e dá o mesmo link
     a.locator('#tr-qr svg').screenshot(path='/tmp/qr.png');a.click('[data-act=trCam]');a.set_input_files('#trfile','/tmp/qr.png');a.wait_for_selector('h3:has-text("Troca com")');assert a.evaluate('TR.txt')==url;assert a.locator('#trcam').count()==0

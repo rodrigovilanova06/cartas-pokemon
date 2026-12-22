@@ -334,3 +334,48 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 #catlist .item .t small,#catlist .shead small{white-space:normal}
 @media(max-width:370px){.slogo{width:84px;height:48px}.slogo img{width:74px;height:40px}}
 @media(min-width:700px){.slogo{width:138px;height:70px}.slogo img{width:122px;height:58px}}
+/* comunidade */
+#nav [data-v=comm]{position:relative;font-size:10.5px}
+#nav .ponto::after{content:"";position:absolute;top:6px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid var(--card)}
+.cotop .seg{padding-bottom:8px;margin-top:8px}.cotop .codemo{margin:0}
+.codemo{font-size:12.5px;line-height:1.4;color:var(--mute);background:var(--card);border:1px dashed color-mix(in srgb,var(--mute) 45%,transparent);border-radius:12px;padding:8px 11px;margin:14px 0 0}.codemo b{color:var(--ink)}
+.coav{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--hf);font-weight:600;font-size:18px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.coav.g{width:76px;height:76px;font-size:34px;border:4px solid rgba(255,255,255,.55);margin:0 auto}
+.cotag{font-style:normal;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:600;color:var(--mute);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 7px;vertical-align:1px;white-space:nowrap}
+.conv{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--accink);font-size:12px;font-weight:700}
+.colista{display:flex;flex-direction:column;padding:6px 0 64px}
+.codia{align-self:center;font-size:12px;color:var(--mute);margin:12px 0 4px}
+.com{display:flex;gap:8px;margin-top:3px;align-items:flex-start;max-width:88%}.com.ini{margin-top:12px}
+.com.meu{align-self:flex-end;justify-content:flex-end}
+.coavb{flex:none;width:40px;min-height:1px;padding:0;border:0;background:none}
+.cob{min-width:0;display:flex;flex-direction:column;align-items:flex-start}.meu .cob{align-items:flex-end}
+.conome{border:0;background:none;padding:0 4px;min-height:28px;font-weight:700;font-size:14px;color:color-mix(in srgb,var(--c) 72%,var(--ink));text-align:left}
+.cobal{border:0;text-align:left;background:var(--card);box-shadow:var(--shadow);border-radius:18px;padding:9px 13px 8px;max-width:100%;font-size:16px;line-height:1.38}
+.ini .cobal{border-top-left-radius:6px}.meu .cobal{background:linear-gradient(135deg,#d92d22,#e4501f);color:#fff;border-radius:18px;box-shadow:none}.meu.ini .cobal{border-top-right-radius:6px}
+.cobal span{white-space:pre-wrap;overflow-wrap:anywhere}.cobal time{font-size:11px;opacity:.72;margin-left:9px;float:right;padding-top:6px}
+.coesc{font-size:13px;color:var(--mute);margin:12px 4px 0 48px}.coesc i{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-left:4px;animation:copul 1s infinite}.coesc i:nth-child(2){animation-delay:.15s}.coesc i:nth-child(3){animation-delay:.3s}
+@keyframes copul{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.cocomp{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));width:min(608px,calc(100% - 24px));display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:5px;box-shadow:0 8px 26px rgba(40,20,0,.18)}
+.cocomp textarea{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;padding:11px 6px 9px 14px;resize:none;outline:0;max-height:120px}
+.cocomp:focus-within{border-color:var(--acc)}
+.cocomp button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accink);display:grid;place-items:center}
+.cocomp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.coteclado #nav{display:none}.coteclado .cocomp{bottom:calc(8px + var(--kb,0px))}
+.coeu,.coquem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+.coeu .t,.coquem .t,.cofm .t{flex:1;min-width:0}.coeu b,.coquem b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.coeu small,.coquem small{color:var(--mute);font-size:13px}.coeu .r{color:var(--acc);font-weight:600;font-size:14px}
+.coquem{background:none;box-shadow:none;padding:0;margin:0;flex:1;min-width:0}
+.item.cofr{padding:6px 14px;gap:10px}.cofm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:8px 0;min-height:52px}
+.cofm .r{display:grid;justify-items:end;gap:4px;font-size:12px}
+.cocab{border-radius:26px;padding:20px 16px 16px;color:#fff;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 88%,#000),color-mix(in srgb,var(--c) 62%,#000));margin-bottom:12px}
+.cocab h2{display:block;color:#fff;text-transform:none;letter-spacing:0;font-size:24px;margin:8px 0 2px}.cocab p{margin:6px 0 0;font-size:15px}.cocab p:empty{display:none}.cocab .cocod{font-size:13px;opacity:.9;letter-spacing:.04em}
+.cocab .cotag{background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
+.cosm{min-height:44px;padding:8px 14px;font-size:14px;border-radius:13px}
+.vc.cofalta{background:var(--ok);border:1px solid var(--ok);color:var(--card)}
+.cogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin-bottom:12px}
+.cog{position:relative;text-align:center}.cog .mini,.cog .cico{width:100%;height:auto}.cog small{font-size:12px;color:var(--mute)}.cog i{position:absolute;top:-5px;right:-4px;font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:var(--goldink);border-radius:99px;padding:1px 7px}
+.coch{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.coch input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.coreg{margin:10px 0 16px;padding-left:20px;font-size:14px;color:var(--mute)}.coreg li{margin:5px 0}
+.cocores{display:flex;gap:10px;flex-wrap:wrap}.cocores label{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.fld .cocores input{width:20px;height:20px;min-height:0;padding:0;accent-color:#fff}
+.cocodg{text-align:center;font-family:var(--hf);font-size:26px;font-weight:600;letter-spacing:.06em;margin:12px 0 0}
+.coconf{text-align:center}.coconf p{margin:8px 0}.cocit{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto;background:var(--bg);border-radius:14px;padding:10px 13px;margin:0 0 12px}
+.coptabs{padding-top:14px}

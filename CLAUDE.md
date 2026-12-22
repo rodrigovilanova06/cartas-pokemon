@@ -16,6 +16,10 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão.
 
 ## Decisões do dono
+- O separador Comunidade (`public/comunidade.js`, `public/filtro.js`) tem Chat, Amigos e Trocas (as antigas Repetidas). É uma demonstração, a pedido do dono: não há servidor, as pessoas com a etiqueta "Exemplo" são inventadas e as mensagens ficam em `cartas-pokemon-com`, separadas por email. Nunca apresentar pessoas de exemplo sem a etiqueta nem tirar o aviso enquanto não houver servidor.
+- Adicionar amigo por QR ou link (`#amigo=`) funciona a sério: o perfil vai dentro do código, só quando a pessoa o mostra ou envia, e pode ser desligado em Editar perfil.
+- Palavrões são trocados por asteriscos. Idade mínima da Comunidade: 13 anos.
+- Para ligar um servidor: trocar o objeto `SERV` e repetir no servidor o filtro, os bloqueios e os limites de envio.
 - Em Séries & Sets, cada série e cada set mostra à direita o logótipo oficial em fundo branco. As imagens vêm da TCGdex e da biblioteca Pokémon TCG por ligação; não são copiadas para o projeto.
 - A entrada (`public/conta.js`) é só de demonstração, a pedido do dono. Nunca guardar nem enviar a palavra-passe, e manter o aviso visível enquanto não houver contas a sério.
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
