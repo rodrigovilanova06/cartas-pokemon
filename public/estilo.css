@@ -221,3 +221,10 @@ textarea.code{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monos
 .scmini{width:46px;height:64px;object-fit:contain;flex:none}
 .qk.part{border:2px solid var(--acc);background:var(--accsoft)}
 .chip.half{border:2px solid var(--acc);color:var(--acc);background:linear-gradient(135deg,var(--accsoft) 50%,var(--card) 50%)}
+.cprow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.mh+.cprow{border-top:0}
+.cprow small{display:block;color:var(--mute);font-size:13px}
+.cprow.zero>span b{color:var(--mute);font-weight:400}
+.cprow .qty button{width:44px;height:44px;font-size:22px}
+.cprow .qty button:disabled{opacity:.35}
+.cprow .qty b{min-width:24px;font-family:var(--hf);font-size:20px}

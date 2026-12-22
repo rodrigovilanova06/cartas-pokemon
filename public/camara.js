@@ -59,6 +59,7 @@ async function scLer(c,solta){
   const run=++SC.run;scParar();
   const k=Math.min(1,700/c.width),m=document.createElement('canvas');m.width=Math.round(c.width*k);m.height=Math.round(c.height*k);m.getContext('2d').drawImage(c,0,0,m.width,m.height);
   SC.foto=m.toDataURL('image/jpeg',.8);
+  const q=Math.min(1,1400/Math.max(c.width,c.height)),g=document.createElement('canvas');g.width=Math.round(c.width*q);g.height=Math.round(c.height*q);g.getContext('2d').drawImage(c,0,0,g.width,g.height);SC.cv=g;
   scEl().innerHTML=`<div class="scbody sclendo">${scX}<img class="scfoto" src="${SC.foto}" alt="Foto tirada"><p class="scst" id="scst" role="status">A preparar a leitura…</p><div class="bar scgo"><i></i></div></div>`;
   const st=t=>{const e=$('#scst');if(e&&run===SC.run)e.textContent=t};
   _prog=p=>{if(/loading/.test(p.status))st('A preparar a leitura. Só demora na primeira vez…')};
@@ -104,13 +105,13 @@ function scGuardar(){
   const id=s.id+'_'+k.num,c=S.cards[id]||(S.cards[id]={id,setId:s.id,num:k.num,name:k.name,acqs:[]});if(!c.name)c.name=k.name;
   SC.method=$('#sc-met').value;
   c.acqs.push({id:uid(),date:today(),method:SC.method,price,from:'',cond:'',notes:'',fin:$('#sc-fin').value});
-  S.lastSet=s.id;S.lastMethod=SC.method;SC.n++;persist();precosJa();
+  S.lastSet=s.id;S.lastMethod=SC.method;SC.n++;persist();precosJa();guardarFoto(id,SC.cv);SC.cv=null;
   toast('✓ '+k.name+' adicionada. Podes digitalizar a próxima.');scCamara();
 }
 Object.assign(A,{
   scan(){scAbrir()},scFechar(){scFechar()},scTirar(){scTirar()},scGaleria(){$('#scfile').click()},scOutra(){scCamara()},
   scSim(){scGuardar()},scNao(){scEscolher(false)},scPick(t){scMostrar(+t.dataset.i)},
-  scManual(){const o=SC.r&&SC.r.lista[0];scFechar();openAdd(o?{setId:o.s.id}:{})}
+  scManual(){const o=SC.r&&SC.r.lista[0],foto=SC.cv;SC.cv=null;scFechar();openAdd(o?{setId:o.s.id,foto}:{foto})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SC.on)scFechar()});
 document.addEventListener('visibilitychange',()=>{if(!SC.on||!$('#scv'))return;if(document.hidden)scParar();else if(!SC.st)scCamara()});

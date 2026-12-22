@@ -482,6 +482,7 @@ function openAdd(pre={}){
     if(ed){c=ed.c;Object.assign(ed.a,d);if(nm)c.name=nm}
     else{const id=sid+'_'+n;c=S.cards[id]||(S.cards[id]={id,setId:sid,num:n,name:'',acqs:[]});if(nm)c.name=nm;c.acqs.push({id:uid(),...d});S.lastSet=sid}
     S.lastMethod=d.method;persist();keepY(render);precosJa();
+    if(!ed&&pre.foto){guardarFoto(sid+'_'+n,pre.foto);pre.foto=null}
     if(again){toast('Guardada: #'+c.num+(c.name?' '+c.name:''));$('#f-num').value=isNum(c.num)?String(+c.num+1):'';$('#f-name').value='';$('#f-price').value='';$('#f-notes').value='';hint();finRefresh();$('#f-num').focus()}
     else{closeSheet();toast(ed?'Registo guardado':'Carta registada')}
   };
@@ -599,14 +600,47 @@ function pkOpen(){
   $('#pk-q').oninput=e=>{PK.q=e.target.value;pkDraw()};
   pkDraw();
 }
+/* − e + por versão */
+function copiasHtml(c,s){
+  const V=versoes(c,s),fs=s&&s.catalog&&kOf(s,c.num)?V.slots.concat(Object.keys(V.n).filter(f=>!V.slots.includes(f))):Object.keys(V.n);
+  return`<div class="mkt"><div class="mh">As tuas cópias</div>${fs.map(f=>{const n=V.n[f]||0,d=`data-id="${esc(c.id)}" data-f="${esc(f)}"`;return`<div class="cprow${n?'':' zero'}"><span><b>${esc(f)}</b>${n>1?`<small>${n-1} ${n===2?'repetida':'repetidas'}</small>`:n?'':'<small>Falta</small>'}</span><div class="qty"><button type="button" data-act="cpMenos" ${d} aria-label="Retirar uma ${esc(f)}" ${n?'':'disabled'}>−</button><b>${n}</b><button type="button" data-act="cpMais" ${d} aria-label="Adicionar uma ${esc(f)}">+</button></div></div>`}).join('')}</div>`;
+}
+function reabrir(id,foco){
+  const p=$('#sheet .panel'),y=p.scrollTop;openCard(id);p.scrollTop=y;
+  if(foco){const b=[...p.querySelectorAll('[data-act='+foco.a+']')].find(b=>b.dataset.f===foco.f);if(b&&!b.disabled)b.focus({preventScroll:true})}
+}
+function cpMuda(id,f,d){
+  const c=S.cards[id];if(!c)return;const s=getSet(c.setId),nome=(c.name||'Carta')+' · '+f;
+  if(d>0){
+    const l=c.acqs[c.acqs.length-1]||{};
+    c.acqs.push({id:uid(),date:today(),method:l.method||S.lastMethod||'Compra',price:null,from:'',cond:'',notes:'',fin:f});
+    persist();keepY(render);reabrir(id,{a:'cpMais',f});precosJa();return;
+  }
+  /* tira primeiro a cópia sem dados próprios; senão, a mais recente */
+  const m=c.acqs.map((a,i)=>({a,i})).filter(x=>finOf(x.a,c,s)===f);if(!m.length)return;
+  if(c.acqs.length===1)return confirmSheet('Retirar a última cópia?',nome+' sai da coleção'+((c.fotos||[]).length?', com as fotos que guardaste':'')+'.','Retirar',()=>{fotosApagar(c);delete S.cards[id];persist();keepY(render);toast('Carta removida')});
+  const x=[...m].reverse().find(x=>x.a.price==null&&!x.a.notes&&!x.a.from&&!x.a.cond)||m[m.length-1];
+  c.acqs.splice(x.i,1);persist();keepY(render);reabrir(id,{a:'cpMenos',f});
+  toast(nome+' retirada',()=>{const k=S.cards[id];if(!k)return;k.acqs.splice(x.i,0,x.a);persist();keepY(render);if($('#mkt')&&$('#mkt').dataset.id===id)reabrir(id)});
+}
+/* guarda na carta a foto tirada ao digitalizar */
+async function guardarFoto(id,cv){
+  if(!cv)return;
+  try{
+    const b=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)),f=uid();
+    await ft('readwrite',o=>o.put(b,f));const c=S.cards[id];
+    if(!c){ft('readwrite',o=>o.delete(f)).catch(()=>{});return}
+    (c.fotos=c.fotos||[]).push(f);persist();if($('#cphotos')&&$('#cphotos').dataset.id===id)photosRender();
+  }catch(e){toast('A carta foi adicionada, mas não consegui guardar a foto.')}
+}
 function openCard(id){
   const c=S.cards[id];if(!c)return;
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
   openSheet(`<h3>#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note">${esc(s?.name||'')} · ${c.acqs.length} ${c.acqs.length===1?'cópia':'cópias'}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
-  <div class="mkt" id="mkt" data-id="${esc(id)}"></div><div class="cph" id="cphotos" data-id="${esc(id)}"></div><label class="fld"><span>Nome</span><input id="c-name" value="${esc(c.name)}" placeholder="Nome da carta"></label>
+  ${copiasHtml(c,s)}<div class="mkt" id="mkt" data-id="${esc(id)}"></div><div class="cph" id="cphotos" data-id="${esc(id)}"></div><label class="fld"><span>Nome</span><input id="c-name" value="${esc(c.name)}" placeholder="Nome da carta"></label>
   ${c.acqs.map((a,i)=>`<div class="acq"><div class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></div><p>${fmtDate(a.date)}${a.from?' · '+esc(a.from):''}${a.fin?' · '+esc(a.fin):''}${a.cond?' · '+esc(a.cond):''}</p>${a.notes?`<p>${esc(a.notes)}</p>`:''}<div class="a"><button data-act="editAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Editar</button><button class="d" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Apagar</button></div></div>`).join('')}
-  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="addCopy" data-id="${esc(id)}">+ Outra cópia</button></div>`);
+  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="addCopy" data-id="${esc(id)}">+ Cópia com detalhes</button></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
   mktRender(c);photosRender();
   $('#c-name').onchange=e=>{c.name=e.target.value.trim();persist();keepY(render);toast('Nome guardado')};
@@ -672,6 +706,8 @@ const A={
   retryCat(){loadCatalog()},
   toggleSer(t){const se=t.dataset.s,was=(S.openSer||[]).includes(se);S.openSer=was?[]:[se];$('#catlist').innerHTML=catListHtml();if(!was){const b=document.querySelector('.shead[aria-expanded=true]');if(b)b.scrollIntoView({block:'start'})}},
   closeSheet(){closeSheet()},
+  cpMais(t){cpMuda(t.dataset.id,t.dataset.f,1)},
+  cpMenos(t){cpMuda(t.dataset.id,t.dataset.f,-1)},
   addCopy(t){const c=S.cards[t.dataset.id],l=c.acqs[c.acqs.length-1];const s=getSet(c.setId);openAdd({setId:c.setId,num:c.num,method:l.method,from:l.from,fin:s&&s.catalog?versoes(c,s).miss[0]||'':''})},
   editAcq(t){openAdd({edit:{cardId:t.dataset.id,acqId:t.dataset.a}})},
   delAcq(t){const c=S.cards[t.dataset.id];if(!c)return;confirmSheet('Apagar este registo?','Remove esta cópia da coleção.','Apagar',()=>{c.acqs=c.acqs.filter(a=>a.id!==t.dataset.a);if(!c.acqs.length){fotosApagar(c);delete S.cards[c.id]}persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
