@@ -36,5 +36,5 @@ with P() as p:
     with g.expect_download() as d:g.click('[data-act=exportJson]')
     t=open(d.value.path()).read();g.click('[data-act=wipe]');g.click('#cf-yes');g.click('[data-act=importSheet]');g.fill('#i-text',t);g.click('#i-go');g.wait_for_timeout(1500);print(g.inner_text('.hero'))
     for v in('dupes','more'):g.click(f'[data-v={v}]')
-    g.click('[data-v=history]');g.click('[data-act=nav][data-v=home]');g.click('[data-act=openSet]');g.click('[data-t=stats]')
+    g.click('[data-v=history]');g.click('[data-act=nav][data-v=home]');g.click('[data-act=htab][data-t=mine]');g.click('[data-act=openSet]');g.click('[data-t=stats]')
     print('largura ok',g.evaluate('document.documentElement.scrollWidth<=390'),'erros',errs)

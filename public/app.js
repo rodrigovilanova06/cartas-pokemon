@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.12';
+const VERSAO='2026-12-22.13';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -38,7 +38,7 @@ function variantsOf(s,k){
 }
 const CONDS=['','Perfeito (NM)','Muito bom (EX)','Bom (GD)','Jogado (PL)','Danificado'];
 const LS='cartas-pokemon-v1',LSC='cartas-pokemon-cols',LSA='cartas-pokemon-active';
-const S={sets:{},cards:{},view:'home',from:'home',setId:null,filter:'all',mode:'list',hm:'',lastSet:null,lastMethod:'',q:'',cq:'',openSer:null,stab:'cards',htab:'mine'};
+const S={sets:{},cards:{},view:'home',from:'home',setId:null,filter:'all',mode:'list',hm:'',lastSet:null,lastMethod:'',q:'',cq:'',openSer:null,stab:'cards',htab:'fav'};
 const CAT={sets:[],byId:{},series:[],ready:false,failed:false};
 const store={cols:[{id:'col',name:'A minha coleção'}],active:'col'};
 try{const c=JSON.parse(localStorage.getItem(LSC)||'null');if(Array.isArray(c)&&c.length)store.cols=c;const a=localStorage.getItem(LSA);if(a&&store.cols.some(x=>x.id===a))store.active=a}catch(e){}
@@ -274,7 +274,7 @@ function rHome(){
   const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.copies}</b><span>no total</span></div><div><b>${t.dupes}</b><span>repetidas</span></div></div>${t.owned?`<div class="hval">${cv.n?`Valor estimado ≈ <b>${eur(cv.v)}</b> · ${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}`:''}<small class="prline">${priceLine()}</small></div>`:''}</div>`;
   const tabs=`<div class="seg stabs" role="tablist">${[['fav','★ Favoritos ('+favs.length+')'],['mine','Os meus sets ('+sets.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
-  if(S.htab==='fav')body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
+  if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
   return hero+tabs+body;
 }

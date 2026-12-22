@@ -14,7 +14,7 @@ with P() as p:
         x.route('**/versao.json*',lambda r:r.fulfill(json={'v':V[0]}))
         g=x.new_page();g.on('pageerror',lambda e:print('ERRO',e));n=[0];g.on('load',lambda _:n.__setitem__(0,n[0]+1))
         g.goto('http://127.0.0.1:8126/');g.wait_for_timeout(800);g.evaluate("quickAdd('sv3pt5','25');quickAdd('sv3pt5','25')")
-        g.tap('[data-act=openSet]');g.evaluate('window.scrollTo(0,24*71)');g.wait_for_timeout(200);g.screenshot(path=f'/tmp/l_{nome}.png');g.tap('[data-act=chip][data-num="25"] >> nth=0');g.wait_for_timeout(300)
+        g.tap('[data-act=htab][data-t=mine]');g.tap('[data-act=openSet]');g.evaluate('window.scrollTo(0,24*71)');g.wait_for_timeout(200);g.screenshot(path=f'/tmp/l_{nome}.png');g.tap('[data-act=chip][data-num="25"] >> nth=0');g.wait_for_timeout(300)
         g.tap('[data-act=cpMais][data-f="Normal"]');g.wait_for_timeout(200);bx=g.locator('[data-act=cpMais]').first.bounding_box()
         print(nome,g.locator('.cprow').all_inner_texts(),'botao',round(bx['width']),'x',round(bx['height']),'visivel sem deslizar',bx['y']+44<h,'sem transbordo',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         g.wait_for_timeout(2500);g.screenshot(path=f'/tmp/m_{nome}.png')
