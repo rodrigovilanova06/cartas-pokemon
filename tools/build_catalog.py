@@ -14,7 +14,7 @@ for f in glob.glob(T+'/data/*/*.ts'):
     for c in glob.glob(glob.escape(d)+'/*.ts'):
         x=open(c).read(); k=re.search(r'\bname: *\{[^}]*?\ben: *(?:"([^"]+)"|\'([^\']+)\')',re.sub(r'(?s)\b(attacks|abilities|item): *\[.*?\n\t\],?','',x))
         n0=os.path.basename(c)[:-3];cards[n0]=(k.group(1) or k.group(2)) if k else '';vers[n0]=codigos(x);logo[n0]='set-logo' in x
-    ts[m.group(1)]=dict(name=n.group(2) if n else '',cards=cards,vers=vers,logo=logo)
+    ts[m.group(1)]=dict(name=n.group(2) if n else '',cards=cards,vers=vers,logo=logo,serie=re.search(r'\bid: *["\']([^"\']+)',open(os.path.dirname(f)+'.ts').read()).group(1))
 def logo_h(tid,n):return ts[tid]['logo'].get(n)
 MAN={'me55':'30th','me55c':'30th-c','sm35':'sm3.5','sm75':'sm7.5','sma':'sma','swsh35':'swsh3.5','swsh45':'swsh4.5','swsh45sv':'swsh4.5sv','pgo':'swsh10.5','swsh12pt5':'swsh12.5','swsh12pt5gg':'swsh12.5gg','zsv10pt5':'sv10.5b','rsv10pt5':'sv10.5w','cel25c':'cel25cc','bp':'bog','base6':'lc'}
 sets=json.load(open(P+'/sets/en.json')); sets.sort(key=lambda s:s['releaseDate'],reverse=True)
@@ -29,6 +29,7 @@ for s in sets:
         if tid==MAN.get(s['id'],s['id']) : sc+=.5
         if sc>best[0]: best=(sc,tid)
     tid=best[1] if best[0]>=max(3,.4*len(cs)) else None
+    if s['id']=='sve':tid='sve'  # nomes diferentes nas duas fontes
     loc={nn(k):(k,nrm(v)) for k,v in ts[tid]['cards'].items()} if tid else {}
     rows=[];h=0
     for c in cs:
@@ -39,7 +40,7 @@ for s in sets:
     tot+=len(cs);hit+=h
     if h<len(cs)*.95: bad.append((s['id'],s['name'],tid,h,len(cs)))
     o=dict(id=s['id'],name=s['name'],series=s['series'],pt=s.get('printedTotal',0),n=len(cs),code=s.get('ptcgoCode',''),date=s['releaseDate'].replace('/','-'),c=rows)
-    if tid:o['t']=tid
+    if tid:o['t']=tid;o['sr']=ts[tid]['serie']
     if 'scrydex' in cs[0]['images']['large']:o['h']=1
     out.append(o)
 def srt(k):return (0,int(k[0])) if k[0].isdigit() else (1,0)
