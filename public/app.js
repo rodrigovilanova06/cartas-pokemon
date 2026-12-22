@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.6';
+const VERSAO='2026-12-22.7';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -225,6 +225,9 @@ function render(){
   document.body.classList.toggle('cat',S.view==='catalog');
   if(render.ro){render.ro.disconnect();render.ro=null}
   $('#app').innerHTML=({home:rHome,set:rSet,catalog:rCatalog,dupes:rDupes,history:rHistory,more:rMore})[S.view]();
+  /* no set, o cabeçalho sobe ao deslizar; ficam presos só a pesquisa e os filtros */
+  const k2=$('.stk2'),q2=k2&&($('#q')||k2.querySelector('.stabs'));
+  if(k2)k2.style.top='calc(env(safe-area-inset-top) - '+Math.max(0,Math.round(q2.getBoundingClientRect().top-k2.getBoundingClientRect().top)-10)+'px)';
   const k=$('.stk');if(k){const f=()=>document.documentElement.style.setProperty('--stkh',k.offsetHeight+'px');f();if(window.ResizeObserver){render.ro=new ResizeObserver(f);render.ro.observe(k)}}
 }
 const hueOf=t=>{let x=0;for(const ch of String(t))x=(x*31+ch.charCodeAt(0))%360;return x};
