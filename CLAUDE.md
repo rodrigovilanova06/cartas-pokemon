@@ -27,7 +27,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - Adicionar amigo por QR ou link (`#amigo=`) funciona a sério: o perfil vai dentro do código, só quando a pessoa o mostra ou envia, e pode ser desligado em Editar perfil.
 - Palavrões são trocados por asteriscos. Idade mínima da Comunidade: 13 anos.
 - Para ligar um servidor: trocar o objeto `SERV` e repetir no servidor o filtro, os bloqueios e os limites de envio.
-- A página dos sets chama-se Eras & Sets; nos textos dizer «era», não «série». Cada era mostra o período e, por baixo, as cartas; cada set mostra a data e, por baixo, «**27** de 360» como em Os meus sets, com o número que tenho a negrito se não for 0. As eras não têm linha colorida na borda.
+- A página dos sets chama-se Eras & Sets; nos textos dizer «era», não «série». Cada era mostra o período e cada set a data; por baixo, nos dois, «**27** de 360» como em Os meus sets, com o número que tenho a negrito se não for 0. As eras não têm linha colorida na borda nem barra de progresso; os sets têm barra.
 - Em Eras & Sets, cada era e cada set mostra à direita o logótipo oficial em fundo branco. As imagens vêm da TCGdex e da biblioteca Pokémon TCG por ligação; não são copiadas para o projeto.
 - A entrada (`public/conta.js`) é só de demonstração, a pedido do dono. Nunca guardar nem enviar a palavra-passe, e manter o aviso visível enquanto não houver contas a sério.
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.

@@ -446,6 +446,6 @@ h2 .inf{margin:-14px -12px}
 /* Eras & Sets: cabeçalho igual ao da Coleção */
 .cstk .hero{margin-bottom:0}
 .cstk .hero .q{position:relative;z-index:1;margin:12px 0 0;border:0;box-shadow:none}
-/* quantas cartas tenho num set: igual a Os meus sets */
-#catlist .item .meta{margin-top:2px}
-#catlist .item .meta b{display:inline;font:inherit;font-weight:700}
+/* quantas cartas tenho num set ou numa era: igual a Os meus sets */
+#catlist .meta{margin-top:2px}
+#catlist .item .meta b,#catlist .shead .meta b{display:inline;font:inherit;font-weight:700}

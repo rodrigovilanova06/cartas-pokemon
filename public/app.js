@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.10';
+const VERSAO='2026-12-23.11';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -361,8 +361,7 @@ function catListHtml(){
   return CAT.series.map(se=>{
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
-    const fill=x.own?Math.max(Math.min(100,x.own/x.tot*100),1.5):0;
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><small>${x.own}/${x.tot} cartas</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><span class="meta"><span>${x.own?`<b>${x.own}</b>`:x.own} de ${x.tot}</span></span></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('');
 }
 function rCatalog(){

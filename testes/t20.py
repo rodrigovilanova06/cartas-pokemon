@@ -15,7 +15,8 @@ with P() as p:
         g=x.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.goto('http://127.0.0.1:8141/');g.wait_for_function('CAT.ready')
         g.evaluate("t=>{document.documentElement.dataset.tema=t;for(let i=1;i<=27;i++){const n=''+i,k=getSet('sv3pt5').byNum[n];S.cards['sv3pt5_'+n]={id:'sv3pt5_'+n,setId:'sv3pt5',num:n,name:k.name,acqs:[{id:uid(),date:today(),method:'Compra',fin:variantsOf(getSet('sv3pt5'),k)[0]}]}}persist();render()}",t)
         g.click('#nav [data-v=catalog]');assert g.inner_text('.cstk h1')=='Eras & Sets' and g.locator('.cstk .hero #cq').count()==1 and 'cartas' not in g.inner_text('.cstk')
-        l=[e.inner_text() for e in g.locator('[data-s="Scarlet & Violet"] small').all()];print(l);assert ' a ' in l[0] and re.fullmatch(r'27/\d+ cartas',l[1])
+        l=[e.inner_text() for e in g.locator('[data-s="Scarlet & Violet"] small,[data-s="Scarlet & Violet"] .meta').all()];print(l);assert ' a ' in l[0] and re.fullmatch(r'27 de \d+',l[1]) and g.locator('.shead .sbar').count()==0
+        assert g.locator('[data-s="Scarlet & Violet"] .meta b').evaluate('e=>[getComputedStyle(e).display,getComputedStyle(e).fontSize]')==['inline','13px'] and g.locator('[data-s="Mega Evolution"] .meta b').count()==0
         g.wait_for_timeout(300);g.screenshot(path=f'/tmp/era_{w}.png')
         assert g.evaluate("getComputedStyle(document.querySelector('.shead')).borderBottomWidth")=='0px'
         g.click('[data-s="Scarlet & Violet"]');q=lambda i:g.locator(f'#catlist [data-id={i}]');m=lambda i:q(i).locator('.meta')
