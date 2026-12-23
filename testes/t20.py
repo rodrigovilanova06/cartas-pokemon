@@ -17,13 +17,14 @@ with P() as p:
         g.click('#nav [data-v=catalog]');assert g.inner_text('.cstk h1')=='Eras & Sets' and g.locator('.cstk .hero #cq').count()==1 and 'cartas' not in g.inner_text('.cstk')
         l=[e.inner_text() for e in g.locator('[data-s="Scarlet & Violet"] small').all()];print(l);assert ' a ' in l[0] and re.fullmatch(r'27/\d+ cartas',l[1])
         g.wait_for_timeout(300);g.screenshot(path=f'/tmp/era_{w}.png')
-        g.click('[data-s="Scarlet & Violet"]');q=lambda i:g.locator(f'#catlist [data-id={i}] small')
-        print(q('sv3pt5').inner_text(),'|',q('sv1').inner_text());assert re.fullmatch(r'Set/2023 · 27/\d+ cartas',q('sv3pt5').inner_text()) and q('sv3pt5').locator('.tenho').count()==1 and q('sv1').locator('.tenho').count()==0
+        assert g.evaluate("getComputedStyle(document.querySelector('.shead')).borderBottomWidth")=='0px'
+        g.click('[data-s="Scarlet & Violet"]');q=lambda i:g.locator(f'#catlist [data-id={i}]');m=lambda i:q(i).locator('.meta')
+        print(q('sv3pt5').locator('small').inner_text(),'|',m('sv3pt5').inner_text(),'|',m('sv1').inner_text());assert q('sv3pt5').locator('small').inner_text()=='Set/2023' and re.fullmatch(r'27 de \d+',m('sv3pt5').inner_text()) and m('sv3pt5').locator('b').count()==1 and m('sv1').locator('b').count()==0
+        # mesmo aspeto que em Os meus sets
+        est="e=>{const c=getComputedStyle(e),p=getComputedStyle(e.parentNode);return[c.color,c.fontWeight,c.fontSize,p.color]}";aq=m('sv3pt5').locator('b').evaluate(est)
+        g.evaluate("document.body.insertAdjacentHTML('beforeend','<div id=cmp>'+homeSetBtn(getSet('sv3pt5'))+'</div>')");la=g.locator('#cmp .meta b').first.evaluate(est);t2=g.locator('#cmp .meta span').first.inner_text();g.evaluate("document.querySelector('#cmp').remove()");assert aq==la and t2==m('sv3pt5').inner_text(),(aq,la,t2)
         q('sv3pt5').scroll_into_view_if_needed();g.mouse.move(150,500);g.mouse.wheel(0,200);g.wait_for_timeout(400);assert g.locator('.cstk').bounding_box()['y']==0
         a=g.locator('.cstk').bounding_box();c=g.locator('[data-s="Scarlet & Violet"]').bounding_box();assert abs(c['y']-a['height'])<2
         g.screenshot(path=f'/tmp/set_{w}.png');assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
         g.fill('#cq','151');g.wait_for_timeout(200);g.screenshot(path=f'/tmp/q_{w}.png');assert g.locator('#catlist [data-id=sv3pt5]').count()==1
-        if w==375:
-            # imagem de comparacao, sem a linha
-            g.fill('#cq','');g.click('[data-s="Scarlet & Violet"]');g.evaluate('scrollTo(0,0)');g.add_style_tag(content='.shead{border-bottom:0!important}');g.wait_for_timeout(300);g.screenshot(path='/tmp/era_sem.png')
     assert not E,E

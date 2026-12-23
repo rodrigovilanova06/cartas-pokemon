@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.9';
+const VERSAO='2026-12-23.10';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -312,7 +312,7 @@ document.addEventListener('error',e=>{
 },true);
 function setRow(s){
   const T=totalDe(s),n=cardsOf(s.id).length?setStats(s).inRange:0,pc=T?Math.min(100,n/T*100):0,fill=n?Math.max(pc,1.5):0;
-  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${whenOf(s)} · ${n?`<b class="tenho">${n}</b>`:n}/${T} cartas</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
+  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${whenOf(s)}</small><span class="meta"><span>${n?`<b>${n}</b>`:n} de ${T}</span></span><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
 }
 function cardIco(num,own,rar){
   const t=String(num),fs=t.length<=2?17:t.length===3?14:t.length===4?11:9;
@@ -362,7 +362,7 @@ function catListHtml(){
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
     const fill=x.own?Math.max(Math.min(100,x.own/x.tot*100),1.5):0;
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}" style="border-bottom:4px solid hsl(${hueOf(se)} 62% 46%)"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><small>${x.own}/${x.tot} cartas</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><small>${x.own}/${x.tot} cartas</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('');
 }
 function rCatalog(){
