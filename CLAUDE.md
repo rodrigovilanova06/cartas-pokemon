@@ -19,6 +19,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - Tema (automático, claro, escuro) em Mais → Definições. As cores do tema escuro estão em `:root[data-tema=escuro]`; não usar `@media(prefers-color-scheme)` no CSS.
 - Conquistas em Mais → Conquistas (`public/conquistas.js`), por coleção. Set base = cartas numeradas sem as secretas, em qualquer versão; master set = todas as cartas e versões.
 - O dono não quis imagem de fundo no ecrã Coleção.
+- Coleção tem três separadores: Favoritos, Os meus sets e Top 10 (as mais valiosas, por versão e pelo preço de uma cópia).
 - O separador Comunidade (`public/comunidade.js`, `public/filtro.js`) tem Chat, Amigos e Trocas (as antigas Repetidas). É uma demonstração, a pedido do dono: não há servidor, as pessoas com a etiqueta "Exemplo" são inventadas e as mensagens ficam em `cartas-pokemon-com`, separadas por email. Nunca apresentar pessoas de exemplo sem a etiqueta nem tirar o aviso enquanto não houver servidor.
 - Adicionar amigo por QR ou link (`#amigo=`) funciona a sério: o perfil vai dentro do código, só quando a pessoa o mostra ou envia, e pode ser desligado em Editar perfil.
 - Palavrões são trocados por asteriscos. Idade mínima da Comunidade: 13 anos.

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.1';
+const VERSAO='2026-12-23.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -270,13 +270,24 @@ function homeSetBtn(s,star){
   let v=0;cardsOf(s.id).forEach(c=>v+=cardValue(c,s).v);
   return`<button class="set" data-act="openSet" data-id="${esc(s.id)}">${x.total?ring(x.pct,56,6,col):`<span class="cnt">${x.owned}</span>`}<span class="sx"><strong>${star?'<span class="fstar">★</span> ':''}${esc(s.name)}</strong><small>${s.catalog?esc(s.series)+' · '+whenOf(s):'Set personalizado'}</small><span class="meta">${x.total?`<span><b>${x.inRange}</b> de ${x.total}</span><span><b>${x.missing}</b> em falta</span>`:`<span><b>${x.owned}</b> cartas</span>`}${x.dupes?`<span><b>${x.dupes}</b> repetidas</span>`:''}${v?`<span>≈ <b>${eur(v)}</b></span>`:''}</span></span></button>`;
 }
+/* as 10 mais valiosas: cada versão é uma carta, pelo preço de uma cópia; as repetidas não somam */
+function topCartas(){
+  const l=[];owned().forEach(c=>{const s=getSet(c.setId),n=versoes(c,s).n;finsOf(c,s).forEach(f=>{const m=mktOf(c,s,f);if(m&&m.currency==='EUR'&&m.price>0)l.push({c,s,f,p:m.price,n:n[f]||1})})});
+  return l.sort((a,b)=>b.p-a.p||String(a.c.name).localeCompare(String(b.c.name),'pt')||cmpNum(a.c,b.c)).slice(0,10);
+}
+function topH(){
+  const l=topCartas();
+  if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.</p></div>`;
+  return`<div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div><p class="note">Preço de uma cópia de cada versão. As cartas sem preço não entram.</p>`;
+}
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
   const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.copies}</b><span>no total</span></div><div><b>${t.dupes}</b><span>repetidas</span></div></div>${t.owned?`<div class="hval">${cv.n?`Valor estimado ≈ <b>${eur(cv.v)}</b> · ${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}`:''}<small class="prline">${priceLine()}</small></div>`:''}</div>`;
-  const tabs=`<div class="seg stabs" role="tablist">${[['fav','★ Favoritos ('+favs.length+')'],['mine','Os meus sets ('+sets.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg stabs htabs" role="tablist">${[['fav','★ Favoritos ('+favs.length+')'],['mine','Os meus sets ('+sets.length+')'],['top','Top 10']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
+  else if(S.htab==='top'&&sets.length)body=topH();
   else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
   return hero+tabs+body;
 }

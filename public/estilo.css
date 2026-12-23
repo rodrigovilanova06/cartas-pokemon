@@ -401,3 +401,7 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 #cqf{position:fixed;z-index:45;left:50%;top:calc(12px + env(safe-area-inset-top));width:min(430px,calc(100% - 24px));display:flex;align-items:center;gap:13px;text-align:left;border:0;border-radius:22px;padding:11px 16px 11px 12px;background:var(--card);color:var(--ink);box-shadow:0 12px 34px rgba(40,15,0,.3),0 0 0 1px var(--line);transform:translate(-50%,-140%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.15),visibility 0s .45s}
 #cqf.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}
 #cqf .t{min-width:0}#cqf small{display:block;color:var(--acc);font-weight:700;font-size:12.5px}#cqf b{font-family:var(--hf);font-weight:600;font-size:17px;line-height:1.2}
+/* top 10 da coleção */
+.toppos{flex:none;width:22px;text-align:center;font-family:var(--hf);font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.item .topval{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.htabs button{flex:1 0 auto;white-space:nowrap;padding:8px 9px;font-size:13.5px}
