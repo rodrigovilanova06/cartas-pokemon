@@ -24,7 +24,7 @@ with P() as p:
     g.click('[data-act=chip][data-num="25"] >> nth=0');g.wait_for_timeout(300);g.click('[data-act=addCopy]');g.select_option('#f-fin','Reverse Holo');g.click('#addform [type=submit]')
     g.wait_for_timeout(2500);print('calls',calls)
     g.click('[data-act=chip][data-num="25"] >> nth=0');g.wait_for_timeout(400);print(g.inner_text('#mkt'))
-    g.set_input_files('#cph-in',RAIZ+'/public/icon-512.png');g.wait_for_timeout(700);print('fotos',g.locator('.ph img').count());g.screenshot(path='/tmp/s2.png')
+    g.set_input_files('#cph-in',RAIZ+'/public/icone-trocas-512.png');g.wait_for_timeout(700);print('fotos',g.locator('.ph img').count());g.screenshot(path='/tmp/s2.png')
     g.click('#sheet [data-act=closeSheet] >> nth=-1');g.click('[data-act=bulk]');g.click('[data-act=pkOpen]')
     for n in('4','6'):g.click(f'.pkrow[data-num="{n}"]')
     g.click('#pk-done');g.fill('#bk-price','5');g.click('#bk-save');g.wait_for_timeout(2500)

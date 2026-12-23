@@ -7,17 +7,10 @@ const ctLer=()=>{try{const j=JSON.parse(localStorage.getItem(LSU)||'null');retur
 const ctEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctAberto=()=>!!document.getElementById('entrada');
 const CT_OLHO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg>';
-/* cartas inventadas para o topo: cor, cor, símbolo */
-const CT_SIM={
-  fogo:'<path d="M50 20c4 14 20 18 20 37a20 20 0 0 1-40 0c0-9 5-13 8-20 3 4 5 6 6 10 5-7 7-16 6-27Z"/>',
-  agua:'<path d="M50 20c10 15 20 24 20 37a20 20 0 0 1-40 0c0-13 10-22 20-37Z"/>',
-  raio:'<path d="M57 18 31 53h16l-5 27 27-37H53l4-25Z"/>',
-  folha:'<path d="M74 24C44 22 27 36 28 55c0 6 2 10 4 13 6-14 15-23 27-29-10 9-17 19-20 34 21 5 38-12 35-49Z"/>',
-  lua:'<path d="M60 20a31 31 0 1 0 16 44A26 26 0 0 1 60 20Z"/>'
-};
-const CT_CARTAS=[['#3f9b63','#1f5f45','folha'],['#3d7fd6','#1f4391','agua'],['#ffb02e','#f0561d','fogo'],['#ffd84a','#e69a0c','raio'],['#8b63d9','#452a86','lua']];
-function ctCarta([a,b,s],i){
-  return`<div class="ec ec${i}"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="ec${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="140" rx="9" fill="#fff8ea"/><rect x="5" y="5" width="90" height="130" rx="6" fill="url(#ec${i})"/><circle cx="50" cy="52" r="36" fill="#fff" opacity=".16"/><g fill="#fff">${CT_SIM[s]}</g><rect x="14" y="100" width="46" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="14" y="112" width="72" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="14" y="120" width="58" height="4" rx="2" fill="#fff" opacity=".45"/></svg></div>`;
+/* as três cartas do ícone da app (tools/icone.svg): cor, cor, com setas de troca */
+const CT_CARTAS=[['#ff5a50','#cf1f27'],['#173f98','#2b6cdc',1],['#ffe04d','#ffc400']];
+function ctCarta([a,b,setas],i){
+  i++;return`<div class="ec ec${i}"><svg viewBox="0 0 126 176" aria-hidden="true"><defs><linearGradient id="ec${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="126" height="176" rx="14" fill="#fff"/><rect x="9.5" y="9.5" width="107" height="157" rx="7.5" fill="url(#ec${i})"/>${setas?'<path d="M32 67h60M75 49l19 18-19 18M94 109H34M51 91l-19 18 19 18" fill="none" stroke="#fff" stroke-width="12.3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg></div>`;
 }
 function ctMostrar(){
   let d=document.getElementById('entrada');
