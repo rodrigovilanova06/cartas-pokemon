@@ -8,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k):super().__init__(*a,directory=RAIZ+'/public',**k)
     def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8136),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
-F=os.environ.get('FOTOS');U='http://127.0.0.1:8136/';BG="getComputedStyle(document.body).backgroundColor";C,E='rgb(245, 242, 236)','rgb(20, 18, 17)'
+F=os.environ.get('FOTOS');U='http://127.0.0.1:8136/';BG="getComputedStyle(document.body).backgroundColor";C,E='rgb(238, 243, 251)','rgb(11, 18, 38)'
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);erros=[]
     for w,h,t in((390,844,'light'),(340,620,'dark'),(1280,800,'light')):

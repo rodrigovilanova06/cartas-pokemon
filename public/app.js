@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.4';
+const VERSAO='2026-12-23.5';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -210,8 +210,8 @@ async function atualizarPrecos(force){
   persist();
   if($('#sheet').hidden&&!($('#scan')&&!$('#scan').hidden))keepY(render);else drawPrice();
   const mc=$('#mkt');if(mc&&S.cards[mc.dataset.id])mktRender(S.cards[mc.dataset.id]);
-  if(PR.bad)toast('Alguns preços não foram atualizados. Tento de novo quando voltares a abrir a app.');
-  else if(force)toast('Preços atualizados');
+  if(PR.bad)toastDepois('Alguns preços não foram atualizados. Tento de novo quando voltares a abrir a app.');
+  else if(force)toastDepois('Preços atualizados');
   /* cartas registadas enquanto isto corria */
   if(!PR.bad&&owned().some(c=>pidOf(c)&&porVer(c)))setTimeout(()=>atualizarPrecos(),500);
 }
@@ -496,6 +496,8 @@ function toast(m,undo){
   t.classList.toggle('act',!!undo);t.classList.add('on');
   clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on','act'),undo?4500:2800);return false;
 }
+/* avisos automáticos: esperam que o «Desfazer» saia do ecrã, para não o tapar */
+function toastDepois(m){if($('#toast').classList.contains('act'))setTimeout(()=>toastDepois(m),600);else toast(m)}
 function openSetSheet(set,cb){
   openSheet(`<h3>${set?'Editar set personalizado':'Novo set personalizado'} ${info('Sets personalizados','Os sets oficiais já existem na lista «Sets». Usa isto só para coleções que lá não estão.\nSe não souberes o total, deixa em branco.')}</h3><form id="setform">
   <label class="fld"><span>Nome do set</span><input id="s-name" value="${esc(set?set.name:'')}" placeholder="ex.: Coleção de promos" autocomplete="off" required></label>

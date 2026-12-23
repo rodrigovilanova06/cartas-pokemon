@@ -17,6 +17,8 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 
 ## Decisões do dono
 - Tema (automático, claro, escuro) em Mais → Definições. As cores do tema escuro estão em `:root[data-tema=escuro]`; não usar `@media(prefers-color-scheme)` no CSS.
+- Cores: azul e amarelo por defeito, vermelho à escolha em Mais → Definições (`data-cor`, guardado em `cartas-pokemon-cor`). Usar sempre as variáveis do topo de `estilo.css`; `--warn` é só para erros e avisos. Ícone: três cartas com setas de troca (`tools/icone.svg`).
+- Não usar logótipo, tipo de letra, Poké Ball nem personagens da Pokémon no desenho da app.
 - Conquistas em Mais → Conquistas (`public/conquistas.js`), por coleção. Set base = cartas numeradas sem as secretas, em qualquer versão; master set = todas as cartas e versões.
 - O dono não quis imagem de fundo no ecrã Coleção.
 - Coleção tem três separadores, por esta ordem: Top 10 (as mais valiosas, por versão e pelo preço de uma cópia), Os meus sets e Favoritos. A app abre no Top 10. O resumo e os separadores ficam fixos; só a lista desliza.

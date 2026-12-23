@@ -92,12 +92,16 @@ function rConquistas(){
 }
 /* ---------- tema ---------- */
 const LST='cartas-pokemon-tema',tmLer=()=>{try{const t=localStorage.getItem(LST);return t==='claro'||t==='escuro'?t:'auto'}catch(e){return'auto'}};
+/* cores da app: azul por defeito */
+const LSCOR='cartas-pokemon-cor',corLer=()=>{try{return localStorage.getItem(LSCOR)==='vermelho'?'vermelho':'azul'}catch(e){return'azul'}};
 const tmMQ=matchMedia('(prefers-color-scheme:dark)');
-function tmAplica(){const t=tmLer(),e=t==='escuro'||(t==='auto'&&tmMQ.matches);document.documentElement.dataset.tema=e?'escuro':'claro'}
-tmMQ.addEventListener('change',tmAplica);window.addEventListener('storage',e=>{if(e.key===LST)tmAplica()});tmAplica();
-const tmCartao=()=>`<div class="card2"><p><b>Tema</b> ${info('Tema','Automático segue o tema do teu telemóvel ou computador.')}</p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div></div>`;
+function tmAplica(){const t=tmLer(),e=t==='escuro'||(t==='auto'&&tmMQ.matches);document.documentElement.dataset.tema=e?'escuro':'claro';
+  const c=corLer();document.documentElement.dataset.cor=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c==='vermelho'?'#b9121d':'#173f98'}
+tmMQ.addEventListener('change',tmAplica);window.addEventListener('storage',e=>{if(e.key===LST||e.key===LSCOR)tmAplica()});tmAplica();
+const tmCartao=()=>`<div class="card2"><p><b>Tema</b> ${info('Tema','Automático segue o tema do teu telemóvel ou computador.')}</p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div><p class="tmsub">Cores</p><div class="tms cores" role="group" aria-label="Cores">${[['azul','Azul'],['vermelho','Vermelho']].map(([k,l])=>`<button data-act="cor" data-t="${k}" aria-pressed="${corLer()===k}"><span class="corv ${k}" aria-hidden="true"><i></i></span>${l}</button>`).join('')}</div></div>`;
 Object.assign(A,{
   tema(t){try{t.dataset.t==='auto'?localStorage.removeItem(LST):localStorage.setItem(LST,t.dataset.t)}catch(e){}tmAplica();keepY(render)},
+  cor(t){try{t.dataset.t==='vermelho'?localStorage.setItem(LSCOR,'vermelho'):localStorage.removeItem(LSCOR)}catch(e){}tmAplica();keepY(render)},
   mtab(t){S.mtab=t.dataset.t;render();scrollTo(0,0)},
   cqAbre(){$('#cqf').classList.remove('on');closeSheet();S.view=S.from='more';S.mtab='conq';render();scrollTo(0,0)}
 });
