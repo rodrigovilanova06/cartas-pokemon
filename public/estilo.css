@@ -405,3 +405,17 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 .toppos{flex:none;width:22px;text-align:center;font-family:var(--hf);font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .item .topval{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .htabs button{flex:1 0 auto;white-space:nowrap;padding:8px 9px;font-size:13.5px}
+/* resumo e separadores fixos na Coleção */
+.hstk{padding-bottom:0}
+.hstk .htabs{padding-bottom:10px}
+/* em ecrãs baixos, o resumo encolhe para sobrar lista */
+@media(max-height:740px){.hstk .hero{padding:12px 14px 10px;border-radius:20px}.hstk .hero h1{display:none}.hstk .hstats{margin-top:8px}.hstk .hstats>div{padding:6px 10px}.hstk .hstats b{font-size:20px}}
+/* (i) */
+.inf{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px -10px;padding:0;border:0;background:none;color:var(--mute);vertical-align:middle;flex:none;border-radius:50%}
+.inf svg{width:20px;height:20px;display:block}
+.shero .inf{color:#fff}
+h2 .inf{margin:-14px -12px}
+#infp{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.45);touch-action:none;animation:infa .15s}
+.infc{width:min(360px,100%);max-height:80vh;overflow:auto;touch-action:pan-y;background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.infc>b{font-family:var(--hf);font-size:19px}.infc p{margin:8px 0 0;line-height:1.5}.infc .btn{margin-top:18px}
+@keyframes infa{from{opacity:0}}

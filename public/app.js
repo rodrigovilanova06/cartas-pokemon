@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.3';
+const VERSAO='2026-12-23.4';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -225,10 +225,10 @@ function mktLinks(c,s){
 }
 function mktRender(c){
   const box=$('#mkt'),s=getSet(c.setId);if(!box)return;
-  box.innerHTML='<div class="mh">Valor de mercado</div>'+finsOf(c,s).map(f=>{
+  box.innerHTML='<div class="mh">Valor de mercado '+info('Valor de mercado','É uma estimativa. O valor real depende do estado e do idioma da carta.')+'</div>'+finsOf(c,s).map(f=>{
     const m=mktOf(c,s,f),nc=c.acqs.filter(a=>finOf(a,c,s)===f).length;
     return`<div class="mver"><div class="mvh"><b>${esc(f)}</b><span>${nc} ${nc===1?'cópia':'cópias'}</span></div>${m?`<div class="mv">≈ ${money(m.price,m.currency)}</div><p class="ms">${esc(m.source||'')}${m.basis?' · '+esc(m.basis):''}${m.at?' · '+fmtDate(m.at):''}</p>${m.currency==='USD'?'<p class="ms">Só há preço em dólares. Não entra no valor total.</p>':''}${m.note?`<p class="ms">${esc(m.note)}</p>`:''}`:`<p class="ms">${pidOf(c)?(PR.run?'A consultar o preço…':'Sem preço fiável desta versão.'):'Esta carta não tem fonte de preço automática.'}</p>`}</div>`;
-  }).join('')+'<p class="ms">Estimativa de mercado. O valor real depende do estado e do idioma da carta.</p>'+mktLinks(c,s);
+  }).join('')+mktLinks(c,s);
 }
 
 /* ---------- vistas ---------- */
@@ -277,7 +277,7 @@ function topCartas(){
 function topH(){
   const l=topCartas();
   if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.</p></div>`;
-  return`<div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div><p class="note">Preço de uma cópia de cada versão. As cartas sem preço não entram.</p>`;
+  return`<h2>As mais valiosas ${info('Top 10','Mostra o preço de uma cópia de cada versão. As repetidas não somam.\nAs cartas sem preço não entram.')}</h2><div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div>`;
 }
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
@@ -288,7 +288,8 @@ function rHome(){
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else if(S.htab==='top'&&sets.length)body=topH();
   else body=sets.length?sets.map(s=>homeSetBtn(s,false)).join(''):`<div class="empty">${BALL}<h2>Vamos começar a coleção</h2><p>Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.</p><div class="btns"><button class="btn" data-act="scan">📷 Digitalizar carta</button><button class="btn alt" data-act="importSheet">Importar cópia</button></div></div>`;
-  return hero+tabs+body;
+  /* o resumo e os separadores ficam presos; só a lista desliza */
+  return'<div class="stk hstk">'+hero+tabs+'</div>'+body;
 }
 /* logótipos dos sets: primeiro a TCGdex (webp); se faltar, a biblioteca Pokémon TCG; se faltar, só o texto */
 const LOGO={};/* id -> quantas fontes já falharam nesta sessão */
@@ -410,7 +411,7 @@ function rSet(){
   const x=setStats(s),F=[['all','Todas'],['have','Tenho'],['miss','Faltam'],['dup','Repetidas']];
   const sub=s.catalog?`${esc(s.series)} · ${whenOf(s)}${s.code?' · '+esc(s.code):''}`:'Set personalizado';
   return`<div class="stk2"><div class="shero" style="--h:${hueOf(s.series||s.name)}"><div class="top"><button class="ibtn" data-act="back" aria-label="Voltar">←</button><h1>${esc(s.name)}</h1><button class="ibtn" data-act="add" aria-label="Registar carta">＋</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
-  <div class="shbody"><div class="tx"><p>${sub}</p><p class="big">${x.total?`${x.inRange} de ${x.total}`:`${x.owned} cartas`}${x.total&&x.pct===100?'<span class="done">Completo 🎉</span>':''}</p><p>${s.catalog&&x.total!==s.core.size?'Cada versão conta como uma carta<br>':''}${x.dupes} repetidas${x.secrets>0&&x.total?' · '+x.secrets+' extras':''}${x.spent?' · '+eur(x.spent)+' gastos':''}</p></div>${x.total?ring(x.pct,76,8,'#fff','rgba(255,255,255,.28)'):''}</div></div>
+  <div class="shbody"><div class="tx"><p>${sub}</p><p class="big">${x.total?`${x.inRange} de ${x.total}`:`${x.owned} cartas`}${x.total&&x.pct===100?'<span class="done">Completo 🎉</span>':''}</p><p>${x.dupes} repetidas${x.secrets>0&&x.total?' · '+x.secrets+' extras':''}${x.spent?' · '+eur(x.spent)+' gastos':''} ${s.catalog&&x.total!==s.core.size?info('Como contam as cartas','Cada versão conta como uma carta. Por exemplo, a Normal e a Reverse da mesma carta são duas.'):''}</p></div>${x.total?ring(x.pct,76,8,'#fff','rgba(255,255,255,.28)'):''}</div></div>
   <div class="seg stabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
   ${S.stab==='stats'?'':`<input class="q" id="q" type="search" placeholder="Procurar carta por nome ou número" value="${esc(S.q)}" autocomplete="off">
   <div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
@@ -460,17 +461,28 @@ function rMore(){
   if(S.mtab==='conq')return tabs+rConquistas();
   return tabs+`${ctCartao()}
   ${tmCartao()}
-  <div class="card2"><p><b>Valor das cartas</b><br><span class="note">Atualiza sozinho na primeira vez que abres a app em cada dia. <span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
-  <div class="card2"><p><b>Histórico</b><br><span class="note">Todas as aquisições, da mais recente para a mais antiga.</span></p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
-  <div class="card2"><p><b>Coleções</b><br><span class="note">Em uso: <b>${esc(colName())}</b>. Podes ter várias coleções, cada uma com as suas cartas.</span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
-  <div class="card2"><p><b>Exportar</b><br><span class="note">Guarda uma cópia (JSON) ou abre as aquisições numa folha de cálculo (CSV). A cópia leva também as tuas fotos; a folha não.</span></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
-  <div class="card2"><p><b>Importar</b><br><span class="note">Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.</span></p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b><br><span class="note">Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas. Ninguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador. Exporta uma cópia de vez em quando: leva as cartas e as fotos.</span></p></div>
-  <div class="card2"><p><b>Fontes</b><br><span class="note">${CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas. ':''}Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG. App pessoal, sem ligação à Nintendo nem à The Pokémon Company.<br>Versão ${VERSAO}</span></p></div>
+  <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
+  <div class="card2"><p><b>Histórico</b> ${info('Histórico','Todas as aquisições, da mais recente para a mais antiga.')}</p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
+  <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
+  <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
+  <div class="card2"><p><b>Importar</b> ${info('Importar','Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.')}</p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
+  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados','Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas.\nNinguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">Só neste aparelho. Exporta uma cópia de vez em quando.</span></p></div>
+  <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
 
 /* ---------- janelas ---------- */
+/* (i): as explicações abrem numa mensagem por cima de tudo, sem fechar a janela que estiver aberta */
+const info=(tit,txt)=>`<button type="button" class="inf" data-act="info" data-tit="${esc(tit)}" data-txt="${esc(txt)}" aria-label="Mais informação: ${esc(tit)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.8" r="1.35" fill="currentColor"/><path d="M12 11.3v5.6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button>`;
+let infDe=null;
+function infAbre(t){
+  infFecha();infDe=t;const d=document.createElement('div');d.id='infp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','inf-t');
+  d.innerHTML=`<div class="infc"><b id="inf-t">${esc(t.dataset.tit)}</b>${t.dataset.txt.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}<button type="button" class="btn wide" id="inf-ok">Percebi</button></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.id==='inf-ok')infFecha()};document.body.append(d);$('#inf-ok').focus({preventScroll:true});
+}
+function infFecha(){const d=$('#infp');if(!d)return;d.remove();if(infDe&&infDe.isConnected)infDe.focus({preventScroll:true});infDe=null}
+/* antes dos outros: Escape fecha só a mensagem */
+document.addEventListener('keydown',e=>{if(!$('#infp'))return;if(e.key==='Escape'){e.stopImmediatePropagation();infFecha()}else if(e.key==='Tab'){e.preventDefault();$('#inf-ok').focus()}},true);
 function openSheet(html){const p=$('#sheet .panel');p.innerHTML=html;$('#sheet').hidden=false;document.body.classList.add('lock');p.scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true;$('#sheet .panel').innerHTML='';document.body.classList.remove('lock')}
 function confirmSheet(title,text,yes,fn){
@@ -485,10 +497,9 @@ function toast(m,undo){
   clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on','act'),undo?4500:2800);return false;
 }
 function openSetSheet(set,cb){
-  openSheet(`<h3>${set?'Editar set personalizado':'Novo set personalizado'}</h3><form id="setform">
+  openSheet(`<h3>${set?'Editar set personalizado':'Novo set personalizado'} ${info('Sets personalizados','Os sets oficiais já existem na lista «Sets». Usa isto só para coleções que lá não estão.\nSe não souberes o total, deixa em branco.')}</h3><form id="setform">
   <label class="fld"><span>Nome do set</span><input id="s-name" value="${esc(set?set.name:'')}" placeholder="ex.: Coleção de promos" autocomplete="off" required></label>
   <label class="fld"><span>Total de cartas do set</span><input id="s-total" type="number" inputmode="numeric" min="0" max="999" value="${set?set.total:''}" placeholder="ex.: 165"></label>
-  <p class="note">Os sets oficiais já existem na lista «Sets». Usa isto só para coleções que lá não estão. Se não souberes o total, deixa em branco.</p>
   <div class="btns"><button type="button" class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" type="submit">Guardar</button></div>
   ${set?'<div class="btns"><button type="button" class="btn danger" id="s-del">Apagar este set</button></div>':''}</form>`);
   $('#setform').onsubmit=ev=>{
@@ -770,7 +781,7 @@ function guardar(nome,texto,tipo){
   const u=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Ficheiro guardado nas transferências');
 }
 function importSheet(){
-  openSheet(`<h3>Importar cópia</h3><p class="note">Escolhe o ficheiro JSON exportado ou cola o texto abaixo. As cartas juntam-se às atuais; se a mesma carta existir nas duas, fica a da cópia. As fotos juntam-se às que já tens.</p><label class="fld"><span>Ficheiro</span><input type="file" id="i-file" accept=".json,application/json"></label><textarea class="code" id="i-text" placeholder="Ou cola aqui o texto da cópia"></textarea><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" id="i-go">Importar</button></div>`);
+  openSheet(`<h3>Importar cópia ${info('Importar cópia','Escolhe o ficheiro JSON exportado ou cola o texto da cópia.\nAs cartas juntam-se às atuais. Se a mesma carta existir nas duas, fica a da cópia. As fotos juntam-se às que já tens.')}</h3><label class="fld"><span>Ficheiro</span><input type="file" id="i-file" accept=".json,application/json"></label><textarea class="code" id="i-text" placeholder="Ou cola aqui o texto da cópia"></textarea><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" id="i-go">Importar</button></div>`);
   let ficheiro=null;
   $('#i-file').onchange=async e=>{ficheiro=e.target.files[0]||null;if(ficheiro)$('#i-text').value=''};
   $('#i-go').onclick=async()=>{
@@ -816,6 +827,7 @@ const A={
   openCard(t){openCard(t.dataset.id)},
   filter(t){S.filter=t.dataset.f;keepY(render)},
   mktAll(){if(PR.run)return toast('Já estou a atualizar');atualizarPrecos(true)},
+  info(t){infAbre(t)},
   htab(t){S.htab=t.dataset.t;render();scrollTo(0,0)},
   stab(t){S.stab=t.dataset.t;render();scrollTo(0,0)},
   mode(t){S.mode=t.dataset.m;keepY(render)},

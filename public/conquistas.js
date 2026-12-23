@@ -95,7 +95,7 @@ const LST='cartas-pokemon-tema',tmLer=()=>{try{const t=localStorage.getItem(LST)
 const tmMQ=matchMedia('(prefers-color-scheme:dark)');
 function tmAplica(){const t=tmLer(),e=t==='escuro'||(t==='auto'&&tmMQ.matches);document.documentElement.dataset.tema=e?'escuro':'claro'}
 tmMQ.addEventListener('change',tmAplica);window.addEventListener('storage',e=>{if(e.key===LST)tmAplica()});tmAplica();
-const tmCartao=()=>`<div class="card2"><p><b>Tema</b></p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div><p class="note" style="margin:10px 0 0">Automático segue o tema do teu telemóvel ou computador.</p></div>`;
+const tmCartao=()=>`<div class="card2"><p><b>Tema</b> ${info('Tema','Automático segue o tema do teu telemóvel ou computador.')}</p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div></div>`;
 Object.assign(A,{
   tema(t){try{t.dataset.t==='auto'?localStorage.removeItem(LST):localStorage.setItem(LST,t.dataset.t)}catch(e){}tmAplica();keepY(render)},
   mtab(t){S.mtab=t.dataset.t;render();scrollTo(0,0)},

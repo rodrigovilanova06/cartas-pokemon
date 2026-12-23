@@ -132,7 +132,7 @@ function scRever(){
   SC.run++;scParar();
   if(!SC.q.length)return scCamara();
   SC.ecra='rever';
-  scEl().innerHTML=`<div class="scbody">${scX}<h3 id="sctit"></h3><p class="note">Escolhe a versão de cada carta. Só entram na coleção quando tocares em Adicionar.</p>
+  scEl().innerHTML=`<div class="scbody">${scX}<h3><span id="sctit"></span> ${info('Rever as cartas','Escolhe a versão de cada carta. Só entram na coleção quando tocares em Adicionar.')}</h3>
   <div id="sclista"></div>
   <div class="btns"><button class="btn alt" data-act="scOutra">📷 Digitalizar mais</button></div>
   <h2>Para todas</h2><div class="card2 bkform">

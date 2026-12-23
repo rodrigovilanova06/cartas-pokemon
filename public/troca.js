@@ -60,7 +60,7 @@ function trAbrir(){
   let extra=0;const linhas=l.map(s=>{const e=trEstado(s);extra+=e.reduce((t,x)=>t+x.extra,0);const f=e.filter(x=>x.falta).length;return`<label class="trset"><input type="checkbox" data-trset="${esc(s.id)}" checked><span class="t"><b>${esc(s.name)}</b><small>${f?(f===1?'Falta 1':'Faltam '+f):'Completo'}</small></span></label>`}).join('');
   openSheet(`<h3>Trocar com alguém</h3>
   <div class="btns trler"><button class="btn alt" data-act="trCam">📷 Ler QR</button><button class="btn alt" data-act="trColar">Colar link</button></div>
-  ${l.length?`<h2>A minha lista</h2><p class="note">Mostra o QR ou envia o link. A outra pessoa abre-o e vê logo o que podem trocar. Leva só o nome que puseres aqui, ${extra?(extra===1?'a tua carta repetida':'as tuas '+extra+' repetidas')+' com o valor, ':''}e o que te falta nos sets marcados.</p>
+  ${l.length?`<h2>A minha lista ${info('Trocar com alguém','Mostra o QR ou envia o link. A outra pessoa abre-o e vê logo o que podem trocar.\nVai tudo dentro do link: quem o tiver consegue ver a lista.')}</h2><p class="note">Leva só o nome que puseres aqui, ${extra?(extra===1?'a tua carta repetida':'as tuas '+extra+' repetidas')+' com o valor, ':''}e o que te falta nos sets marcados.</p>
   <label class="fld"><span>O teu nome (opcional)</span><input id="tr-nome" maxlength="30" value="${esc(trNome())}" placeholder="ex.: João" autocomplete="off"></label>
   <div id="tr-qr" class="trqr"></div>
   <div class="btns"><button class="btn" data-act="trEnviar">Enviar link</button><button class="btn alt" data-act="trCopiar">Copiar link</button></div>

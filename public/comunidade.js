@@ -145,7 +145,7 @@ function rComm(){
   return CO.aba==='amigos'?cab()+coAmigosHtml():cab(CODEMO)+`<div id="co-lista" class="colista" role="log">${coMsgs('chat')}</div>`+coComp('chat','Escreve para todos…');
 }
 const COGENTE='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 20h46a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H36L22 68V56h-8a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8Z"/><path d="M76 36h6a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-4v10L66 72H50a8 8 0 0 1-7-4" /><path d="M22 34h30M22 44h18"/></svg>';
-const coBoas=()=>`<form id="co-boas" class="card2"><p><b>Escolhe o teu nome na Comunidade</b><br><span class="note">É o que os outros veem. O teu email nunca aparece. Evita usar o teu nome completo.</span></p>
+const coBoas=()=>`<form id="co-boas" class="card2"><p><b>Escolhe o teu nome na Comunidade</b> ${info('O teu nome','É o que os outros veem. O teu email nunca aparece.')}<br><span class="note">Evita usar o teu nome completo.</span></p>
   <label class="fld"><span>Nome</span><input id="co-nome" maxlength="20" autocomplete="off" placeholder="ex.: Mestre das Holo" required></label><p class="en-erro" id="co-e1" role="alert"></p>
   <label class="coch"><input type="checkbox" id="co-id"> <span>Tenho 13 anos ou mais</span></label><p class="en-erro" id="co-e2" role="alert"></p>
   <ul class="coreg"><li>Respeita toda a gente. Os palavrões são trocados por asteriscos.</li><li>Não partilhes morada, telefone, escola ou palavras-passe.</li><li>Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.</li></ul>
@@ -210,7 +210,7 @@ function coAddSheet(){
 async function coQrSheet(){
   const eu=coEu();if(!CAT.ready)return;
   let url=coLink();const cheio=url,g=url.length>TRMAX;if(g)url=coLink(true);
-  openSheet(`<h3>O meu código de amigo</h3><p class="note">A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.</p><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
+  openSheet(`<h3>O meu código de amigo ${info('Como usar o código','A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.')}</h3><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
   <p class="note">${!eu.mostra?'Leva só o teu nome, porque escondeste a coleção.':g?'A tua coleção é grande demais para um QR: este leva só o nome. O link leva também as cartas.':'Leva o teu nome, as tuas cartas e as repetidas. Não leva o email nem as fotos.'}</p>
   <div class="btns"><button class="btn" id="co-env">Enviar link</button><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
   document.getElementById('co-env').onclick=()=>trPartilhar({title:'Cartas Pokémon',text:'Adiciona-me como amigo nas cartas Pokémon:',url:cheio},'Link copiado');
