@@ -1,7 +1,7 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
-# Arranque: abre nos Favoritos; sem cartas nem favoritos mostra as boas-vindas.
+# Arranque: abre nos Favoritos, ou nos meus sets se nao houver favoritos; sem cartas nem favoritos mostra as boas-vindas.
 import functools,http.server,threading,re
 from playwright.sync_api import sync_playwright as P
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory=RAIZ+'/public');H.log_message=lambda *a:None
@@ -12,7 +12,8 @@ with P() as p:
     assert g.locator('[data-act=htab]').first.get_attribute('data-t')=='fav'
     assert g.locator('#app [data-act=scan]').count()==1 and g.locator('#app [data-act=importSheet]').count()==1
     g.evaluate("quickAdd('sv3pt5','25')");g.reload();g.wait_for_timeout(900)
-    assert 'Ainda sem favoritos' in g.inner_text('#app')
+    assert g.locator('[data-act=htab][data-t=mine]').get_attribute('aria-pressed')=='true' and g.locator('.set').count()==1
+    g.click('[data-act=htab][data-t=fav]');assert 'Ainda sem favoritos' in g.inner_text('#app')
     g.evaluate("S.sets.sv1={id:'sv1',name:'x',total:198,catalog:true};persist()");g.reload();g.wait_for_timeout(900)
     assert g.locator('[data-act=htab][data-t=fav]').get_attribute('aria-pressed')=='true'
     assert g.locator('.set').count()==1 and g.locator('.set .fstar').count()==1

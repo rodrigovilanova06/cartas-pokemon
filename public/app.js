@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-22.19';
+const VERSAO='2026-12-23.1';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -127,7 +127,9 @@ async function loadCatalog(){
 /* ---------- guardar ---------- */
 let saveBad=false;
 function saveLocal(){try{localStorage.setItem(lsKey(),JSON.stringify({sets:S.sets,cards:S.cards}));saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
-function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.getItem(lsKey())||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{}}}catch(e){}_cb=null}
+function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.getItem(lsKey())||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{}}}catch(e){}_cb=null;
+  /* abre nos favoritos; sem favoritos, nos meus sets */
+  S.htab=Object.values(S.sets).some(s=>s.catalog)?'fav':'mine'}
 function persist(){_cb=null;saveLocal();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
