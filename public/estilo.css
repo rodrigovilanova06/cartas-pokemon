@@ -411,9 +411,16 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 .htabs button{flex:1 0 auto;white-space:nowrap;padding:8px 9px;font-size:13.5px}
 /* resumo e separadores fixos na Coleção */
 .hstk{padding-bottom:0}
-/* na Coleção, os quadros têm metade da altura */
-.hstk .hstats div{display:flex;align-items:baseline;justify-content:center;gap:6px;border-radius:12px;padding:5px 10px}
-.hstk .hstats b{font-size:20px;line-height:1.15}
+/* na Coleção: diferentes à esquerda, a toda a altura; à direita repetidas e total, com o valor por baixo */
+.hstk .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hstk .hstats div{display:flex;align-items:baseline;justify-content:center;gap:5px;border-radius:12px;padding:5px 4px;white-space:nowrap}
+.hstk .hstats div b{font-size:19px;line-height:1.2}
+.hstk .hstats div span{font-size:11.5px}
+.hstk .hstats .hdif{grid-row:1/span 2;flex-direction:column;align-items:center;gap:2px}
+.hstk .hstats .hdif b{font-size:30px;line-height:1}
+.hstk .hstats .hdif span{font-size:12.5px}
+.hstk .hstats .hval{grid-column:2/-1;margin:0}
+.hstk .hstats .hval b{display:inline;font:inherit;font-weight:700}
 .hstk .htabs{padding-bottom:10px}
 /* em ecrãs baixos, o resumo encolhe para sobrar lista */
 @media(max-height:740px){.hstk .hero{padding:12px 14px 10px;border-radius:20px}.hstk .hero h1{display:none}.hstk .hstats{margin-top:8px}}
@@ -435,3 +442,6 @@ h2 .inf{margin:-14px -12px}
 /* título do Top 10 com o estado dos preços */
 .toph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .toph .prline{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px;color:var(--mute);text-align:right}
+/* os três separadores com a mesma largura */
+.htabs button{flex:1 1 0;min-width:0;padding:8px 4px}
+@media(max-width:374px){.hstk .hstats{gap:6px}.hstk .hstats div{gap:3px;padding:5px 2px}.hstk .hstats div b{font-size:15.5px;line-height:1.45}.hstk .hstats div span{font-size:10.5px}.hstk .hstats .hval{font-size:12px}}

@@ -23,9 +23,15 @@ with P() as p:
         print(alt,'lista visivel',round(alt-g.locator('.hstk').bounding_box()['height']-100))
         g.evaluate('scrollTo(0,0)');g.click('[data-act=htab][data-t=top]')
         q=[e.inner_text().replace('\n',' ') for e in g.locator('.hstats>div').all()];hh=g.locator('.hstats>div').first.bounding_box()['height'];print(q,round(hh),g.inner_text('.hval').split('\n'),g.inner_text('.toph'))
-        assert len(q)==2 and 'diferentes' in q[0] and 'repetida' in q[1] and hh<=36 and 'Valor estimado' in g.inner_text('.hval').split('\n')[0] and 'com preço' in g.inner_text('.hval').split('\n')[1]
+        K=[e.bounding_box() for e in g.locator('.hstats>div').all()];hh=K[1]['height'];V=g.locator('.hval').bounding_box()
+        assert abs(K[0]['y']-K[1]['y'])<1 and abs(K[0]['y']+K[0]['height']-V['y']-V['height'])<1.5 and abs(V['x']-K[1]['x'])<1 and K[2]['x']>K[1]['x']
+        T=[e.bounding_box()['width'] for e in g.locator('.htabs button').all()];assert max(T)-min(T)<1,T
+        assert len(q)==3 and 'diferentes' in q[0] and 'repetida' in q[1] and 'no total' in q[2] and hh<=36 and 'Valor estimado' in g.inner_text('.hval').split('\n')[0] and 'com preço' in g.inner_text('.hval').split('\n')[1]
         assert 'Preços' in g.inner_text('.toph .prline') and '(' not in g.inner_text('.htabs')
         g.screenshot(path=f'/tmp/g_{alt}.png');g.click('#nav [data-v=more]');g.click('#app .inf[data-tit="Valor das cartas"]');assert 'uma cópia' in g.inner_text('#infp');g.wait_for_timeout(250);g.screenshot(path=f'/tmp/f_i_{alt}.png');g.click('#inf-ok');assert g.locator('#infp').count()==0
+    # numeros grandes cabem num ecra estreito
+    g.set_viewport_size({'width':330,'height':700});g.evaluate("(()=>{S.view='home';render();document.querySelectorAll('.hstats div b').forEach(b=>b.textContent='4321')})()")
+    assert g.evaluate("[...document.querySelectorAll('.hstats div,.htabs button')].every(e=>e.scrollWidth<=e.clientWidth)"),g.evaluate("[...document.querySelectorAll('.hstats div,.htabs button')].map(e=>[e.scrollWidth,e.clientWidth])");g.screenshot(path='/tmp/g_330.png')
     # por cima de uma janela: Escape fecha so a mensagem
     g.evaluate("openCard('sv3pt5_1')");g.click('#sheet .inf');g.keyboard.press('Escape');assert g.locator('#infp').count()==0 and g.locator('#sheet').is_visible()
     g.evaluate('closeSheet()');g.click('#nav [data-v=more]');n=g.locator('#app .inf').count();print('(i) em Mais',n);assert n>=8
