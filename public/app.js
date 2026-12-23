@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.2';
+const VERSAO='2026-12-23.3';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -38,7 +38,7 @@ function variantsOf(s,k){
 }
 const CONDS=['','Perfeito (NM)','Muito bom (EX)','Bom (GD)','Jogado (PL)','Danificado'];
 const LS='cartas-pokemon-v1',LSC='cartas-pokemon-cols',LSA='cartas-pokemon-active';
-const S={sets:{},cards:{},view:'home',from:'home',setId:null,filter:'all',mode:'list',hm:'',lastSet:null,lastMethod:'',q:'',cq:'',openSer:null,stab:'cards',htab:'fav'};
+const S={sets:{},cards:{},view:'home',from:'home',setId:null,filter:'all',mode:'list',hm:'',lastSet:null,lastMethod:'',q:'',cq:'',openSer:null,stab:'cards',htab:'top'};
 const CAT={sets:[],byId:{},series:[],ready:false,failed:false};
 const store={cols:[{id:'col',name:'A minha coleção'}],active:'col'};
 try{const c=JSON.parse(localStorage.getItem(LSC)||'null');if(Array.isArray(c)&&c.length)store.cols=c;const a=localStorage.getItem(LSA);if(a&&store.cols.some(x=>x.id===a))store.active=a}catch(e){}
@@ -128,8 +128,7 @@ async function loadCatalog(){
 let saveBad=false;
 function saveLocal(){try{localStorage.setItem(lsKey(),JSON.stringify({sets:S.sets,cards:S.cards}));saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
 function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.getItem(lsKey())||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{}}}catch(e){}_cb=null;
-  /* abre nos favoritos; sem favoritos, nos meus sets */
-  S.htab=Object.values(S.sets).some(s=>s.catalog)?'fav':'mine'}
+  S.htab='top'}
 function persist(){_cb=null;saveLocal();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
@@ -284,7 +283,7 @@ function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
   const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.copies}</b><span>no total</span></div><div><b>${t.dupes}</b><span>repetidas</span></div></div>${t.owned?`<div class="hval">${cv.n?`Valor estimado ≈ <b>${eur(cv.v)}</b> · ${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}`:''}<small class="prline">${priceLine()}</small></div>`:''}</div>`;
-  const tabs=`<div class="seg stabs htabs" role="tablist">${[['fav','★ Favoritos ('+favs.length+')'],['mine','Os meus sets ('+sets.length+')'],['top','Top 10']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top 10'],['mine','Os meus sets ('+sets.length+')'],['fav','★ Favoritos ('+favs.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else if(S.htab==='top'&&sets.length)body=topH();
