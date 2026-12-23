@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.8';
+const VERSAO='2026-12-23.9';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -312,7 +312,7 @@ document.addEventListener('error',e=>{
 },true);
 function setRow(s){
   const T=totalDe(s),n=cardsOf(s.id).length?setStats(s).inRange:0,pc=T?Math.min(100,n/T*100):0,fill=n?Math.max(pc,1.5):0;
-  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${T} cartas · ${whenOf(s)}</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
+  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${whenOf(s)} · ${n?`<b class="tenho">${n}</b>`:n}/${T} cartas</small><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
 }
 function cardIco(num,own,rar){
   const t=String(num),fs=t.length<=2?17:t.length===3?14:t.length===4?11:9;
@@ -351,7 +351,7 @@ function sumSets(l){
   let tot=0,own=0,d1='',d2='';
   l.forEach(s=>{tot+=totalDe(s);if(cardsOf(s.id).length)own+=setStats(s).inRange;if(s.date){if(!d1||s.date<d1)d1=s.date;if(!d2||s.date>d2)d2=s.date}});
   const a=whenOf({date:d1}),b=whenOf({date:d2});
-  return{tot,own,txt:`${own}/${tot} cartas · ${a===b?a:a+' a '+b}`};
+  return{tot,own,per:a===b?a:a+' a '+b};
 }
 function catListHtml(){
   if(CAT.failed)return`<div class="empty">Não foi possível carregar a lista de sets.<br><br><button class="btn" data-act="retryCat">Tentar de novo</button></div>`;
@@ -362,13 +362,13 @@ function catListHtml(){
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
     const fill=x.own?Math.max(Math.min(100,x.own/x.tot*100),1.5):0;
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}" style="border-bottom:4px solid hsl(${hueOf(se)} 62% 46%)"><span class="sx"><b>${esc(se)}</b><small>${x.txt}</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}" style="border-bottom:4px solid hsl(${hueOf(se)} 62% 46%)"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><small>${x.own}/${x.tot} cartas</small></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sbar" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('');
 }
 function rCatalog(){
   const custom=Object.values(S.sets).filter(s=>!s.catalog&&!CAT.byId[s.id]);
-  return`<div class="stk"><h1>Séries &amp; Sets</h1><p class="stksub">${CAT.ready?sumSets(CAT.sets).txt:''}</p>
-  <input class="q" id="cq" type="search" placeholder="Procurar set (nome, série ou código)" value="${esc(S.cq)}" autocomplete="off"></div>
+  return`<div class="stk cstk"><div class="hero"><h1>Eras &amp; Sets</h1>
+  <input class="q" id="cq" type="search" placeholder="Procurar set, era ou código" value="${esc(S.cq)}" autocomplete="off"></div></div>
   ${custom.length?`<h2>Personalizados</h2><div class="list">${custom.map(s=>`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${s.total?s.total+' cartas':'sem total'}</small></span></button>`).join('')}</div>`:''}
   <div id="catlist">${catListHtml()}</div>
   <div class="btns"><button class="btn alt" data-act="newSet">+ Set personalizado</button></div>`;

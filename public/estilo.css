@@ -19,8 +19,6 @@ h2{font-size:13px;margin:26px 2px 10px;color:var(--mute);font-weight:600;text-tr
 body.cat{background:var(--bg)}
 .stk2{position:sticky;top:0;z-index:5;margin:calc(-16px - env(safe-area-inset-top)) -16px 4px;padding:calc(16px + env(safe-area-inset-top)) 16px 0;background:linear-gradient(180deg,var(--accsoft),var(--bg))}
 .stk h1{margin-bottom:2px}
-.stksub{margin:0 0 10px;color:var(--mute);font-size:14px}
-.stksub:empty{display:none}
 .shead{scroll-margin-top:calc(var(--stkh,140px) + 4px)}
 .shead[aria-expanded=true]{position:sticky;top:var(--stkh,140px);z-index:4}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -445,3 +443,8 @@ h2 .inf{margin:-14px -12px}
 /* os três separadores com a mesma largura */
 .htabs button{flex:1 1 0;min-width:0;padding:8px 4px}
 @media(max-width:374px){.hstk .hstats{gap:6px}.hstk .hstats div{gap:3px;padding:5px 2px}.hstk .hstats div b{font-size:15.5px;line-height:1.45}.hstk .hstats div span{font-size:10.5px}.hstk .hstats .hval{font-size:12px}}
+/* Eras & Sets: cabeçalho igual ao da Coleção */
+.cstk .hero{margin-bottom:0}
+.cstk .hero .q{position:relative;z-index:1;margin:12px 0 0;border:0;box-shadow:none}
+/* quantas cartas tenho num set */
+#catlist .item .t small .tenho{display:inline;font-size:15px;font-weight:700;color:var(--acc)}

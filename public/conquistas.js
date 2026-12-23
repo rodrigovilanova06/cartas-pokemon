@@ -16,7 +16,7 @@ const CQ=[
     {id:'master10',ic:'🌌',v:'master',m:10,n:'Impossível? Nada disso',d:'10 master sets completos.',g:3}]},
   {t:'Explorador',l:[
     ...cqSerie('s','🧭','sets',[5,20,50,100],['De saqueta em saqueta','Viajante','Volta ao mundo','Já vi de tudo'],m=>'Cartas de '+m+' sets diferentes.'),
-    {id:'series',ic:'🗺️',v:'series',m:()=>CAT.series.length||17,n:'Todas as gerações',d:'Pelo menos uma carta de cada série.',g:3},
+    {id:'series',ic:'🗺️',v:'series',m:()=>CAT.series.length||17,n:'Todas as gerações',d:'Pelo menos uma carta de cada era.',g:3},
     {id:'velha1',ic:'📼',v:'velhas',m:1,n:'Máquina do tempo',d:'Uma carta de um set anterior a 2003.',g:1},
     {id:'velha50',ic:'🏺',v:'velhas',m:50,n:'Arqueólogo',d:'50 cartas de sets anteriores a 2003.',g:3}]},
   {t:'Raridades',l:[
