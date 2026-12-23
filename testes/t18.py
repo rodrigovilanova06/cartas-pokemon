@@ -21,7 +21,11 @@ with P() as p:
             assert g.evaluate("(()=>{const r=document.querySelector('.htabs').getBoundingClientRect();return!!document.elementFromPoint(180,r.top+20).closest('.hstk')})()")
             g.screenshot(path=f'/tmp/f_{t}_{alt}.png')
         print(alt,'lista visivel',round(alt-g.locator('.hstk').bounding_box()['height']-100))
-        g.evaluate('scrollTo(0,0)');g.click('[data-act=htab][data-t=top]');g.click('#app h2 .inf');assert 'uma cópia' in g.inner_text('#infp');g.wait_for_timeout(250);g.screenshot(path=f'/tmp/f_i_{alt}.png');g.click('#inf-ok');assert g.locator('#infp').count()==0
+        g.evaluate('scrollTo(0,0)');g.click('[data-act=htab][data-t=top]')
+        q=[e.inner_text().replace('\n',' ') for e in g.locator('.hstats>div').all()];hh=g.locator('.hstats>div').first.bounding_box()['height'];print(q,round(hh),g.inner_text('.hval').split('\n'),g.inner_text('.toph'))
+        assert len(q)==2 and 'diferentes' in q[0] and 'repetida' in q[1] and hh<=36 and 'Valor estimado' in g.inner_text('.hval').split('\n')[0] and 'com preço' in g.inner_text('.hval').split('\n')[1]
+        assert 'Preços' in g.inner_text('.toph .prline') and '(' not in g.inner_text('.htabs')
+        g.screenshot(path=f'/tmp/g_{alt}.png');g.click('#nav [data-v=more]');g.click('#app .inf[data-tit="Valor das cartas"]');assert 'uma cópia' in g.inner_text('#infp');g.wait_for_timeout(250);g.screenshot(path=f'/tmp/f_i_{alt}.png');g.click('#inf-ok');assert g.locator('#infp').count()==0
     # por cima de uma janela: Escape fecha so a mensagem
     g.evaluate("openCard('sv3pt5_1')");g.click('#sheet .inf');g.keyboard.press('Escape');assert g.locator('#infp').count()==0 and g.locator('#sheet').is_visible()
     g.evaluate('closeSheet()');g.click('#nav [data-v=more]');n=g.locator('#app .inf').count();print('(i) em Mais',n);assert n>=8

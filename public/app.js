@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.6';
+const VERSAO='2026-12-23.7';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -276,14 +276,14 @@ function topCartas(){
 }
 function topH(){
   const l=topCartas();
-  if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.</p></div>`;
-  return`<h2>As mais valiosas ${info('Top 10','Mostra o preço de uma cópia de cada versão. As repetidas não somam.\nAs cartas sem preço não entram.')}</h2><div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div>`;
+  if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.</p><p class="prline">${priceLine()}</p></div>`;
+  return`<h2 class="toph">As mais valiosas <small class="prline">${priceLine()}</small></h2><div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div>`;
 }
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
-  const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.copies}</b><span>no total</span></div><div><b>${t.dupes}</b><span>repetidas</span></div></div>${t.owned?`<div class="hval">${cv.n?`Valor estimado ≈ <b>${eur(cv.v)}</b> · ${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}`:''}<small class="prline">${priceLine()}</small></div>`:''}</div>`;
-  const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top 10'],['mine','Os meus sets ('+sets.length+')'],['fav','★ Favoritos ('+favs.length+')']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
+  const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div><b>${t.owned}</b><span>diferentes</span></div><div><b>${t.dupes}</b><span>${t.dupes===1?'repetida':'repetidas'}</span></div></div>${cv.n?`<div class="hval">Valor estimado ≈ <b>${eur(cv.v)}</b><small>${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}</small></div>`:''}</div>`;
+  const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top 10'],['mine','Os meus sets'],['fav','★ Favoritos']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else if(S.htab==='top'&&sets.length)body=topH();
@@ -461,7 +461,7 @@ function rMore(){
   if(S.mtab==='conq')return tabs+rConquistas();
   return tabs+`${ctCartao()}
   ${tmCartao()}
-  <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
+  <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
   <div class="card2"><p><b>Histórico</b> ${info('Histórico','Todas as aquisições, da mais recente para a mais antiga.')}</p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
   <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>

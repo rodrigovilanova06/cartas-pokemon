@@ -31,8 +31,8 @@ with P() as p:
     g.click('[data-v=home]');g.wait_for_timeout(300);g.screenshot(path='/tmp/s1.png');print(g.inner_text('.hero'))
     n=len(calls);g.reload();g.wait_for_timeout(1500);print('mesmo dia, novos pedidos:',len(calls)-n)
     old=g.evaluate("()=>{const k='cartas-pokemon-v1',j=JSON.parse(localStorage[k]);Object.values(j.cards).forEach(c=>c.pc='2026-12-01');localStorage[k]=JSON.stringify(j)}")
-    n=len(calls);fail[0]=True;g.reload();g.wait_for_timeout(1500);print('falha:',len(calls)-n,g.inner_text('.hval'));fail[0]=False
-    n=len(calls);g.reload();g.wait_for_timeout(1500);print('dia seguinte:',len(calls)-n,g.inner_text('.hval'))
+    n=len(calls);fail[0]=True;g.reload();g.wait_for_timeout(1500);print('falha:',len(calls)-n,g.inner_text('.prline >> nth=0'));fail[0]=False
+    n=len(calls);g.reload();g.wait_for_timeout(1500);print('dia seguinte:',len(calls)-n,g.inner_text('.prline >> nth=0'))
     g.click('[data-v=more]');g.wait_for_timeout(200);g.screenshot(path='/tmp/s3.png')
     with g.expect_download() as d:g.click('[data-act=exportJson]')
     t=open(d.value.path()).read();g.click('[data-act=wipe]');g.click('#cf-yes');g.click('[data-act=importSheet]');g.fill('#i-text',t);g.click('#i-go');g.wait_for_timeout(1500);print(g.inner_text('.hero'))
