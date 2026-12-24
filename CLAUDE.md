@@ -13,7 +13,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 
 ## Ficheiros
 - `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/recorte.js`: cantos, endireitar e recortar com 2 mm, comparação com a imagem oficial. `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
-- `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão.
+- `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão. `.github/workflows/catalogo.yml` atualiza-o todos os dias; `tools/verificar_catalogo.py` impede publicar um catálogo que perca sets, cartas ou versões. Estas publicações não mexem em `VERSAO`: a app lê o catálogo sempre que abre.
 
 ## Decisões do dono
 - Tema (automático, claro, escuro) em Mais → Definições. As cores do tema escuro estão em `:root[data-tema=escuro]`; não usar `@media(prefers-color-scheme)` no CSS.
@@ -33,6 +33,8 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
 - Na lista há uma linha por carta, com imagem, número à direita e as versões por baixo com certinhos.
-- Nos detalhes da carta: por baixo do nome, era e set; fecha-se no ✕ do canto (sem botões em baixo) e só a lista das cópias desliza; o valor de mercado e as fotos só aparecem no registo de cada cópia (`openCopia`), que abre ao tocar nela. Aí estão também todos os campos, bloqueados; «Editar», no fim, desbloqueia tudo menos o set e o número, e só então se juntam ou apagam fotos e se apaga a cópia. `c.fotos` tem todas as fotos da carta e `a.fotos` diz quais são de cada cópia; as antigas sem cópia (com várias cópias) aparecem em «Fotos sem cópia». O nome muda-se em Editar.
+- Nos detalhes da carta: por baixo do nome, era e set; fecha-se no ✕ do canto (sem botões em baixo) e só a lista das cópias desliza; o valor de mercado e as fotos só aparecem no registo de cada cópia (`openCopia`), que abre ao tocar nela. Ordem do registo: cópia e versão, número e nome, set e era, valor estimado; depois a foto à esquerda e, à direita, versão, estado, data, como adquiri e custo; por baixo, notas; no fim, Guardar, Cancelar e Apagar cópia. Abre bloqueado e «Editar» desbloqueia. Cada cópia tem uma só foto, que se pode trocar; só muda ao guardar. Cópias antigas podem ter mais (`a.fotos[1…]`), mostradas à parte até a pessoa as apagar. `c.fotos` tem todas as fotos da carta e `a.fotos` diz quais são de cada cópia; as antigas sem cópia (com várias cópias) aparecem em «Fotos sem cópia».
+- Os nomes das eras, sets, cartas e versões vêm sempre do catálogo (`nomesOficiais`) e não se editam. Só os sets pessoais antigos têm nomes livres.
+- Não há campo «Onde / com quem»; o que já estava escrito (`a.from`) mantém-se nos dados, na lista das cópias e na folha exportada.
 - Digitalizar é em série: as fotos todas primeiro, depois rever e escolher a versão de cada carta, e só então entram na coleção.
 - O aviso de carta falsa mostra só sinais de alerta. Nunca escrever que uma carta é verdadeira: uma foto não o prova.

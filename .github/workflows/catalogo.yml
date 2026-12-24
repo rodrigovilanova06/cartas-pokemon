@@ -1,0 +1,37 @@
+# Todos os dias procura eras, sets e cartas novas e publica o catálogo se houver alterações.
+name: Atualizar catálogo
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/*.py', '.github/workflows/catalogo.yml']
+permissions:
+  contents: write
+concurrency: catalogo
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar as fontes
+        run: |
+          mkdir "$RUNNER_TEMP/fontes" && cd "$RUNNER_TEMP/fontes"
+          git clone -q --depth 1 https://github.com/PokemonTCG/pokemon-tcg-data
+          git clone -q --depth 1 https://github.com/tcgdex/cards-database
+      - name: Gerar e verificar
+        run: |
+          python3 tools/build_catalog.py "$RUNNER_TEMP/fontes/pokemon-tcg-data" "$RUNNER_TEMP/fontes/cards-database" "$RUNNER_TEMP/novo.json"
+          python3 tools/verificar_catalogo.py public/catalog.json "$RUNNER_TEMP/novo.json" | tee "$RUNNER_TEMP/resumo.txt"
+          exit "${PIPESTATUS[0]}"
+        shell: bash
+      - name: Publicar se mudou
+        run: |
+          cp "$RUNNER_TEMP/novo.json" public/catalog.json
+          if git diff --quiet -- public/catalog.json; then echo 'Sem alterações.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "$(tail -1 "$RUNNER_TEMP/resumo.txt")" -- public/catalog.json
+          git pull -q --rebase && git push -q

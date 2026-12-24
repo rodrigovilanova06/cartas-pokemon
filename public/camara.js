@@ -1,6 +1,6 @@
 'use strict';
 /* Digitalizar: tirar as fotos todas seguidas → a app lê, endireita e recorta em segundo plano → rever, escolher versões → adicionar */
-const SC={st:null,on:false,run:0,ses:0,q:[],lendo:false,ecra:'',data:'',method:'',price:'',pm:'total',from:''};
+const SC={st:null,on:false,run:0,ses:0,q:[],lendo:false,ecra:'',data:'',method:'',price:'',pm:'total'};
 const scEl=()=>$('#scan');
 const scX='<button type="button" class="scx" data-act="scFechar" aria-label="Fechar">✕</button>';
 const scNova=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
@@ -13,7 +13,7 @@ const scPend=()=>SC.q.filter(e=>e.st==='fila'||e.st==='ler').length;
 function scAbrir(){
   closeSheet();
   if(!CAT.ready)return toast('O catálogo ainda está a carregar. Tenta daqui a pouco.');
-  Object.assign(SC,{on:true,ses:SC.ses+1,q:[],data:today(),method:S.lastMethod||'Compra',price:'',pm:'total',from:''});
+  Object.assign(SC,{on:true,ses:SC.ses+1,q:[],data:today(),method:S.lastMethod||'Compra',price:'',pm:'total'});
   let d=scEl();if(!d){d=document.createElement('div');d.id='scan';d.setAttribute('role','dialog');d.setAttribute('aria-label','Digitalizar cartas');document.body.append(d)}
   d.hidden=false;document.body.classList.add('lock');
   carregarLeitor().catch(()=>{});scCamara();
@@ -139,10 +139,9 @@ function scRever(){
    <div class="two"><label class="fld"><span>Data</span><input id="sc-data" type="date" value="${esc(SC.data)}"></label>
    <label class="fld"><span>Como obtive</span><select id="sc-met">${METHODS.map(m=>`<option ${m===SC.method?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
    <label class="fld"><span>Preço (€, opcional)</span><input id="sc-pr" inputmode="decimal" value="${esc(SC.price)}" placeholder="0,00"></label>
-   <div class="seg" role="group"><button type="button" data-act="scPm" data-m="total" aria-pressed="${SC.pm==='total'}">Total de todas</button><button type="button" data-act="scPm" data-m="each" aria-pressed="${SC.pm==='each'}">Por carta</button></div>
-   <label class="fld"><span>Onde / com quem (opcional)</span><input id="sc-de" value="${esc(SC.from)}" placeholder="Loja, pessoa, evento…"></label></div>
+   <div class="seg" role="group"><button type="button" data-act="scPm" data-m="total" aria-pressed="${SC.pm==='total'}">Total de todas</button><button type="button" data-act="scPm" data-m="each" aria-pressed="${SC.pm==='each'}">Por carta</button></div></div>
   <button class="btn wide" id="sc-ok" data-act="scSim"></button></div>`;
-  $('#sc-data').oninput=e=>{SC.data=e.target.value};$('#sc-met').onchange=e=>{SC.method=e.target.value};$('#sc-pr').oninput=e=>{SC.price=e.target.value};$('#sc-de').oninput=e=>{SC.from=e.target.value};
+  $('#sc-data').oninput=e=>{SC.data=e.target.value};$('#sc-met').onchange=e=>{SC.method=e.target.value};$('#sc-pr').oninput=e=>{SC.price=e.target.value};
   scLista();scEl().scrollTop=0;
 }
 function scAutent(e){
@@ -227,7 +226,7 @@ async function scGuardar(){
   const cents=Math.round((pv||0)*100),base=Math.floor(cents/n),rem=cents-base*n,fotos=[];
   SC.q.forEach((e,i)=>{
     const id=e.s.id+'_'+e.k.num,c=S.cards[id]||(S.cards[id]={id,setId:e.s.id,num:e.k.num,name:e.k.name,acqs:[]}),aid=uid();if(!c.name)c.name=e.k.name;
-    c.acqs.push({id:aid,date:SC.data||today(),method:SC.method,price:pv===null?null:SC.pm==='total'?(base+(i<rem?1:0))/100:pv,from:SC.from.trim(),cond:'',notes:'',fin:e.fin});
+    c.acqs.push({id:aid,date:SC.data||today(),method:SC.method,price:pv===null?null:SC.pm==='total'?(base+(i<rem?1:0))/100:pv,from:'',cond:'',notes:'',fin:e.fin});
     S.lastSet=e.s.id;fotos.push([id,e.foto,aid]);
   });
   S.lastMethod=SC.method;persist();

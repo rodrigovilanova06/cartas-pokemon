@@ -20,7 +20,10 @@ MAN={'me55':'30th','me55c':'30th-c','sm35':'sm3.5','sm75':'sm7.5','sma':'sma','s
 sets=json.load(open(P+'/sets/en.json')); sets.sort(key=lambda s:s['releaseDate'],reverse=True)
 out=[];tot=hit=0;bad=[]
 for s in sets:
-    cs=json.load(open(f"{P}/cards/en/{s['id']}.json"))
+    fc=f"{P}/cards/en/{s['id']}.json"
+    if not os.path.exists(fc): print('sem cartas ainda',s['id']); continue
+    cs=json.load(open(fc))
+    if not cs: continue
     # candidate sets scored by number+name agreement
     best=(0,None)
     for tid,t in ts.items():

@@ -18,7 +18,7 @@ with P() as p:
     H1="(async()=>{const o=[];for(const c of Object.values(S.cards))for(const f of c.fotos||[]){const b=await ft('readonly',s=>s.get(f));const h=await crypto.subtle.digest('SHA-256',await b.arrayBuffer());o.push(c.id+':'+[...new Uint8Array(h)].slice(0,6).join('-'))}return o.sort().join(' ')})()"
     g=nova();g.evaluate("(()=>{for(const n of ['1','25'])quickAdd('sv3pt5',n)})()")
     for cid,f in(('sv3pt5_1',fs[:1]),('sv3pt5_25',fs[1:])):
-        g.evaluate(f"openCopia('{cid}',S.cards.{cid}.acqs[0].id,true)");g.wait_for_selector('#cph-in',state='attached');g.set_input_files('#cph-in',f);g.wait_for_timeout(900);g.evaluate('closeSheet()')
+        g.evaluate(f"openCopia('{cid}',S.cards.{cid}.acqs[0].id,true)");g.wait_for_selector('#cph-in',state='attached');g.set_input_files('#cph-in',f[0]);g.wait_for_selector('#r-foto .ph img');g.click('#r-ok');g.wait_for_selector('.bloq');g.evaluate('closeSheet()')
     a=g.evaluate(H1);g.click('[data-v=more]')
     with g.expect_download() as d:g.click('[data-act=exportJson]')
     f='/tmp/copia.json';d.value.save_as(f);g.wait_for_timeout(200);print(d.value.suggested_filename,os.path.getsize(f),g.inner_text('#toast'),len(json.load(open(f))['fotos']))

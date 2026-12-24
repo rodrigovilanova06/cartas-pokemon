@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.5';
+const VERSAO='2026-12-24.6';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -108,6 +108,8 @@ function rowsFor(s){
   rows.forEach(r=>r.extra=especial(s,r.num));
   return rows.filter(r=>!r.extra).concat(rows.filter(r=>r.extra));
 }
+/* eras, sets, cartas e versões chamam-se como no catálogo: não se editam na app */
+function nomesOficiais(){if(CAT.ready)Object.values(S.cards).forEach(c=>{const s=CAT.byId[c.setId],k=s&&s.byNum[c.num];if(k)c.name=k.name})}
 async function loadCatalog(){
   CAT.failed=false;
   try{
@@ -119,7 +121,7 @@ async function loadCatalog(){
       const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',t:x.t||'',cards,byNum,catalog:true};
       CAT.sets.push(s);CAT.byId[s.id]=s;
     });
-    CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;
+    CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;nomesOficiais();
   }catch(e){CAT.failed=true}
   render();if(CAT.ready){atualizarPrecos();if(typeof trChegou==='function')trChegou();if(typeof coChegou==='function')coChegou();if(typeof cqVer==='function')cqVer()}
 }
@@ -132,7 +134,7 @@ function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.ge
 function persist(){_cb=null;saveLocal();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
-  store.active=id;saveCols();loadLocal();
+  store.active=id;saveCols();loadLocal();nomesOficiais();
   Object.assign(S,{view:'home',from:'home',q:'',cq:''});
   closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());cqVer();atualizarPrecos();
 }
@@ -219,16 +221,17 @@ let pt0;const precosJa=()=>{clearTimeout(pt0);pt0=setTimeout(()=>atualizarPrecos
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarPrecos()});
 window.addEventListener('online',()=>atualizarPrecos());
 setInterval(()=>{if(!document.hidden)atualizarPrecos()},3600e3);
-function mktLinks(c,s){
-  const nm=c.name||'',cm=encodeURIComponent((nm+' '+((s&&s.code)||(s&&s.name)||'')).trim()),tp=encodeURIComponent((nm+' '+((s&&s.name)||'')).trim());
-  return`<div class="mlinks"><a class="lnk" href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${cm}" target="_blank" rel="noopener noreferrer">Cardmarket ↗</a><a class="lnk" href="https://www.tcgplayer.com/search/pokemon/product?q=${tp}&view=grid" target="_blank" rel="noopener noreferrer">TCGplayer ↗</a></div>`;
+function mktUrl(c,s,fonte){
+  const nm=c.name||'',q=x=>encodeURIComponent((nm+' '+(x||'')).trim());
+  return/tcgplayer/i.test(fonte||'')?'https://www.tcgplayer.com/search/pokemon/product?q='+q(s&&s.name)+'&view=grid':'https://www.cardmarket.com/en/Pokemon/Products/Search?searchString='+q((s&&s.code)||(s&&s.name));
 }
 /* o valor aparece dentro de cada cópia, conforme a versão dela */
 function mktRender(c){
   const box=$('#mkt'),s=getSet(c.setId);if(!box)return;
   box.querySelectorAll('.acv').forEach(e=>{
     const a=c.acqs.find(x=>x.id===e.dataset.a);if(!a)return;const m=mktOf(c,s,finOf(a,c,s));
-    e.innerHTML=`<div class="mh">Valor de mercado ${info('Valor de mercado','É uma estimativa para esta versão da carta. O valor real depende do estado e do idioma.')}</div>`+(m?`<div class="mv">≈ ${money(m.price,m.currency)}</div><p class="ms">${esc(m.source||'')}${m.basis?' · '+esc(m.basis):''}${m.at?' · '+fmtDate(m.at):''}</p>${m.currency==='USD'?'<p class="ms">Só há preço em dólares. Não entra no valor total.</p>':''}${m.note?`<p class="ms">${esc(m.note)}</p>`:''}`:`<p class="ms">${pidOf(c)?(PR.run?'A consultar o preço…':'Sem preço fiável desta versão.'):'Esta carta não tem fonte de preço automática.'}</p>`);
+    const u=mktUrl(c,s,m&&m.source);
+    e.innerHTML=`<p class="rval">Valor estimado${m?` ≈ <b>${money(m.price,m.currency)}</b>`:''} ${info('Valor estimado','É uma estimativa para esta versão da carta. O valor real depende do estado e do idioma.')}</p><p class="ms">${m?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(m.source||'Cardmarket')} ↗</a>${m.basis?' · '+esc(m.basis):''}${m.at?' · '+fmtDate(m.at):''}${m.currency==='USD'?'<br>Só há preço em dólares. Não entra no valor total.':''}${m.note?'<br>'+esc(m.note):''}`:`${pidOf(c)?(PR.run?'A consultar o preço…':'Sem preço fiável desta versão.'):'Esta carta não tem fonte de preço automática.'} <a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver no Cardmarket ↗</a>`}</p>`;
   });
 }
 
@@ -305,6 +308,8 @@ function setLogo(s){
 }
 /* desenho da série = o do primeiro set dela; POP e NP só têm o da organização; "Other" mistura coleções */
 const SERLOGO={'Mega Evolution':'me1','Scarlet & Violet':'sv1','Sword & Shield':'swsh1','Sun & Moon':'sm1','XY':'xy1','Black & White':'bw1','HeartGold & SoulSilver':'hgss1','Platinum':'pl1','Diamond & Pearl':'dp1','POP':'pop1','EX':'ex1','NP':'np','E-Card':'ecard1','Neo':'neo1','Gym':'gym1','Base':'base1'};
+/* uma era que ainda não está na lista usa o set mais antigo dela */
+const serLogo=se=>SERLOGO[se]||(se==='Other'?'':(CAT.sets.filter(s=>s.series===se).sort((a,b)=>a.date.localeCompare(b.date))[0]||{}).id||'');
 document.addEventListener('error',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.l)return;
   const s=getSet(t.dataset.l),u=s?logoUrls(s):[],i=u.indexOf(t.getAttribute('src'))+1;
@@ -362,7 +367,7 @@ function catListHtml(){
   return CAT.series.map(se=>{
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><span class="meta"><span>${x.own?`<b>${x.own}</b>`:x.own} de ${x.tot}</span></span></span>${setLogo(CAT.byId[SERLOGO[se]])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><span class="meta"><span>${x.own?`<b>${x.own}</b>`:x.own} de ${x.tot}</span></span></span>${setLogo(CAT.byId[serLogo(se)])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('');
 }
 function rCatalog(){
@@ -528,18 +533,17 @@ function setOptionsHtml(sel,q,ph){
 }
 function openAdd(pre={}){
   const setId=getSet(pre.setId)?pre.setId:(getSet(S.lastSet)?S.lastSet:(mySets()[0]?.id||''));
-  const a={date:today(),method:pre.method||S.lastMethod||'Compra',price:null,from:pre.from||'',cond:'',notes:'',fin:pre.fin||''};
+  const a={date:today(),method:pre.method||S.lastMethod||'Compra',price:null,cond:'',notes:'',fin:pre.fin||''};
   const opts=(arr,sel)=>arr.map(o=>`<option value="${esc(o)}" ${o===sel?'selected':''}>${esc(o||'—')}</option>`).join('');
   openSheet(`<h3>Registar carta</h3><form id="addform" autocomplete="off">
   <div class="fld"><span>Set</span><input class="q" id="f-setq" type="search" placeholder="Procurar set…" autocomplete="off"><select id="f-set">${setOptionsHtml(setId,'',true)}</select></div>
   <div class="two"><label class="fld"><span>Nº da carta</span><input id="f-num" value="${esc(pre.num||'')}" autocapitalize="characters" placeholder="25"></label>
   <label class="fld"><span>Data</span><input id="f-date" type="date" value="${esc(a.date)}"></label></div>
   <div class="hint" id="f-hint"></div>
-  <label class="fld"><span>Nome da carta (opcional)</span><input id="f-name" value="${esc(pre.name||'')}" placeholder="ex.: Pikachu"></label>
+  <label class="fld" id="f-nome"><span>Nome da carta (opcional)</span><input id="f-name" value="${esc(pre.name||'')}" placeholder="ex.: Pikachu"></label>
   <label class="fld"><span>Versão da carta</span><select id="f-fin"></select></label>
   <div class="two"><label class="fld"><span>Como obtive</span><select id="f-method">${opts(METHODS,a.method)}</select></label>
   <label class="fld"><span>Preço (€)</span><input id="f-price" inputmode="decimal" value="${a.price==null?'':esc(String(a.price).replace('.',','))}" placeholder="0,00"></label></div>
-  <label class="fld"><span>Onde / com quem</span><input id="f-from" value="${esc(a.from)}" placeholder="Loja, pessoa, evento…"></label>
   <label class="fld"><span>Estado da carta</span><select id="f-cond">${opts(CONDS,a.cond)}</select></label>
   <label class="fld"><span>Notas</span><textarea id="f-notes">${esc(a.notes)}</textarea></label>
   <div class="btns"><button type="button" class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" type="submit">Guardar</button></div>
@@ -547,7 +551,7 @@ function openAdd(pre={}){
   const cur=()=>{const sid=$('#f-set').value,n=normNum($('#f-num').value),s=getSet(sid);return{sid,n,s,k:s&&s.byNum&&s.byNum[n]}};
   let auto='';
   const hint=()=>{
-    const {sid,n,s,k}=cur(),c=S.cards[sid+'_'+n],L=[],nm=$('#f-name');
+    const {sid,n,s,k}=cur(),c=S.cards[sid+'_'+n],L=[],nm=$('#f-name');$('#f-nome').hidden=!!(s&&s.catalog);
     if(nm.value===auto)nm.value='';
     if(s&&n){
       if(k)L.push('Catálogo: '+k.name+(k.rarity?' · '+k.rarity:''));
@@ -572,8 +576,8 @@ function openAdd(pre={}){
     if(!n||n==='0')return toast('Indica o número da carta');
     const ps=$('#f-price').value.replace(',','.').trim(),price=ps===''?null:+ps;
     if(price!==null&&(isNaN(price)||price<0))return toast('Preço inválido');
-    const d={date:$('#f-date').value||today(),method:$('#f-method').value,price,from:$('#f-from').value.trim(),cond:$('#f-cond').value,notes:$('#f-notes').value.trim(),fin:$('#f-fin').value};
-    const nm=$('#f-name').value.trim(),aid=uid(),id=sid+'_'+n,c=S.cards[id]||(S.cards[id]={id,setId:sid,num:n,name:'',acqs:[]});if(nm)c.name=nm;c.acqs.push({id:aid,...d});S.lastSet=sid;
+    const d={date:$('#f-date').value||today(),method:$('#f-method').value,price,from:'',cond:$('#f-cond').value,notes:$('#f-notes').value.trim(),fin:$('#f-fin').value};
+    const w=cur(),nm=w.s&&w.s.catalog?(w.k?w.k.name:''):$('#f-name').value.trim(),aid=uid(),id=sid+'_'+n,c=S.cards[id]||(S.cards[id]={id,setId:sid,num:n,name:'',acqs:[]});if(nm)c.name=nm;c.acqs.push({id:aid,...d});S.lastSet=sid;
     S.lastMethod=d.method;persist();keepY(render);precosJa();
     if(pre.foto){guardarFoto(sid+'_'+n,pre.foto,aid);pre.foto=null}
     if(again){toast('Guardada: #'+c.num+(c.name?' '+c.name:''));$('#f-num').value=isNum(c.num)?String(+c.num+1):'';$('#f-name').value='';$('#f-price').value='';$('#f-notes').value='';hint();finRefresh();$('#f-num').focus()}
@@ -618,24 +622,36 @@ async function photosRender(){
   for(const id of c.fotos||[]){try{const b=await ft('readonly',o=>o.get(id));if(b)urls.push(U[id]=URL.createObjectURL(b))}catch(e){}}
   if(run!==ftRun||!box.isConnected){urls.forEach(u=>URL.revokeObjectURL(u));return}
   FT.urls.forEach(u=>URL.revokeObjectURL(u));FT.urls=urls;
-  const foto=(id,so)=>`<div class="ph"><a href="${U[id]}" target="_blank"><img src="${U[id]}" alt="Foto da carta"></a>${so?'':`<button type="button" class="phx" data-act="photoDel" data-id="${esc(id)}" aria-label="Apagar foto">✕</button>`}</div>`;
-  box.querySelectorAll('.acf').forEach(e=>{
-    const a=c.acqs.find(x=>x.id===e.dataset.a);if(!a)return;
-    const l=(a.fotos||[]).filter(f=>U[f]).map(f=>foto(f,!box.dataset.edit)).join('');e.innerHTML=box.dataset.edit?l+`<button type="button" class="phadd" data-act="photoAdd" data-a="${esc(a.id)}" aria-label="Juntar foto a esta cópia">＋<span>Foto</span></button>`:l||'<p class="ms">Sem foto. Para juntar uma, toca em Editar.</p>';
-  });
+  const foto=id=>`<div class="ph"><a href="${U[id]}" target="_blank"><img src="${U[id]}" alt="Foto da carta"></a><button type="button" class="phx" data-act="photoDel" data-id="${esc(id)}" aria-label="Apagar foto">✕</button></div>`;
   const so=fotosSoltas(c).filter(f=>U[f]),q=$('#phsoltas');if(!q)return;
   q.innerHTML=so.length?`<div class="acq"><div class="h"><span>${so.length===1?'Foto sem cópia':'Fotos sem cópia'}</span></div><p>Escolhe a que cópia pertence cada foto.</p>${so.map(f=>`<div class="phsol">${foto(f)}<select data-f="${esc(f)}" aria-label="Cópia desta foto"><option value="">Escolher cópia…</option>${c.acqs.map((a,i)=>`<option value="${esc(a.id)}">${i+1}.ª cópia · ${esc(finOf(a,c,getSet(c.setId)))}</option>`).join('')}</select></div>`).join('')}</div>`:'';
   q.onchange=e=>{const a=c.acqs.find(x=>x.id===e.target.value);if(!a)return;(a.fotos=a.fotos||[]).push(e.target.dataset.f);persist();toast('Foto guardada na cópia');photosRender()};
 }
-async function fotosJunta(files){
-  const box=$('#mkt'),c=box&&S.cards[box.dataset.id];if(!c)return;const a=c.acqs.find(x=>x.id===FT.alvo)||c.acqs[0];
-  let bad=0;for(const f of files){try{const b=await shrinkImg(f),id=uid();await ft('readwrite',o=>o.put(b,id));fotoLiga(c,a,id)}catch(x){bad++}}
-  persist();toast(bad?'Não consegui guardar '+bad+(bad===1?' foto':' fotos'):'Foto guardada');photosRender();
+/* Foto do registo da cópia: uma só, que se pode trocar. RF é o rascunho; só muda alguma coisa ao guardar.
+   Cópias antigas podem ter mais fotos: ficam em «outras», para nada se perder, e pode escolher-se qual fica */
+const RF={id:'',blob:null,mais:[],del:[],urls:[]};
+function rfAbre(a){const f=a.fotos||[];Object.assign(RF,{id:f[0]||'',blob:null,mais:f.slice(1),del:[]})}
+async function rfDesenha(edit){
+  const run=++ftRun,box=$('#r-foto'),mb=$('#r-mais');if(!box)return;const urls=[];
+  const ur=async id=>{try{const b=await ft('readonly',o=>o.get(id));if(b){const u=URL.createObjectURL(b);urls.push(u);return u}}catch(e){}return''};
+  let u='';if(RF.blob){u=URL.createObjectURL(RF.blob);urls.push(u)}else if(RF.id)u=await ur(RF.id);
+  const M=[];for(const id of RF.mais){const x=await ur(id);if(x)M.push([id,x])}
+  if(run!==ftRun||!box.isConnected){urls.forEach(x=>URL.revokeObjectURL(x));return}
+  RF.urls.forEach(x=>URL.revokeObjectURL(x));RF.urls=urls;
+  box.innerHTML=(u?`<div class="ph"><a href="${u}" target="_blank"><img src="${u}" alt="Foto desta cópia"></a>${edit?'<button type="button" class="phx" data-act="rfTira" aria-label="Retirar a foto">✕</button>':''}</div>`:edit?'<button type="button" class="phadd" data-act="rfTroca">＋<span>Foto</span></button>':'<div class="phsem">Sem foto</div>')+(edit&&u?'<button type="button" class="btn alt wide rftr" data-act="rfTroca">Trocar foto</button>':'');
+  mb.innerHTML=M.length?`<p class="note">${M.length===1?'Esta cópia tem outra foto antiga.':'Esta cópia tem mais '+M.length+' fotos antigas.'}${edit?' Toca numa para a usares como imagem.':''}</p><div class="rfl">${M.map(([id,x])=>edit?`<div class="ph"><button type="button" class="rfu" data-act="rfUsa" data-id="${esc(id)}" aria-label="Usar esta foto"><img src="${x}" alt="Outra foto"></button><button type="button" class="phx" data-act="rfApaga" data-id="${esc(id)}" aria-label="Apagar esta foto">✕</button></div>`:`<div class="ph"><a href="${x}" target="_blank"><img src="${x}" alt="Outra foto"></a></div>`).join('')}</div>`:'';
+}
+/* a imagem atual sai: a guardada fica para apagar quando se guardar */
+function rfSai(){if(RF.id)RF.del.push(RF.id);RF.id='';RF.blob=null}
+async function rfGuarda(c,a){
+  let id=RF.id;if(RF.blob){id=uid();await ft('readwrite',o=>o.put(RF.blob,id));(c.fotos=c.fotos||[]).push(id)}
+  const l=[id,...RF.mais].filter(Boolean);if(l.length)a.fotos=l;else delete a.fotos;
+  RF.del.forEach(f=>fotoSai(c,f));
 }
 
 /* ---------- adicionar em bloco ---------- */
-const BK={e:[],date:'',method:'Compra',price:'',pmode:'total',from:''};
-function bkReset(){Object.assign(BK,{e:[],date:today(),method:S.lastMethod||'Compra',price:'',pmode:'total',from:''})}
+const BK={e:[],date:'',method:'Compra',price:'',pmode:'total'};
+function bkReset(){Object.assign(BK,{e:[],date:today(),method:S.lastMethod||'Compra',price:'',pmode:'total'})}
 const bkFins=(sid,num)=>{const s=getSet(sid);return variantsOf(s,s&&s.byNum&&s.byNum[num])};
 function bkAdd(setId,num){
   const s=getSet(setId),k=s&&s.byNum&&s.byNum[num];
@@ -668,7 +684,6 @@ function bkOpen(keep){
    <label class="fld"><span>Como obtive</span><select id="bk-method">${METHODS.map(m=>`<option ${m===BK.method?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
    <label class="fld"><span>Preço (€)</span><input id="bk-price" inputmode="decimal" value="${esc(BK.price)}" placeholder="0,00"></label>
    <div class="seg" role="group"><button type="button" data-act="bkpm" data-m="total" aria-pressed="${BK.pmode==='total'}">Total do bloco</button><button type="button" data-act="bkpm" data-m="each" aria-pressed="${BK.pmode==='each'}">Por carta</button></div>
-   <label class="fld"><span>Onde / com quem (opcional)</span><input id="bk-from" value="${esc(BK.from)}" placeholder="Loja, pessoa, evento…"></label>
   </div>
   <p class="note" id="bk-sum" style="text-align:center;margin:8px 0 0"></p>
   <div class="btns"><button type="button" class="btn alt" data-act="closeSheet">Cancelar</button><button type="button" class="btn" id="bk-save">Adicionar</button></div>
@@ -676,7 +691,6 @@ function bkOpen(keep){
   $('#bk-date').oninput=e=>{BK.date=e.target.value};
   $('#bk-method').onchange=e=>{BK.method=e.target.value};
   $('#bk-price').oninput=e=>{BK.price=e.target.value;bkSum()};
-  $('#bk-from').oninput=e=>{BK.from=e.target.value};
   $('#bk-save').onclick=bkSave;
   $('#bk-list').onchange=e=>{const x=BK.e[+e.target.dataset.i];if(x)x.fin=e.target.value};
   bkList();
@@ -689,7 +703,7 @@ function bkSave(){
   BK.e.forEach(e=>{
     const id=e.setId+'_'+e.num,c=S.cards[id]||(S.cards[id]={id,setId:e.setId,num:e.num,name:'',acqs:[]});
     if(e.name&&!c.name)c.name=e.name;
-    for(let j=0;j<e.qty;j++,k++)c.acqs.push({id:uid(),date:BK.date||today(),method:BK.method,price:pv===null?null:(BK.pmode==='total'?(base+(k<rem?1:0))/100:pv),from:BK.from.trim(),cond:'',notes:'',fin:e.fin});
+    for(let j=0;j<e.qty;j++,k++)c.acqs.push({id:uid(),date:BK.date||today(),method:BK.method,price:pv===null?null:(BK.pmode==='total'?(base+(k<rem?1:0))/100:pv),from:'',cond:'',notes:'',fin:e.fin});
     S.lastSet=e.setId;
   });
   S.lastMethod=BK.method;persist();closeSheet();keepY(render);toast(n+(n===1?' carta adicionada':' cartas adicionadas'));precosJa();
@@ -753,7 +767,7 @@ async function guardarFoto(id,cv,aid){/* canvas ou imagem já feita; aid = a có
 }
 const copiaTxt=(a,c,s)=>`${fmtDate(a.date)}${a.from?' · '+esc(a.from):''} · ${esc(finOf(a,c,s))}${a.cond?' · '+esc(a.cond):''}`;
 function openCard(id){
-  const c=S.cards[id];if(!c)return;fotosArruma(c);FT.alvo='';
+  const c=S.cards[id];if(!c)return;fotosArruma(c);
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
   openSheet(`<div class="cpag"><div class="cfix"><button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
@@ -762,34 +776,35 @@ function openCard(id){
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
   if(fotosSoltas(c).length)photosRender();
 }
-/* registo de uma cópia: valor, fotos e todos os campos na mesma página.
-   Abre bloqueado; «Editar», no fim, desbloqueia tudo menos o set e o número */
+/* registo de uma cópia: quem é a carta em cima (nunca se edita, vem do catálogo) e os campos da cópia por baixo.
+   Abre bloqueado; «Editar» desbloqueia os campos */
 function openCopia(id,aid,edit){
   const c=S.cards[id];if(!c)return;fotosArruma(c);const i=c.acqs.findIndex(a=>a.id===aid),a=c.acqs[i];if(!a)return openCard(id);
-  const s=getSet(c.setId),k=s&&s.byNum&&s.byNum[c.num],fin=finOf(a,c,s),fl=variantsOf(s,k).slice();if(fin&&!fl.includes(fin))fl.unshift(fin);FT.alvo=aid;
-  const op=(l,v)=>l.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join(''),d=edit?'':'disabled',ph=t=>edit?t:'—';
-  openSheet(`<button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">${i+1}.ª cópia · ${esc(fin)}</h3><p class="note cera">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p>
-  <div id="mkt" data-id="${esc(id)}" data-a="${esc(aid)}" ${edit?'data-edit="1"':''}><div class="acq"><div class="acv" data-a="${esc(aid)}"></div>${mktLinks(c,s)}<div class="acf" data-a="${esc(aid)}"></div></div></div>
-  <input type="file" id="cph-in" accept="image/*" multiple hidden>
-  <form id="copform" class="${edit?'':'bloq'}" autocomplete="off">
-  <div class="two"><label class="fld"><span>Set</span><input value="${esc(s?s.name:'')}" disabled></label><label class="fld"><span>Nº da carta</span><input value="${esc(c.num)}" disabled></label></div>
-  <label class="fld"><span>Nome da carta</span><input id="r-name" value="${esc(c.name)}" placeholder="${ph('ex.: Pikachu')}" ${d}></label>
-  <div class="two"><label class="fld"><span>Versão da carta</span><select id="r-fin" ${d}>${op(fl,fin)}</select></label><label class="fld"><span>Data</span><input id="r-date" type="date" value="${esc(a.date)}" ${d}></label></div>
-  <div class="two"><label class="fld"><span>Como obtive</span><select id="r-method" ${d}>${op(METHODS.includes(a.method)?METHODS:[a.method,...METHODS],a.method)}</select></label><label class="fld"><span>Preço (€)</span><input id="r-price" inputmode="decimal" value="${a.price==null?'':esc(String(a.price).replace('.',','))}" placeholder="${ph('0,00')}" ${d}></label></div>
-  <label class="fld"><span>Onde / com quem</span><input id="r-from" value="${esc(a.from)}" placeholder="${ph('Loja, pessoa, evento…')}" ${d}></label>
-  <label class="fld"><span>Estado da carta</span><select id="r-cond" ${d}>${op(CONDS.includes(a.cond||'')?CONDS:[a.cond,...CONDS],a.cond||'')}</select></label>
-  <label class="fld"><span>Notas</span><textarea id="r-notes" placeholder="${ph('')}" ${d}>${esc(a.notes)}</textarea></label>
-  ${edit?`<div class="btns"><button type="button" class="btn alt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(aid)}">Cancelar</button><button class="btn" type="submit">Guardar</button></div><div class="btns"><button type="button" class="btn danger" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(aid)}">Apagar esta cópia</button></div>`
-  :`<div class="btns"><button type="button" class="btn alt" data-act="openCard" data-id="${esc(id)}">Voltar à carta</button><button type="button" class="btn" data-act="editCopia" data-id="${esc(id)}" data-a="${esc(aid)}">Editar</button></div>`}</form>`);
-  $('#cph-in').onchange=async e=>{const l=[...e.target.files];await fotosJunta(l);e.target.value=''};
-  $('#copform').onsubmit=e=>{
+  const s=getSet(c.setId),k=s&&s.byNum&&s.byNum[c.num],fin=finOf(a,c,s),fl=variantsOf(s,k).slice();if(fin&&!fl.includes(fin))fl.unshift(fin);rfAbre(a);
+  const op=(l,v)=>l.map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'—')}</option>`).join(''),d=edit?'':'disabled',da=`data-id="${esc(id)}" data-a="${esc(aid)}"`;
+  openSheet(`<button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><div id="mkt" ${da}>
+  <h3 class="cnome">${i+1}.ª cópia · ${esc(fin)}</h3><p class="rcarta">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p><p class="note cera">${s?esc(s.name)+(s.catalog&&s.series?' · '+esc(s.series):''):''}</p>
+  <div class="acv" data-a="${esc(aid)}"></div>
+  <form id="copform" class="${edit?'':'bloq'}" autocomplete="off"><div class="rgrid"><div><div id="r-foto"></div><input type="file" id="cph-in" accept="image/*" hidden></div><div>
+   <label class="fld"><span>Versão</span><select id="r-fin" ${d}>${op(fl,fin)}</select></label>
+   <label class="fld"><span>Estado</span><select id="r-cond" ${d}>${op(CONDS.includes(a.cond||'')?CONDS:[a.cond,...CONDS],a.cond||'')}</select></label>
+   <label class="fld"><span>Data de aquisição</span><input id="r-date" type="date" value="${esc(a.date)}" ${d}></label>
+   <label class="fld"><span>Como adquiri</span><select id="r-method" ${d}>${op(METHODS.includes(a.method)?METHODS:[a.method,...METHODS],a.method)}</select></label>
+   <label class="fld"><span>Quanto me custou (€)</span><input id="r-price" inputmode="decimal" value="${a.price==null?'':esc(String(a.price).replace('.',','))}" placeholder="${edit?'0,00':'—'}" ${d}></label></div></div>
+  <div id="r-mais"></div>
+  <label class="fld"><span>Notas</span><textarea id="r-notes" placeholder="${edit?'':'—'}" ${d}>${esc(a.notes)}</textarea></label>
+  ${edit?`<div class="btns"><button class="btn" type="submit" id="r-ok">Guardar</button></div><div class="btns"><button type="button" class="btn alt" data-act="openCopia" ${da}>Cancelar</button><button type="button" class="btn danger" data-act="delAcq" ${da}>Apagar cópia</button></div>`
+  :`<div class="btns"><button type="button" class="btn alt" data-act="openCard" data-id="${esc(id)}">Voltar à carta</button><button type="button" class="btn" data-act="editCopia" ${da}>Editar</button></div>`}</form></div>`);
+  $('#cph-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await shrinkImg(f);if(!$('#r-foto'))return;rfSai();RF.blob=b;rfDesenha(true)}catch(x){toast('Não consegui abrir essa foto')}};
+  $('#copform').onsubmit=async e=>{
     e.preventDefault();if(!edit)return;
     const ps=$('#r-price').value.replace(',','.').trim(),price=ps===''?null:+ps;if(price!==null&&(isNaN(price)||price<0))return toast('Preço inválido');
-    Object.assign(a,{date:$('#r-date').value||a.date||today(),method:$('#r-method').value,price,from:$('#r-from').value.trim(),cond:$('#r-cond').value,notes:$('#r-notes').value.trim(),fin:$('#r-fin').value});
-    const nm=$('#r-name').value.trim();if(nm)c.name=nm;
-    persist();keepY(render);precosJa();openCopia(id,aid);toast('Registo guardado');
+    const v={date:$('#r-date').value||a.date||today(),method:$('#r-method').value,price,cond:$('#r-cond').value,notes:$('#r-notes').value.trim(),fin:$('#r-fin').value};
+    $('#r-ok').disabled=true;
+    try{await rfGuarda(c,a)}catch(x){if($('#r-ok'))$('#r-ok').disabled=false;return toast('Não consegui guardar a foto. Nada foi alterado.')}
+    Object.assign(a,v);persist();keepY(render);precosJa();if($('#copform'))openCopia(id,aid);toast('Registo guardado');
   };
-  mktRender(c);photosRender();
+  mktRender(c);rfDesenha(edit);
 }
 function quickAdd(setId,num){
   const s=getSet(setId);if(!s)return;
@@ -854,7 +869,7 @@ function importSheet(){
       if(c.mkts&&typeof c.mkts==='object')Object.entries(c.mkts).forEach(([k,m])=>{if(okM(m)&&(m.currency==='EUR'||m.currency==='USD'))ms[T(k,30)]=mk(m)});
       S.cards[c.id]={id:String(c.id),setId:String(c.setId),num:String(c.num),name:T(c.name,80),mkts:ms,...(l=>l.length?{fotos:l}:{})([...new Set([...(old&&old.fotos||[]),...(Array.isArray(c.fotos)?c.fotos.filter(f=>novas.has(f)):[])])]),acqs:c.acqs.filter(Boolean).map(a=>({id:okId(a.id)?String(a.id):uid(),date:a.date||today(),method:a.method||'Outro',price:a.price==null||isNaN(+a.price)?null:+a.price,from:a.from||'',cond:a.cond||'',notes:a.notes||'',fin:a.fin||'',...(l=>l.length?{fotos:l}:{})([...new Set([...(((old&&old.acqs||[]).find(o=>o.id===a.id)||{}).fotos||[]),...(Array.isArray(a.fotos)?a.fotos.map(String):[])])])}))};fotosArruma(S.cards[c.id]);nc++;
     });
-    persist();closeSheet();S.htab='mine';render();toast(nc+(nc===1?' carta':' cartas')+(novas.size?' e '+novas.size+(novas.size===1?' foto':' fotos'):'')+' importadas'+(mal?'. '+mal+' foto(s) falharam: pode faltar espaço.':''));atualizarPrecos();
+    nomesOficiais();persist();closeSheet();S.htab='mine';render();toast(nc+(nc===1?' carta':' cartas')+(novas.size?' e '+novas.size+(novas.size===1?' foto':' fotos'):'')+' importadas'+(mal?'. '+mal+' foto(s) falharam: pode faltar espaço.':''));atualizarPrecos();
   };
 }
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Não foi possível copiar')}}
@@ -896,10 +911,11 @@ const A={
   colsSheet(){colsSheet()},
   bulk(){bkOpen(false)},
   openCopia(t){openCopia(t.dataset.id,t.dataset.a)},
-  photoAdd(t){FT.alvo=t.dataset.a;$('#cph-in').click()},
-  photoDel(t){const cid=$('#mkt').dataset.id,aid=$('#mkt').dataset.a,f=t.dataset.id;
-    /* a editar uma cópia: segundo toque no próprio botão, para não perder o que está escrito */
-    if(aid){if(!t.classList.contains('certo')){t.classList.add('certo');t.textContent='Apagar?';setTimeout(()=>{if(t.isConnected){t.classList.remove('certo');t.textContent='✕'}},3500);return}const c=S.cards[cid];if(c){fotoSai(c,f);persist();toast('Foto apagada')}return photosRender()}
+  rfTroca(){$('#cph-in').click()},
+  rfTira(){rfSai();rfDesenha(true)},
+  rfUsa(t){const x=t.dataset.id;RF.mais=RF.mais.filter(f=>f!==x);if(RF.id)RF.mais.unshift(RF.id);RF.id=x;RF.blob=null;rfDesenha(true)},
+  rfApaga(t){const x=t.dataset.id;RF.mais=RF.mais.filter(f=>f!==x);RF.del.push(x);rfDesenha(true)},
+  photoDel(t){const cid=$('#mkt').dataset.id,f=t.dataset.id;
     confirmSheet('Apagar esta foto?','A foto é apagada deste aparelho. Não se pode desfazer.','Apagar foto',()=>{const c=S.cards[cid];if(c){fotoSai(c,f);persist()}openCard(cid)})},
   addOne(){closeSheet();openAdd(S.view==='set'?{setId:S.setId}:{})},
   bkpm(t){BK.pmode=t.dataset.m;document.querySelectorAll('[data-act=bkpm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===BK.pmode)));bkSum()},
