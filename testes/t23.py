@@ -19,11 +19,12 @@ with P() as p:
         for tema in('claro','escuro'):
             g.evaluate("t=>document.documentElement.dataset.tema=t",tema);abre('sv3pt5');g.screenshot(path=f'/tmp/st_{w}_{tema}.png')
         assert g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.shero .hstats div,.stabs button')].every(e=>e.scrollWidth<=e.clientWidth)")
-        h=B('.hero');o=[B(q) for q in('.shbt','.shero h1','.shbody p','.hstats','#q')];assert all(fim(a)<=c['y']+1 for a,c in zip(o,o[1:])) and fim(o[-1])<=fim(h)
+        h=B('.hero');o=[B(q) for q in('.shero h1','.shtop p','.hstats','#q')];assert all(fim(a)<=c['y']+1 for a,c in zip(o,o[1:])) and fim(o[-1])<=fim(h)
         t=[e.bounding_box() for e in g.locator('.stabs button').all()];assert len(t)==2 and abs(t[0]['width']-t[1]['width'])<1 and t[0]['y']>=fim(h)
         assert g.locator('.shero .ibtn').count()==2 and g.locator('.shero [data-act=add]').count()==0 and g.locator('.shero .ring').count()==1
-        q=[e.inner_text().replace('\n',' ') for e in g.locator('.shero .hstats>div').all()];s=g.evaluate("setStats(CAT.byId.sv3pt5)");assert q==[f"{s['inRange']} de {s['total']} diferentes",'1 repetida'],q
-        assert g.inner_text('.shbody p')=='Scarlet & Violet · Set/2023'
+        T,v,f,c,a=[B(q) for q in('.shtop .tx','[data-act=back]','[data-act=follow]','.hstats','.shero .ring')];assert T['x']+T['width']<=v['x'] and v['x']+v['width']<=f['x'] and abs(v['y']-f['y'])<1 and T['y']<=v['y']+1 and c['x']+c['width']<=a['x'] and a['y']<fim(c)
+        q=[e.inner_text().replace('\n',' ').replace('  ',' ') for e in g.locator('.shero .hstats>div').all()];s=g.evaluate("setStats(CAT.byId.sv3pt5)");assert q==[f"{s['inRange']} de {s['total']} diferentes",'1 repetida'],q
+        assert g.inner_text('.shtop p')=='Scarlet & Violet · Set/2023'
     cor=lambda:g.evaluate("getComputedStyle(document.querySelector('.hero')).backgroundImage");c1=cor();abre('swshp');assert cor()!=c1
     # nomes compridos aparecem inteiros
     abre(g.evaluate("CAT.sets.slice().sort((a,b)=>b.name.length-a.name.length)[0].id"));g.wait_for_timeout(100);assert g.evaluate("(e=>e.scrollWidth<=e.clientWidth)(document.querySelector('.shero h1'))");g.screenshot(path='/tmp/st_longo.png')
@@ -33,5 +34,5 @@ with P() as p:
     g.evaluate('scrollTo(0,0)');y=B('.stabs')['y'];g.click('[data-act=stab][data-t=stats]');assert abs(B('.stabs')['y']-y)<1 and g.locator('#setlist').count()==0;g.wait_for_timeout(200);g.screenshot(path='/tmp/st_est.png')
     g.click('#q');g.keyboard.type('pika');assert g.locator('#setlist .item').count()>=1 and 'Pikachu' in g.inner_text('#setlist') and g.input_value('#q')=='pika'
     # set pessoal sem total
-    g.evaluate("S.sets.cm={id:'cm',name:'Meu',total:0};S.cards.cm_1={id:'cm_1',setId:'cm',num:'1',name:'a',acqs:[{id:'q1',date:today(),method:'Compra',fin:''}]}");abre('cm');assert g.inner_text('.shdif').replace('\n',' ')=='1 diferente' and g.locator('.ring').count()==0
+    g.evaluate("S.sets.cm={id:'cm',name:'Meu',total:0};S.cards.cm_1={id:'cm_1',setId:'cm',num:'1',name:'a',acqs:[{id:'q1',date:today(),method:'Compra',fin:''}]}");abre('cm');assert g.inner_text('.shdif').split()==['1','diferente'] and g.locator('.ring').count()==0
     print('ok cabecalho do set');assert not E,E

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.9';
+const VERSAO='2026-12-24.10';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -420,9 +420,8 @@ function rSet(){
   }
   const x=setStats(s),F=[['all','Todas'],['have','Tenho'],['miss','Faltam'],['dup','Repetidas']];
   const sub=s.catalog?`${esc(s.series)} · ${whenOf(s)}`:'Set personalizado',n=x.total?x.inRange:x.owned;
-  return`<div class="stk2"><div class="hero shero" style="--h:${hueOf(s.series||s.name)}"><div class="shbt"><button class="ibtn" data-act="back" aria-label="Voltar">←</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
-  <div class="shbody"><div class="tx"><h1>${esc(s.name)}</h1><p>${sub}${x.total&&x.pct===100?' <span class="done">Completo 🎉</span>':''}</p></div>${x.total?ring(x.pct,68,7,'#fff','rgba(255,255,255,.28)'):''}</div>
-  <div class="hstats"><div class="shdif"><b>${n}</b><span>${x.total?`de ${x.total} diferentes`:n===1?'diferente':'diferentes'}</span></div><div><b>${x.dupes}</b><span>${x.dupes===1?'repetida':'repetidas'}</span></div></div>
+  return`<div class="stk2"><div class="hero shero" style="--h:${hueOf(s.series||s.name)}"><div class="shtop"><div class="tx"><h1>${esc(s.name)}</h1><p>${sub}${x.total&&x.pct===100?' <span class="done">Completo 🎉</span>':''}</p></div><button class="ibtn" data-act="back" aria-label="Voltar">←</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
+  <div class="shbody"><div class="hstats"><div class="shdif"><p><b>${n}</b>${x.total?` de ${x.total}`:''}</p><span>${!x.total&&n===1?'diferente':'diferentes'}</span></div><div><p><b>${x.dupes}</b></p><span>${x.dupes===1?'repetida':'repetidas'}</span></div></div>${x.total?ring(x.pct,68,7,'#fff','rgba(255,255,255,.28)'):''}</div>
   <input class="q" id="q" type="search" placeholder="Procurar nome ou número" value="${esc(S.q)}" autocomplete="off"></div>
   <div class="seg stabs htabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
   ${S.stab==='stats'?'':`<div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
