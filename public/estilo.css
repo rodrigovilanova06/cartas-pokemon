@@ -449,3 +449,12 @@ h2 .inf{margin:-14px -12px}
 /* quantas cartas tenho num set ou numa era: igual a Os meus sets */
 #catlist .meta{margin-top:2px}
 #catlist .item .meta b,#catlist .shead .meta b{display:inline;font:inherit;font-weight:700}
+/* detalhes da carta: valor e fotos dentro de cada cópia */
+.acv{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.acv .mh{font-size:13px;color:var(--mute);font-weight:600}
+.acv .mv{font-family:var(--hf);font-size:24px;font-weight:600;line-height:1.2}
+.acq .acv .ms{margin:1px 0;font-size:13px}
+.acf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acf .ph,.acf .phadd,.phsol .ph{width:92px;flex:none}
+.phsol{display:flex;align-items:center;gap:12px;margin-top:10px}
+.phsol select{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 10px}

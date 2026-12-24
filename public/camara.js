@@ -226,14 +226,14 @@ async function scGuardar(){
   const b=$('#sc-ok');b.disabled=true;b.textContent='A guardar…';
   const cents=Math.round((pv||0)*100),base=Math.floor(cents/n),rem=cents-base*n,fotos=[];
   SC.q.forEach((e,i)=>{
-    const id=e.s.id+'_'+e.k.num,c=S.cards[id]||(S.cards[id]={id,setId:e.s.id,num:e.k.num,name:e.k.name,acqs:[]});if(!c.name)c.name=e.k.name;
-    c.acqs.push({id:uid(),date:SC.data||today(),method:SC.method,price:pv===null?null:SC.pm==='total'?(base+(i<rem?1:0))/100:pv,from:SC.from.trim(),cond:'',notes:'',fin:e.fin});
-    S.lastSet=e.s.id;fotos.push([id,e.foto]);
+    const id=e.s.id+'_'+e.k.num,c=S.cards[id]||(S.cards[id]={id,setId:e.s.id,num:e.k.num,name:e.k.name,acqs:[]}),aid=uid();if(!c.name)c.name=e.k.name;
+    c.acqs.push({id:aid,date:SC.data||today(),method:SC.method,price:pv===null?null:SC.pm==='total'?(base+(i<rem?1:0))/100:pv,from:SC.from.trim(),cond:'',notes:'',fin:e.fin});
+    S.lastSet=e.s.id;fotos.push([id,e.foto,aid]);
   });
   S.lastMethod=SC.method;persist();
   /* já estão na coleção: se algo correr mal com as fotos, não se podem adicionar outra vez */
   SC.ecra='guardar';SC.q.forEach(scLargar);SC.q=[];
-  for(const[id,b]of fotos)await guardarFoto(id,b);
+  for(const[id,b,aid]of fotos)await guardarFoto(id,b,aid);
   scSair();toast(n+(n===1?' carta adicionada':' cartas adicionadas'));precosJa();
 }
 Object.assign(A,{

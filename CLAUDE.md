@@ -33,5 +33,6 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
 - Na lista há uma linha por carta, com imagem, número à direita e as versões por baixo com certinhos.
+- Nos detalhes da carta: por baixo do nome, era e set; o valor de mercado e as fotos ficam dentro de cada cópia. `c.fotos` tem todas as fotos da carta e `a.fotos` diz quais são de cada cópia; as antigas sem cópia (com várias cópias) aparecem em «Fotos sem cópia». O nome muda-se em Editar.
 - Digitalizar é em série: as fotos todas primeiro, depois rever e escolher a versão de cada carta, e só então entram na coleção.
 - O aviso de carta falsa mostra só sinais de alerta. Nunca escrever que uma carta é verdadeira: uma foto não o prova.
