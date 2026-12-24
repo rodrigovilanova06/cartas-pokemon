@@ -18,7 +18,7 @@ with P() as p:
     g.click(q);print(st());g.screenshot(path='/tmp/v1.png');g.click(q);print(st());print(g.inner_text('#toast'))
     g.click('[data-act=quick][data-num="25"]');g.wait_for_timeout(100);g.screenshot(path='/tmp/v1.png')
     for f in('miss','have','dup'):g.click(f'[data-f={f}]');print(f,g.locator('#setlist .item').count())
-    g.click('[data-f=all]');g.click('.item.split:first-child .rowmain');g.click('[data-act=addCopy]');g.click('#addform [type=submit]');g.wait_for_timeout(200);print(st())
+    g.click('[data-f=all]');g.click('.item.split:first-child .rowmain');g.click('[data-act=cpMais] >> nth=-1');g.click('.pfx');g.wait_for_timeout(200);print(st())
     g.click('[data-f=dup]');print('dup',g.locator('#setlist .item').count());g.click('[data-t=stats]');g.screenshot(path='/tmp/v2.png');g.click('[data-v=comm]');g.click('[data-act=coAba][data-t=trocas]');print(g.inner_text('#app').replace('\n',' '))
     g.click('[data-v=home]');g.click('[data-act=htab][data-t=mine]');g.screenshot(path='/tmp/v3.png');print(g.inner_text('.set').replace('\n',' '))
     # completar um set inteiro

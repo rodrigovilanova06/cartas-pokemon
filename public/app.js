@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.3';
+const VERSAO='2026-12-24.4';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -730,7 +730,7 @@ function copiasHtml(c,s){
   return`<div class="mkt"><div class="mh">As tuas cópias</div>${fs.map(f=>{const n=V.n[f]||0,d=`data-id="${esc(c.id)}" data-f="${esc(f)}"`;return`<div class="cprow${n?'':' zero'}"><span><b>${esc(f)}</b>${n>1?`<small>${n-1} ${n===2?'repetida':'repetidas'}</small>`:n?'':'<small>Falta</small>'}</span><div class="qty"><button type="button" data-act="cpMenos" ${d} aria-label="Retirar uma ${esc(f)}" ${n?'':'disabled'}>−</button><b>${n}</b><button type="button" data-act="cpMais" ${d} aria-label="Adicionar uma ${esc(f)}">+</button></div></div>`}).join('')}</div>`;
 }
 function reabrir(id,foco){
-  const p=$('#sheet .panel'),y=p.scrollTop;openCard(id);p.scrollTop=y;
+  const p=$('#sheet .panel'),y=($('.crol')||p).scrollTop;openCard(id);$('.crol').scrollTop=y;
   if(foco){const b=[...p.querySelectorAll('[data-act='+foco.a+']')].find(b=>b.dataset.f===foco.f);if(b&&!b.disabled)b.focus({preventScroll:true})}
 }
 function cpMuda(id,f,d){
@@ -762,11 +762,10 @@ const copiaTxt=(a,c,s)=>`${fmtDate(a.date)}${a.from?' · '+esc(a.from):''} · ${
 function openCard(id){
   const c=S.cards[id];if(!c)return;fotosArruma(c);FT.alvo='';
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
-  openSheet(`<h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
+  openSheet(`<div class="cpag"><div class="cfix"><button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
-  ${copiasHtml(c,s)}
-  <div id="mkt" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}<div id="phsoltas"></div></div>
-  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="addCopy" data-id="${esc(id)}">+ Cópia com detalhes</button></div>`);
+  ${copiasHtml(c,s)}</div>
+  <div id="mkt" class="crol" style="min-height:${c.acqs.length>1||fotosSoltas(c).length?150:72}px" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}<div id="phsoltas"></div></div></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
   if(fotosSoltas(c).length)photosRender();
 }
@@ -876,7 +875,6 @@ const A={
   closeSheet(){closeSheet()},
   cpMais(t){cpMuda(t.dataset.id,t.dataset.f,1)},
   cpMenos(t){cpMuda(t.dataset.id,t.dataset.f,-1)},
-  addCopy(t){const c=S.cards[t.dataset.id],l=c.acqs[c.acqs.length-1];const s=getSet(c.setId);openAdd({setId:c.setId,num:c.num,method:l.method,from:l.from,fin:s&&s.catalog?versoes(c,s).miss[0]||'':''})},
   editAcq(t){openAdd({edit:{cardId:t.dataset.id,acqId:t.dataset.a}})},
   delAcq(t){const c=S.cards[t.dataset.id],a=c&&c.acqs.find(a=>a.id===t.dataset.a);if(!a)return;confirmSheet('Apagar este registo?',a.fotos?'Remove esta cópia da coleção e apaga as fotos dela.':'Remove esta cópia da coleção.','Apagar',()=>{copiaApaga(c,a.id);persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
   copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>noTotal(s,r.num)).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},

@@ -464,3 +464,10 @@ h2 .inf{margin:-14px -12px}
 .acbt{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink)}
 .acbt .t{flex:1;min-width:0}.acbt .acd{display:block;color:var(--mute);font-size:14px}
 .acbt .chev{width:20px;height:20px;flex:none;color:var(--mute);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* página da carta: só a lista das cópias desliza; em ecrãs baixos a imagem encolhe */
+.cpag{display:flex;flex-direction:column;max-height:calc(92vh - 50px - env(safe-area-inset-bottom));max-height:calc(92dvh - 50px - env(safe-area-inset-bottom))}
+.cfix{flex:0 1 auto;min-height:0;overflow:auto;margin:0 -16px;padding:0 16px}
+.crol{flex:0 1000 auto;overflow:auto;overscroll-behavior:contain;margin:0 -16px;padding:2px 16px 6px}
+.cpag .cimg{width:auto;height:clamp(88px,calc(60vh - 272px),237px)}
+.cpag .cnome{padding-right:44px}
+.pfx{position:absolute;top:14px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:17px}

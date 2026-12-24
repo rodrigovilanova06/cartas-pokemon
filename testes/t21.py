@@ -45,4 +45,14 @@ with P() as p:
     # apagar uma copia apaga so as fotos dela
     g.evaluate("openCard('sv3pt5_25')");g.click('.acbt[data-a=aaaa2]');g.click('[data-act=delAcq][data-a=aaaa2]');assert 'fotos dela' in g.inner_text('.panel');g.click('#cf-yes');g.wait_for_timeout(300);assert g.locator('.acbt').count()==1
     assert g.evaluate('S.cards.sv3pt5_25.fotos')==['velha2'] and g.evaluate("ft('readonly',o=>o.getAllKeys())")==['velha2','velha3'],g.evaluate("ft('readonly',o=>o.getAllKeys())")
+    # fechar no canto; so a lista das copias desliza
+    x.unroute_all() if hasattr(x,'unroute_all') else None;IMG=open(fs[2],'rb').read();x.route(re.compile('https://'),lambda r:r.fulfill(body=IMG,content_type='image/png') if r.request.resource_type=='image' else r.abort())
+    for alt in(844,600):
+        g.set_viewport_size({'width':375,'height':alt});g.evaluate("for(const x of S.cards.sv3pt5_25.acqs.splice(1));for(let i=0;i<9;i++)S.cards.sv3pt5_25.acqs.push({id:'zz'+i+'zz',date:today(),method:'Compra',price:1,from:'',cond:'',notes:'',fin:'Normal'});openCard('sv3pt5_25')");g.wait_for_timeout(350)
+        assert g.locator('.cimg').bounding_box()['height']>=85 and g.evaluate("(e=>e.scrollHeight<=e.clientHeight+1)(document.querySelector('.cfix'))");assert g.locator('.panel .btns').count()==0;f=g.locator('.pfx').bounding_box();pn=g.locator('.panel').bounding_box();assert f['x']+f['width']>pn['x']+pn['width']-20 and f['y']<pn['y']+30
+        Y=lambda q:g.locator(q).first.bounding_box()['y'];a=(Y('.cnome'),Y('.cprow'),Y('.acbt'));cr=g.locator('.crol').bounding_box();g.mouse.move(180,cr['y']+60);g.mouse.wheel(0,300);g.wait_for_timeout(300)
+        d=(Y('.cnome'),Y('.cprow'),Y('.acbt'));print(alt,'lista visivel',round(cr['height']));assert a[:2]==d[:2] and d[2]<a[2]-200 and cr['height']>=100 and cr['y']+cr['height']<=alt,(a,d,cr)
+        assert g.evaluate("(e=>e.scrollHeight<=e.clientHeight+1)(document.querySelector('.panel'))");g.screenshot(path=f'/tmp/pc_{alt}.png')
+        y=g.evaluate("document.querySelector('.crol').scrollTop");g.click('[data-act=cpMais] >> nth=0');assert abs(g.evaluate("document.querySelector('.crol').scrollTop")-y)<2
+        g.click('.pfx');assert not g.locator('#sheet').is_visible()
     print('ok fotos por copia');assert not E,E
