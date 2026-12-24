@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.11';
+const VERSAO='2026-12-24.12';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -424,7 +424,7 @@ function rSet(){
   <div class="shbody"><div class="hstats"><div class="shdif"><p><b>${n}</b>${x.total?` de ${x.total}`:''}</p><span>${!x.total&&n===1?'diferente':'diferentes'}</span></div><div><p><b>${x.dupes}</b></p><span>${x.dupes===1?'repetida':'repetidas'}</span></div></div>${x.total?ring(x.pct,68,7,'#fff','rgba(255,255,255,.28)'):''}</div>
   <input class="q" id="q" type="search" placeholder="Procurar nome ou número" value="${esc(S.q)}" autocomplete="off"></div>
   <div class="seg stabs htabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
-  ${S.stab==='stats'?'':`<div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
+  ${S.stab==='stats'?'':`<div class="seg filt">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" class="modo" aria-label="${S.mode==='grid'?'Ver em lista':'Ver em grelha'}"><svg viewBox="0 0 24 24" aria-hidden="true">${S.mode==='grid'?'<path d="M5 6h14M5 12h14M5 18h14"/>':'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'}</svg></button></div>`}
   </div>
   ${S.stab==='stats'?statsHtml(s,x):`<div id="setlist">${setListHtml(s)}</div>${x.total&&x.missing?`<div class="btns"><button class="btn alt" data-act="copyMissing">Copiar lista das que faltam</button></div>`:''}`}`;
 }

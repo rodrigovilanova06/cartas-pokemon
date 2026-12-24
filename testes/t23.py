@@ -13,14 +13,17 @@ with P() as p:
     g=x.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.goto('http://127.0.0.1:8144/');g.wait_for_function('CAT.ready')
     g.evaluate("for(const n of['1','1','25','4','6'])quickAdd('sv3pt5',n);S.cards.sv3pt5_1.acqs.push({id:uid(),fin:S.cards.sv3pt5_1.acqs[0].fin,date:today(),method:'Compra'});persist();closeSheet&&closeSheet()")
     abre=lambda i:(g.evaluate("i=>{Object.assign(S,{view:'set',setId:i,stab:'cards',q:''});render();scrollTo(0,0)}",i),g.wait_for_timeout(150))
-    B=lambda q:g.locator(q).first.bounding_box();fim=lambda r:r['y']+r['height']
+    R=lambda q:g.evaluate("q=>[...document.querySelectorAll(q)].map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}})",q);B=lambda q:R(q)[0];fim=lambda r:r['y']+r['height']
     for w in(375,320):
         g.set_viewport_size({'width':w,'height':760})
         for tema in('claro','escuro'):
             g.evaluate("t=>document.documentElement.dataset.tema=t",tema);abre('sv3pt5');g.screenshot(path=f'/tmp/st_{w}_{tema}.png')
         assert g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.shero .hstats div,.stabs button')].every(e=>e.scrollWidth<=e.clientWidth)")
+        for modo in('grid','list'):
+            g.evaluate("m=>{S.mode=m;render()}",modo);r=R('.filt button');assert len(r)==5 and all(abs(i['y']-r[0]['y'])<1 for i in r) and r[-1]['x']+r[-1]['width']<=w-15 and r[-1]['width']<=45 and g.inner_text('.modo').strip()=='' and g.evaluate("[...document.querySelectorAll('.filt,.filt button')].every(e=>e.scrollWidth<=e.clientWidth)"),(w,modo,r)
+            g.screenshot(path=f'/tmp/fl_{w}_{modo}.png')
         h=B('.hero');o=[B(q) for q in('.shero h1','.shtop p','.hstats','#q')];assert all(fim(a)<=c['y']+1 for a,c in zip(o,o[1:])) and fim(o[-1])<=fim(h)
-        t=[e.bounding_box() for e in g.locator('.stabs button').all()];assert len(t)==2 and abs(t[0]['width']-t[1]['width'])<1 and t[0]['y']>=fim(h)
+        t=R('.stabs button');assert len(t)==2 and abs(t[0]['width']-t[1]['width'])<1 and t[0]['y']>=fim(h)
         assert g.locator('.shero .ibtn').count()==2 and g.locator('.shero [data-act=add]').count()==0 and g.locator('.shero .ring').count()==1
         T,v,f,c,a=[B(q) for q in('.shtop .tx','[data-act=back]','[data-act=follow]','.hstats','.shero .ring')];assert T['x']+T['width']<=v['x'] and v['x']+v['width']<=f['x'] and abs(v['y']-f['y'])<1 and T['y']<=v['y']+1 and c['x']+c['width']<=a['x'] and a['y']<fim(c)
         q=[e.inner_text().replace('\n',' ').replace('  ',' ') for e in g.locator('.shero .hstats>div').all()];s=g.evaluate("setStats(CAT.byId.sv3pt5)");assert q==[f"{s['inRange']} de {s['total']} diferentes",'1 repetida'],q
