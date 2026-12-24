@@ -27,17 +27,17 @@ with P() as p:
     # nos detalhes so a lista das copias; valor e foto no registo de cada uma
     assert g.locator('.acbt').count()==2 and g.locator('.acv,#r-foto').count()==0 and '7,50' not in g.inner_text('.panel')
     for n,pr in((0,'7,50'),(1,'12,00')):
-        g.click(f'.acbt >> nth={n}');g.wait_for_selector('.phsem');assert g.inner_text('.acv').startswith('Valor estimado ≈ '+pr);g.click('#sheet [data-act=openCard]')
+        g.click(f'.acbt >> nth={n}');g.wait_for_selector('.phsem');assert pr in g.inner_text('.acv') and 'Valor estimado' in g.inner_text('.acv');g.click('#sheet [data-act=openCard]')
     # fotos antigas sem copia: a pessoa escolhe; uma copia pode ficar com duas
     g.wait_for_selector('#phsoltas select');assert g.locator('#phsoltas select').count()==2
     g.locator('#phsoltas select').first.select_option('aaaa2');g.wait_for_function("document.querySelectorAll('#phsoltas select').length===1");g.locator('#phsoltas select').first.select_option('aaaa2');g.wait_for_function("!document.querySelector('#phsoltas').children.length")
     assert A('sv3pt5_25')==[[],['velha1','velha2']]
     g.click('.acbt[data-a=aaaa2]');g.wait_for_selector('#r-foto .ph img')
     # ordem: copia e versao, numero e nome, set e era, valor, e so depois os campos
-    y=[g.locator(q).first.bounding_box()['y'] for q in('.cnome','.rcarta','.cera','.acv','#r-foto','#r-notes','[data-act=editCopia]')];assert y==sorted(y),y
+    y=[g.locator(q).first.bounding_box()['y'] for q in('.cnome','.rcarta','.cera','.acv','#r-foto','.acm','#r-notes','[data-act=editCopia]')];assert y==sorted(y),y
     assert [g.inner_text(q) for q in('.cnome','.rcarta','.cera')]==['2.ª cópia · Reverse Holo','#25 · Pikachu','151 · Scarlet & Violet']
-    assert [e.inner_text().split('\n')[0] for e in g.locator('.rgrid .fld>span').all()]==['Versão','Estado','Data de aquisição','Como adquiri','Quanto me custou (€)'] and 'Onde' not in g.inner_text('.panel')
-    f,v=g.locator('#r-foto').bounding_box(),g.locator('#r-fin').bounding_box();assert f['x']+f['width']<v['x']
+    assert [e.inner_text().split('\n')[0] for e in g.locator('.rgrid .fld>span').all()]==['Data de aquisição','Versão','Estado','Como adquiri','Quanto me custou (€)'] and 'Onde' not in g.inner_text('.panel')
+    f,v=g.locator('#r-foto').bounding_box(),g.locator('#r-fin').bounding_box();assert v['x']+v['width']<f['x']
     F='#copform input:not([type=file]),#copform select,#copform textarea';ab=lambda:g.evaluate("q=>[...document.querySelectorAll(q)].filter(e=>!e.disabled).length",F)
     assert g.locator(F).count()==6 and ab()==0 and g.locator('.phx,.phadd,[data-act=rfTroca],[data-act=delAcq]').count()==0;g.wait_for_timeout(300);g.screenshot(path='/tmp/dc4.png')
     # trocar a foto e cancelar nao muda nada

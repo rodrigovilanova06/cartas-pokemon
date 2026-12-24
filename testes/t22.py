@@ -22,8 +22,21 @@ with P() as p:
     assert g.evaluate('[S.cards.sv3pt5_25.name,S.cards.cmeu_1.name]')==['Pikachu','Minha']
     g.click('#nav [data-v=catalog]');q=g.locator('.shead').first;assert 'Era Nova' in q.inner_text();q.click();g.click('#catlist [data-id=nv1]');assert 'Bicho Dois ex' in g.inner_text('#app')
     # registar carta: nome so em sets pessoais
-    g.evaluate("openAdd({setId:'nv1',num:'1'})");assert not g.locator('#f-name').is_visible() and 'Bicho Um' in g.inner_text('#f-hint') and 'Onde' not in g.inner_text('.panel');g.evaluate("document.querySelector('#f-name').value='Outro nome'");g.click('#addform [type=submit]');assert g.evaluate('S.cards.nv1_1.name')=='Bicho Um'
-    g.evaluate("openAdd({setId:'cmeu',num:'2'})");assert g.locator('#f-name').is_visible();g.fill('#f-name','Outra minha');g.click('#addform [type=submit]');assert g.evaluate('S.cards.cmeu_2.name')=='Outra minha'
+    g.evaluate("openAdd({setId:'nv1',num:'1'})");assert not g.locator('#f-name').is_visible() and 'Bicho Um' in g.inner_text('#f-hint') and 'Onde' not in g.inner_text('.panel');g.evaluate("document.querySelector('#f-name').value='Outro nome'");g.click('#addform [type=submit]');g.wait_for_selector('#sheet',state='hidden');assert g.evaluate('S.cards.nv1_1.name')=='Bicho Um'
+    g.evaluate("openAdd({setId:'cmeu',num:'2'})");assert g.locator('#f-name').is_visible();g.fill('#f-name','Outra minha');g.click('#addform [type=submit]');g.wait_for_selector('#sheet',state='hidden');assert g.evaluate('S.cards.cmeu_2.name')=='Outra minha'
+    # registar com o aspeto do registo da copia: campos a esquerda, valor e foto a direita; a foto fica nessa copia
+    from PIL import Image
+    Image.new('RGB',(670,920),'#36c').save('/tmp/n0.png');carta=json.dumps({'variants_detailed':[{'type':'normal','pricing':{'cardmarket':{'trend':3.21,'updated':'2026-12-23'}}},{'type':'reverse','pricing':{'cardmarket':{'trend-holo':9.87,'updated':'2026-12-23'}}}]})
+    ped=[];g.route(re.compile('api.tcgdex.net'),lambda r:(ped.append(r.request.url),r.fulfill(body=carta,content_type='application/json',headers={'access-control-allow-origin':'*'}))[1])
+    g.evaluate("openAdd({setId:'sv3pt5',num:'1'})");g.wait_for_function("document.querySelector('.acv').innerText.includes('3,21')");assert 'Bulbasaur' in g.inner_text('.rcarta') and '151' in g.inner_text('.cera')
+    g.select_option('#r-fin','Reverse Holo');assert '9,87' in g.inner_text('.acv') and len([u for u in ped if u.endswith('-001')])==1,ped
+    assert [e.inner_text() for e in g.locator('.rgrid .fld>span').all()]==['Data de aquisição','Versão','Estado','Como adquiri','Quanto me custou (€)']
+    B=lambda q:g.locator(q).bounding_box();d,v,f=B('#r-date'),B('.acv'),B('#r-foto');assert d['x']+d['width']<f['x'] and v['y']+v['height']<=f['y'] and abs(v['x']-f['x'])<2
+    assert g.evaluate("(e=>e.scrollWidth<=e.clientWidth)(document.querySelector('.panel'))")
+    g.set_input_files('#cph-in','/tmp/n0.png');g.wait_for_selector('#r-foto .ph img');g.wait_for_timeout(300);g.screenshot(path='/tmp/reg.png');g.fill('#r-price','2,5');g.fill('#r-date','2026-12-01');g.click('#f-again');g.wait_for_function("document.querySelector('#f-num').value==='2'")
+    q=g.evaluate("(c=>[c.name,c.acqs.length,c.acqs[0].price,c.acqs[0].date,c.acqs[0].fin,c.fotos.length,c.acqs[0].fotos[0]===c.fotos[0]])(S.cards.sv3pt5_1)");assert q==['Bulbasaur',1,2.5,'2026-12-01','Reverse Holo',1,True],q
+    g.wait_for_selector('.phadd');assert g.input_value('#r-price')=='' and 'Ivysaur' in g.inner_text('.rcarta');g.fill('#r-price','x');g.click('#addform [type=submit]');assert not g.evaluate('!!S.cards.sv3pt5_2')
+    g.fill('#f-num','');assert 'Escolhe o set' in g.inner_text('.acm');g.click('.pfx');assert not g.locator('#sheet').is_visible()
     # nos sets oficiais nao ha onde mudar nomes
     g.evaluate("openCopia('nv1_1',S.cards.nv1_1.acqs[0].id,true)");assert 'Nome' not in g.inner_text('.panel');g.evaluate("closeSheet();Object.assign(S,{view:'set',setId:'nv1'});render()");assert g.locator('[data-act=editSet]').count()==0
     print('ok catalogo e nomes');assert not E,E

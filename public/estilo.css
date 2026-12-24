@@ -471,13 +471,14 @@ h2 .inf{margin:-14px -12px}
 .cpag .cimg{width:auto;height:clamp(88px,calc(60vh - 272px),237px)}
 .cpag .cnome{padding-right:44px}
 .pfx{position:absolute;top:14px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:17px}
-/* registo da cópia: identificação em cima, foto à esquerda e campos à direita; bloqueado até tocar em Editar */
+/* registo da cópia: identificação em cima, campos à esquerda, valor e foto à direita; o mesmo ao registar; bloqueado até tocar em Editar */
 .rcarta{margin:4px 0 0;font-size:18px;font-weight:600}
 #sheet .cnome{padding-right:44px;margin-bottom:0;line-height:1.2}
-.rval{margin:0;font-size:16px}.rval b{font-family:var(--hf);font-size:22px;font-weight:600}
-.acv .ms{margin:0;font-size:13px}
+.rval{margin:0 0 8px;font-size:14px;color:var(--mute)}.rval b{display:block;color:var(--ink);font-family:var(--hf);font-size:22px;font-weight:600;line-height:1.2}
+.acm{margin:8px 0 0;font-size:13px;overflow-wrap:anywhere}
+#addform{margin-top:14px}#f-hint .rcarta{margin-top:0}#f-hint .hint{margin:0 0 12px}
 #copform{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.rgrid{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:14px;margin-bottom:12px}
+.rgrid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:14px;margin-bottom:12px}
 .rgrid .fld{margin-bottom:9px}.rgrid .fld input,.rgrid .fld select{padding:9px 11px;min-height:44px}
 #r-foto .ph,#r-foto .phadd,.phsem{width:100%}
 .phsem{display:grid;place-items:center;aspect-ratio:67/92;border-radius:14px;background:var(--line);color:var(--mute);font-size:14px}
