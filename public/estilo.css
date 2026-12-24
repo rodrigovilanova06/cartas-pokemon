@@ -458,3 +458,9 @@ h2 .inf{margin:-14px -12px}
 .acf .ph,.acf .phadd,.phsol .ph{width:92px;flex:none}
 .phsol{display:flex;align-items:center;gap:12px;margin-top:10px}
 .phsol select{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 10px}
+/* detalhes da carta: nome junto da era e do set; cada cópia é um botão que abre o registo dela */
+.panel .cnome{margin-bottom:0;line-height:1.2}
+.panel .cera{margin:2px 0 12px}
+.acbt{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink)}
+.acbt .t{flex:1;min-width:0}.acbt .acd{display:block;color:var(--mute);font-size:14px}
+.acbt .chev{width:20px;height:20px;flex:none;color:var(--mute);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

@@ -46,4 +46,4 @@ with P() as p:
     g.click('#scfim')
     while g.locator('[data-act=scEesta]').count():g.click('[data-act=scEesta] >> nth=0')
     n=g.evaluate('SC.q.length');g.click('#sc-ok');g.wait_for_selector('#scan',state='hidden');assert g.evaluate('S.cards.sv3pt5_25.fotos.length')==n-1 and g.evaluate('S.cards.swsh4_25.fotos.length')==1
-    g.evaluate("openCard('sv3pt5_25')");g.wait_for_selector('.ph img');g.locator('.ph img').first.scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path='/tmp/s5.png');print('fotos nos detalhes',g.locator('.ph img').count(),'largura',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+    g.evaluate("openCard('sv3pt5_25')");g.click('.acbt >> nth=0');g.wait_for_selector('.ph img');g.locator('.ph img').first.scroll_into_view_if_needed();g.wait_for_timeout(300);g.screenshot(path='/tmp/s5.png');print('fotos nos detalhes',g.locator('.ph img').count(),'largura',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))

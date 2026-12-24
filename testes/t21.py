@@ -23,20 +23,26 @@ with P() as p:
     g.reload();g.wait_for_function('CAT.ready');A=lambda i:g.evaluate("i=>S.cards[i].acqs.map(a=>a.fotos||[])",i)
     assert A('sv3pt5_1')==[['velha3']] and A('sv3pt5_25')==[[],[]]
     g.evaluate("openCard('sv3pt5_25')");g.wait_for_selector('#phsoltas select');t=g.inner_text('.panel .note >> nth=0');print(t);assert t=='Scarlet & Violet · 151' and g.locator('#c-name').count()==0
-    v=[e.inner_text() for e in g.locator('#mkt>.acq .acv').all()];assert len(v)==2 and '7,50' in v[0] and '12,00' in v[1],v
-    g.screenshot(path='/tmp/dc1.png');g.locator('#phsoltas').scroll_into_view_if_needed();g.wait_for_timeout(200);g.screenshot(path='/tmp/dc3.png')
+    q=g.evaluate("(()=>{const a=document.querySelector('.cnome').getBoundingClientRect(),b=document.querySelector('.cera').getBoundingClientRect();return b.top-a.bottom})()");print('espaco nome-era',q);assert 0<=q<=3
+    # nos detalhes so a lista das copias; valor e fotos no registo de cada uma
+    assert g.locator('.acbt').count()==2 and g.locator('.acv,.acf').count()==0 and 'Valor de mercado' not in g.inner_text('.panel') and '7,50' not in g.inner_text('.panel')
+    for n,pr in((0,'7,50'),(1,'12,00')):
+        g.click(f'.acbt >> nth={n}');g.wait_for_selector('.acf .phadd');assert pr in g.inner_text('.acv') and g.locator('.acv').count()==1;g.click('#sheet [data-act=openCard]')
+    g.wait_for_selector('#phsoltas select')
+    g.locator('#phsoltas').scroll_into_view_if_needed();g.wait_for_timeout(200);g.screenshot(path='/tmp/dc3.png')
     assert g.locator('#phsoltas select').count()==2;g.locator('#phsoltas select').first.select_option('aaaa2');g.wait_for_function("document.querySelectorAll('#phsoltas select').length===1");g.locator('#phsoltas select').first.select_option('aaaa1');g.wait_for_function("!document.querySelector('#phsoltas').children.length")
     assert A('sv3pt5_25')==[['velha2'],['velha1']]
     # juntar uma foto a segunda copia
+    assert g.locator('.panel .ph').count()==0;g.click('.acbt[data-a=aaaa1]');g.wait_for_selector('.acf .ph img');assert g.locator('.ph').count()==1;g.click('#sheet [data-act=openCard]');g.wait_for_timeout(300);g.screenshot(path='/tmp/dc1.png');g.click('.acbt[data-a=aaaa2]');g.wait_for_selector('.acf .ph img')
     with g.expect_file_chooser() as fc:g.click('.acf[data-a=aaaa2] .phadd')
-    fc.value.set_files(fs[0]);g.wait_for_function("document.querySelectorAll('.acf[data-a=aaaa2] .ph img').length===2");assert g.locator('.acf[data-a=aaaa1] .ph').count()==1
-    g.wait_for_timeout(300);assert g.evaluate('document.documentElement.scrollWidth<=innerWidth');g.evaluate("document.querySelector('#sheet .panel').scrollTop=520");g.wait_for_timeout(200);g.screenshot(path='/tmp/dc2.png')
+    fc.value.set_files(fs[0]);g.wait_for_function("document.querySelectorAll('.acf[data-a=aaaa2] .ph img').length===2")
+    g.wait_for_timeout(300);assert g.evaluate('document.documentElement.scrollWidth<=innerWidth');g.wait_for_timeout(200);g.screenshot(path='/tmp/dc2.png')
     # exportar e importar noutro aparelho mantem cada foto na sua copia
     antes=g.evaluate("JSON.stringify(Object.values(S.cards).map(c=>[c.id,c.acqs.map(a=>[a.id,a.fotos])]))");g.evaluate('closeSheet()');g.click('#nav [data-v=more]')
     with g.expect_download() as d:g.click('[data-act=exportJson]')
     d.value.save_as('/tmp/dc.json');y=ctx(b,viewport={'width':375,'height':844},service_workers='block');y.route(re.compile('https://'),lambda r:r.abort());k=y.new_page();k.goto('http://127.0.0.1:8142/');k.wait_for_function('CAT.ready')
     k.click('#nav [data-v=more]');k.click('[data-act=importSheet]');k.set_input_files('#i-file','/tmp/dc.json');k.click('#i-go');k.wait_for_selector('#sheet',state='hidden');assert k.evaluate("JSON.stringify(Object.values(S.cards).map(c=>[c.id,c.acqs.map(a=>[a.id,a.fotos])]))")==antes
     # apagar uma copia apaga so as fotos dela
-    g.evaluate("openCard('sv3pt5_25')");g.click('[data-act=delAcq][data-a=aaaa2]');assert 'fotos dela' in g.inner_text('.panel');g.click('#cf-yes');g.wait_for_selector('.acf[data-a=aaaa1] .ph img')
+    g.evaluate("openCard('sv3pt5_25')");g.click('.acbt[data-a=aaaa2]');g.click('[data-act=delAcq][data-a=aaaa2]');assert 'fotos dela' in g.inner_text('.panel');g.click('#cf-yes');g.wait_for_timeout(300);assert g.locator('.acbt').count()==1
     assert g.evaluate('S.cards.sv3pt5_25.fotos')==['velha2'] and g.evaluate("ft('readonly',o=>o.getAllKeys())")==['velha2','velha3'],g.evaluate("ft('readonly',o=>o.getAllKeys())")
     print('ok fotos por copia');assert not E,E

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.2';
+const VERSAO='2026-12-24.3';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -746,7 +746,7 @@ function cpMuda(id,f,d){
   const x=[...m].reverse().find(x=>x.a.price==null&&!x.a.notes&&!x.a.from&&!x.a.cond&&!x.a.fotos)||[...m].reverse().find(x=>!x.a.fotos)||m[m.length-1];
   if(x.a.fotos)return confirmSheet('Retirar esta cópia?',nome+' tem foto guardada. A foto também é apagada.','Retirar',()=>{copiaApaga(c,x.a.id);persist();keepY(render);openCard(id);toast(nome+' retirada')});
   c.acqs.splice(x.i,1);persist();keepY(render);reabrir(id,{a:'cpMenos',f});
-  toast(nome+' retirada',()=>{const k=S.cards[id];if(!k)return;k.acqs.splice(x.i,0,x.a);persist();keepY(render);if($('#mkt')&&$('#mkt').dataset.id===id)reabrir(id)});
+  toast(nome+' retirada',()=>{const k=S.cards[id];if(!k)return;k.acqs.splice(x.i,0,x.a);persist();keepY(render);if($('#mkt')&&$('#mkt').dataset.id===id&&!$('#mkt').dataset.a)reabrir(id)});
 }
 /* guarda na carta a foto tirada ao digitalizar */
 async function guardarFoto(id,cv,aid){/* canvas ou imagem já feita; aid = a cópia a que pertence */
@@ -758,16 +758,26 @@ async function guardarFoto(id,cv,aid){/* canvas ou imagem já feita; aid = a có
     fotoLiga(c,a,f);persist();if($('#mkt')&&$('#mkt').dataset.id===id)photosRender();
   }catch(e){toast('A carta foi adicionada, mas não consegui guardar a foto.')}
 }
+const copiaTxt=(a,c,s)=>`${fmtDate(a.date)}${a.from?' · '+esc(a.from):''} · ${esc(finOf(a,c,s))}${a.cond?' · '+esc(a.cond):''}`;
 function openCard(id){
   const c=S.cards[id];if(!c)return;fotosArruma(c);FT.alvo='';
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
-  openSheet(`<h3>#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
+  openSheet(`<h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
   ${copiasHtml(c,s)}
-  <div id="mkt" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<div class="acq"><div class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></div><p>${fmtDate(a.date)}${a.from?' · '+esc(a.from):''} · ${esc(finOf(a,c,s))}${a.cond?' · '+esc(a.cond):''}</p>${a.notes?`<p>${esc(a.notes)}</p>`:''}<div class="acv" data-a="${esc(a.id)}"></div><div class="acf" data-a="${esc(a.id)}"></div><div class="a"><button data-act="editAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Editar</button><button class="d" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(a.id)}">Apagar</button></div></div>`).join('')}<div id="phsoltas"></div></div>
-  <input type="file" id="cph-in" accept="image/*" multiple hidden>${mktLinks(c,s)}
+  <div id="mkt" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}<div id="phsoltas"></div></div>
   <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="addCopy" data-id="${esc(id)}">+ Cópia com detalhes</button></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
+  if(fotosSoltas(c).length)photosRender();
+}
+/* registo de uma cópia: aqui, e só aqui, ficam o valor de mercado e as fotos */
+function openCopia(id,aid){
+  const c=S.cards[id];if(!c)return;fotosArruma(c);const i=c.acqs.findIndex(a=>a.id===aid),a=c.acqs[i];if(!a)return openCard(id);
+  const s=getSet(c.setId);FT.alvo=aid;
+  openSheet(`<h3 class="cnome">${i+1}.ª cópia · ${esc(finOf(a,c,s))}</h3><p class="note cera">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p>
+  <div id="mkt" data-id="${esc(id)}" data-a="${esc(aid)}"><div class="acq"><div class="h"><span>${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></div><p>${copiaTxt(a,c,s)}</p>${a.notes?`<p>${esc(a.notes)}</p>`:''}<div class="acv" data-a="${esc(aid)}"></div>${mktLinks(c,s)}<div class="acf" data-a="${esc(aid)}"></div><div class="a"><button data-act="editAcq" data-id="${esc(id)}" data-a="${esc(aid)}">Editar</button><button class="d" data-act="delAcq" data-id="${esc(id)}" data-a="${esc(aid)}">Apagar</button></div></div></div>
+  <input type="file" id="cph-in" accept="image/*" multiple hidden>
+  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button><button class="btn" data-act="openCard" data-id="${esc(id)}">Voltar à carta</button></div>`);
   $('#cph-in').onchange=async e=>{const l=[...e.target.files];await fotosJunta(l);e.target.value=''};
   mktRender(c);photosRender();
 }
@@ -876,8 +886,9 @@ const A={
   importSheet(){importSheet()},
   colsSheet(){colsSheet()},
   bulk(){bkOpen(false)},
+  openCopia(t){openCopia(t.dataset.id,t.dataset.a)},
   photoAdd(t){FT.alvo=t.dataset.a;$('#cph-in').click()},
-  photoDel(t){const cid=$('#mkt').dataset.id,f=t.dataset.id;confirmSheet('Apagar esta foto?','A foto é apagada deste aparelho. Não se pode desfazer.','Apagar foto',()=>{const c=S.cards[cid];if(c){fotoSai(c,f);persist()}openCard(cid)})},
+  photoDel(t){const cid=$('#mkt').dataset.id,aid=$('#mkt').dataset.a,f=t.dataset.id;confirmSheet('Apagar esta foto?','A foto é apagada deste aparelho. Não se pode desfazer.','Apagar foto',()=>{const c=S.cards[cid];if(c){fotoSai(c,f);persist()}aid?openCopia(cid,aid):openCard(cid)})},
   addOne(){closeSheet();openAdd(S.view==='set'?{setId:S.setId}:{})},
   bkpm(t){BK.pmode=t.dataset.m;document.querySelectorAll('[data-act=bkpm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===BK.pmode)));bkSum()},
   bkq(t){const e=BK.e[+t.dataset.i];if(e){e.qty=Math.max(1,e.qty+(+t.dataset.d));bkList()}},

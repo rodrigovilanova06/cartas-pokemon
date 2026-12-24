@@ -33,7 +33,7 @@ with P() as p:
     g.set_viewport_size({'width':330,'height':700});g.evaluate("(()=>{S.view='home';render();document.querySelectorAll('.hstats div b').forEach(b=>b.textContent='4321')})()")
     assert g.evaluate("[...document.querySelectorAll('.hstats div,.htabs button')].every(e=>e.scrollWidth<=e.clientWidth)"),g.evaluate("[...document.querySelectorAll('.hstats div,.htabs button')].map(e=>[e.scrollWidth,e.clientWidth])");g.screenshot(path='/tmp/g_330.png')
     # por cima de uma janela: Escape fecha so a mensagem
-    g.evaluate("openCard('sv3pt5_1')");g.click('#sheet .inf');g.keyboard.press('Escape');assert g.locator('#infp').count()==0 and g.locator('#sheet').is_visible()
+    g.evaluate("openCard('sv3pt5_1')");g.click('.acbt');g.click('#sheet .inf');g.keyboard.press('Escape');assert g.locator('#infp').count()==0 and g.locator('#sheet').is_visible()
     g.evaluate('closeSheet()');g.click('#nav [data-v=more]');n=g.locator('#app .inf').count();print('(i) em Mais',n);assert n>=8
     for i in range(n):g.locator('#app .inf').nth(i).click();assert len(g.inner_text('#infp'))>30;g.mouse.click(5,5);assert g.locator('#infp').count()==0
     g.set_viewport_size({'width':375,'height':844});g.evaluate('scrollTo(0,0)');g.screenshot(path='/tmp/f_mais.png');print('largura',g.evaluate('document.documentElement.scrollWidth<=innerWidth'));assert not E,E
