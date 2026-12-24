@@ -27,15 +27,24 @@ with P() as p:
     # nos detalhes so a lista das copias; valor e fotos no registo de cada uma
     assert g.locator('.acbt').count()==2 and g.locator('.acv,.acf').count()==0 and 'Valor de mercado' not in g.inner_text('.panel') and '7,50' not in g.inner_text('.panel')
     for n,pr in((0,'7,50'),(1,'12,00')):
-        g.click(f'.acbt >> nth={n}');g.wait_for_selector('.acf .phadd');assert pr in g.inner_text('.acv') and g.locator('.acv').count()==1;g.click('#sheet [data-act=openCard]')
+        g.click(f'.acbt >> nth={n}');g.wait_for_selector('.acf .ms');assert g.locator('.phadd').count()==0 and pr in g.inner_text('.acv') and g.locator('.acv').count()==1;g.click('#sheet [data-act=openCard]')
     g.wait_for_selector('#phsoltas select')
     g.locator('#phsoltas').scroll_into_view_if_needed();g.wait_for_timeout(200);g.screenshot(path='/tmp/dc3.png')
     assert g.locator('#phsoltas select').count()==2;g.locator('#phsoltas select').first.select_option('aaaa2');g.wait_for_function("document.querySelectorAll('#phsoltas select').length===1");g.locator('#phsoltas select').first.select_option('aaaa1');g.wait_for_function("!document.querySelector('#phsoltas').children.length")
     assert A('sv3pt5_25')==[['velha2'],['velha1']]
     # juntar uma foto a segunda copia
     assert g.locator('.panel .ph').count()==0;g.click('.acbt[data-a=aaaa1]');g.wait_for_selector('.acf .ph img');assert g.locator('.ph').count()==1;g.click('#sheet [data-act=openCard]');g.wait_for_timeout(300);g.screenshot(path='/tmp/dc1.png');g.click('.acbt[data-a=aaaa2]');g.wait_for_selector('.acf .ph img')
+    # tudo na mesma pagina, bloqueado; Editar desbloqueia, Cancelar repoe
+    F='#copform input,#copform select,#copform textarea';ab=lambda:g.evaluate("q=>[...document.querySelectorAll(q)].filter(e=>!e.disabled).length",F)
+    assert g.locator(F).count()==10 and ab()==0 and g.locator('.phx,.phadd,[data-act=delAcq]').count()==0;g.wait_for_timeout(300);g.screenshot(path='/tmp/dc4.png')
+    g.click('[data-act=editCopia]');assert ab()==8;g.fill('#r-from','Feira');g.click('#copform [data-act=openCopia]');assert ab()==0 and g.input_value('#r-from')==''
+    g.click('[data-act=editCopia]');g.fill('#r-price','x');g.click('#copform [type=submit]');assert ab()==8;g.fill('#r-price','4,5');g.fill('#r-from','Feira');g.fill('#r-notes','nota');g.select_option('#r-cond','Bom (GD)');g.fill('#r-date','2026-12-06');g.wait_for_selector('.phadd')
     with g.expect_file_chooser() as fc:g.click('.acf[data-a=aaaa2] .phadd')
     fc.value.set_files(fs[0]);g.wait_for_function("document.querySelectorAll('.acf[data-a=aaaa2] .ph img').length===2")
+    # apagar foto: dois toques, sem perder o que esta escrito
+    n=g.evaluate('S.cards.sv3pt5_25.fotos.length');g.set_input_files('#cph-in',fs[1]);g.wait_for_function("document.querySelectorAll('.acf .ph').length===3");g.click('.phx >> nth=2');assert g.evaluate('S.cards.sv3pt5_25.fotos.length')==n+1;g.click('.phx >> nth=2');g.wait_for_function("document.querySelectorAll('.acf .ph').length===2")
+    assert g.evaluate('S.cards.sv3pt5_25.fotos.length')==n and g.input_value('#r-from')=='Feira';g.screenshot(path='/tmp/dc5.png');g.click('#copform [type=submit]');assert ab()==0
+    r=g.evaluate("(({price,from,notes,cond,date,fin,method})=>[price,from,notes,cond,date,fin,method])(S.cards.sv3pt5_25.acqs[1])");print(r);assert r==[4.5,'Feira','nota','Bom (GD)','2026-12-06','Reverse Holo','Troca']
     g.wait_for_timeout(300);assert g.evaluate('document.documentElement.scrollWidth<=innerWidth');g.wait_for_timeout(200);g.screenshot(path='/tmp/dc2.png')
     # exportar e importar noutro aparelho mantem cada foto na sua copia
     antes=g.evaluate("JSON.stringify(Object.values(S.cards).map(c=>[c.id,c.acqs.map(a=>[a.id,a.fotos])]))");g.evaluate('closeSheet()');g.click('#nav [data-v=more]')
@@ -43,7 +52,7 @@ with P() as p:
     d.value.save_as('/tmp/dc.json');y=ctx(b,viewport={'width':375,'height':844},service_workers='block');y.route(re.compile('https://'),lambda r:r.abort());k=y.new_page();k.goto('http://127.0.0.1:8142/');k.wait_for_function('CAT.ready')
     k.click('#nav [data-v=more]');k.click('[data-act=importSheet]');k.set_input_files('#i-file','/tmp/dc.json');k.click('#i-go');k.wait_for_selector('#sheet',state='hidden');assert k.evaluate("JSON.stringify(Object.values(S.cards).map(c=>[c.id,c.acqs.map(a=>[a.id,a.fotos])]))")==antes
     # apagar uma copia apaga so as fotos dela
-    g.evaluate("openCard('sv3pt5_25')");g.click('.acbt[data-a=aaaa2]');g.click('[data-act=delAcq][data-a=aaaa2]');assert 'fotos dela' in g.inner_text('.panel');g.click('#cf-yes');g.wait_for_timeout(300);assert g.locator('.acbt').count()==1
+    g.evaluate("openCard('sv3pt5_25')");g.click('.acbt[data-a=aaaa2]');g.click('[data-act=editCopia]');g.click('[data-act=delAcq][data-a=aaaa2]');assert 'fotos dela' in g.inner_text('.panel');g.click('#cf-yes');g.wait_for_timeout(300);assert g.locator('.acbt').count()==1
     assert g.evaluate('S.cards.sv3pt5_25.fotos')==['velha2'] and g.evaluate("ft('readonly',o=>o.getAllKeys())")==['velha2','velha3'],g.evaluate("ft('readonly',o=>o.getAllKeys())")
     # fechar no canto; so a lista das copias desliza
     x.unroute_all() if hasattr(x,'unroute_all') else None;IMG=open(fs[2],'rb').read();x.route(re.compile('https://'),lambda r:r.fulfill(body=IMG,content_type='image/png') if r.request.resource_type=='image' else r.abort())

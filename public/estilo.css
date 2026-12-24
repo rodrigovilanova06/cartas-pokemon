@@ -450,7 +450,7 @@ h2 .inf{margin:-14px -12px}
 #catlist .meta{margin-top:2px}
 #catlist .item .meta b,#catlist .shead .meta b{display:inline;font:inherit;font-weight:700}
 /* detalhes da carta: valor e fotos dentro de cada cópia */
-.acv{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.acv{margin:0}
 .acv .mh{font-size:13px;color:var(--mute);font-weight:600}
 .acv .mv{font-family:var(--hf);font-size:24px;font-weight:600;line-height:1.2}
 .acq .acv .ms{margin:1px 0;font-size:13px}
@@ -471,3 +471,10 @@ h2 .inf{margin:-14px -12px}
 .cpag .cimg{width:auto;height:clamp(88px,calc(60vh - 272px),237px)}
 .cpag .cnome{padding-right:44px}
 .pfx{position:absolute;top:14px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:17px}
+/* registo da cópia: bloqueado até tocar em Editar */
+#copform{margin-top:14px}
+#copform .fld :disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);background:transparent;border-color:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;min-height:38px;appearance:none;-webkit-appearance:none;cursor:default}
+#copform textarea:disabled{resize:none}
+#copform:not(.bloq) .fld :disabled{color:var(--mute);-webkit-text-fill-color:var(--mute)}
+#sheet .cnome{padding-right:44px}
+.phx.certo{width:auto;border-radius:99px;padding:0 12px;background:var(--warn);color:var(--card);font-size:14px;font-weight:600}
