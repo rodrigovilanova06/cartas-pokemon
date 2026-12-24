@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.10';
+const VERSAO='2026-12-24.11';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -773,9 +773,9 @@ function reabrir(id,foco){
   if(foco){const b=[...p.querySelectorAll('[data-act='+foco.a+']')].find(b=>b.dataset.f===foco.f);if(b&&!b.disabled)b.focus({preventScroll:true})}
 }
 function cpMuda(id,f,d){
-  const c=S.cards[id];if(!c)return;const s=getSet(c.setId),nome=(c.name||'Carta')+' · '+f;
+  const c=d>0?cartaDe(id):S.cards[id];if(!c)return;const s=getSet(c.setId),nome=(c.name||'Carta')+' · '+f;
   if(d>0){
-    const l=c.acqs[c.acqs.length-1]||{};
+    const l=c.acqs[c.acqs.length-1]||{};if(!S.cards[id]){S.cards[id]=c;S.lastSet=c.setId}
     c.acqs.push({id:uid(),date:today(),method:l.method||S.lastMethod||'Compra',price:null,from:'',cond:'',notes:'',fin:f});
     persist();keepY(render);reabrir(id,{a:'cpMais',f});precosJa();return;
   }
@@ -798,13 +798,19 @@ async function guardarFoto(id,cv,aid){/* canvas ou imagem já feita; aid = a có
   }catch(e){toast('A carta foi adicionada, mas não consegui guardar a foto.')}
 }
 const copiaTxt=(a,c,s)=>`${fmtDate(a.date)}${a.from?' · '+esc(a.from):''} · ${esc(finOf(a,c,s))}${a.cond?' · '+esc(a.cond):''}`;
+/* a carta da coleção ou, se ainda não a tenho, a do catálogo sem cópias; só entra em S.cards ao somar a primeira */
+function cartaDe(id){
+  if(S.cards[id])return S.cards[id];
+  const i=id.lastIndexOf('_'),setId=id.slice(0,i),num=id.slice(i+1),k=kOf(CAT.byId[setId],num);
+  return k?{id,setId,num,name:k.name,acqs:[]}:null;
+}
 function openCard(id){
-  const c=S.cards[id];if(!c)return;fotosArruma(c);
+  const c=cartaDe(id);if(!c)return;fotosArruma(c);
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
   openSheet(`<div class="cpag"><div class="cfix"><button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
   ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
   ${copiasHtml(c,s)}</div>
-  <div id="mkt" class="crol" style="min-height:${c.acqs.length>1||fotosSoltas(c).length?150:72}px" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}<div id="phsoltas"></div></div></div>`);
+  <div id="mkt" class="crol" style="min-height:${c.acqs.length>1||fotosSoltas(c).length?150:72}px" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')||'<p class="note semc">Ainda não tens esta carta. Toca no + da versão que tiveres.</p>'}<div id="phsoltas"></div></div></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();
   if(fotosSoltas(c).length)photosRender();
 }
@@ -907,7 +913,7 @@ const A={
   newSet(){openSetSheet()},
   editSet(){openSetSheet(S.sets[S.setId])},
   follow(){const s=getSet(S.setId);if(!s)return;if(S.sets[s.id]){delete S.sets[s.id];toast('Removido dos favoritos')}else{S.sets[s.id]={id:s.id,name:s.name,total:s.total,catalog:true,createdAt:Date.now()};toast('Adicionado aos favoritos')}persist();keepY(render)},
-  chip(t){const s=getSet(S.setId),num=t.dataset.num,c=S.cards[s.id+'_'+num];if(c&&c.acqs.length)openCard(c.id);else openAdd({setId:s.id,num})},
+  chip(t){const s=getSet(S.setId),num=t.dataset.num,id=s.id+'_'+num;if(S.cards[id]||cartaDe(id))openCard(id);else openAdd({setId:s.id,num})/* set pessoal: a carta ainda não tem nome */},
   quick(t){quickAdd(S.setId,t.dataset.num)},
   openCard(t){openCard(t.dataset.id)},
   filter(t){S.filter=t.dataset.f;keepY(render)},

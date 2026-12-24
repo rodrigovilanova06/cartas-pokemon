@@ -33,6 +33,14 @@ with P() as p:
     # nas estatisticas os separadores nao saltam; tocar na pesquisa volta as cartas
     g.evaluate('scrollTo(0,0)');y=B('.stabs')['y'];g.click('[data-act=stab][data-t=stats]');assert abs(B('.stabs')['y']-y)<1 and g.locator('#setlist').count()==0;g.wait_for_timeout(200);g.screenshot(path='/tmp/st_est.png')
     g.click('#q');g.keyboard.type('pika');assert g.locator('#setlist .item').count()>=1 and 'Pikachu' in g.inner_text('#setlist') and g.input_value('#q')=='pika'
+    # tocar numa carta que nao tenho abre a pagina dela, sem gravar nada; o + junta a primeira copia
+    for modo in('list','grid'):
+        abre('sv3pt5');g.evaluate("m=>{S.mode=m;render()}",modo);n=g.evaluate('JSON.stringify(S.cards)');g.click('[data-act=chip][data-num="7"] >> nth=0');g.wait_for_selector('.cpag')
+        assert 'Squirtle' in g.inner_text('.cnome') and g.locator('#addform').count()==0 and g.locator('.acbt').count()==0 and 'Ainda não tens' in g.inner_text('.semc') and g.locator('.cprow').count()==2 and g.evaluate('JSON.stringify(S.cards)')==n
+        g.wait_for_timeout(300);g.screenshot(path='/tmp/st_falta.png');g.click('.pfx')
+    g.evaluate("S.mode='list';render()");g.click('[data-act=chip][data-num="7"]');g.click('[data-act=cpMais][data-f="Reverse Holo"]');assert g.locator('.acbt').count()==1 and g.locator('.semc').count()==0
+    assert g.evaluate("(c=>[c.name,c.acqs.length,c.acqs[0].fin])(JSON.parse(localStorage.getItem(lsKey())).cards.sv3pt5_7)")==['Squirtle',1,'Reverse Holo']
+    g.click('.acbt');assert g.locator('#copform').count()==1;g.click('.pfx');g.click('[data-act=chip][data-num="7"]');g.click('[data-act=cpMenos][data-f="Reverse Holo"]');g.click('#cf-yes');assert not g.evaluate('!!S.cards.sv3pt5_7')
     # set pessoal sem total
     g.evaluate("S.sets.cm={id:'cm',name:'Meu',total:0};S.cards.cm_1={id:'cm_1',setId:'cm',num:'1',name:'a',acqs:[{id:'q1',date:today(),method:'Compra',fin:''}]}");abre('cm');assert g.inner_text('.shdif').split()==['1','diferente'] and g.locator('.ring').count()==0
     print('ok cabecalho do set');assert not E,E
