@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-23.11';
+const VERSAO='2026-12-24.1';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -369,8 +369,7 @@ function rCatalog(){
   return`<div class="stk cstk"><div class="hero"><h1>Eras &amp; Sets</h1>
   <input class="q" id="cq" type="search" placeholder="Procurar set, era ou código" value="${esc(S.cq)}" autocomplete="off"></div></div>
   ${custom.length?`<h2>Personalizados</h2><div class="list">${custom.map(s=>`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${s.total?s.total+' cartas':'sem total'}</small></span></button>`).join('')}</div>`:''}
-  <div id="catlist">${catListHtml()}</div>
-  <div class="btns"><button class="btn alt" data-act="newSet">+ Set personalizado</button></div>`;
+  <div id="catlist">${catListHtml()}</div>`;
 }
 const dn=r=>r.name||(r.card&&r.card.name)||'';
 const FIN_SHORT={'Reverse Holo':'Reverse','1ª Edição':'1ª Ed.','1ª Edição Holo':'1ª Ed. Holo'};
@@ -834,7 +833,9 @@ const A={
   mode(t){S.mode=t.dataset.m;keepY(render)},
   hm(t){S.hm=t.dataset.m;render()},
   retryCat(){loadCatalog()},
-  toggleSer(t){const se=t.dataset.s,was=(S.openSer||[]).includes(se);S.openSer=was?[]:[se];$('#catlist').innerHTML=catListHtml();if(!was){const b=document.querySelector('.shead[aria-expanded=true]');if(b)b.scrollIntoView({block:'start'})}},
+  toggleSer(t){const se=t.dataset.s,was=(S.openSer||[]).includes(se);S.openSer=was?[]:[se];$('#catlist').innerHTML=catListHtml();
+    /* medir pelo bloco da era: o cabeçalho dela fica preso no topo e engana o scrollIntoView */
+    if(!was){const b=document.querySelector('.shead[aria-expanded=true]');if(b)scrollTo(0,Math.max(0,b.closest('.ser').getBoundingClientRect().top+scrollY-$('.stk').offsetHeight-4))}},
   closeSheet(){closeSheet()},
   cpMais(t){cpMuda(t.dataset.id,t.dataset.f,1)},
   cpMenos(t){cpMuda(t.dataset.id,t.dataset.f,-1)},

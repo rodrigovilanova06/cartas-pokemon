@@ -28,4 +28,15 @@ with P() as p:
         a=g.locator('.cstk').bounding_box();c=g.locator('[data-s="Scarlet & Violet"]').bounding_box();assert abs(c['y']-a['height'])<2
         g.screenshot(path=f'/tmp/set_{w}.png');assert g.evaluate('document.documentElement.scrollWidth<=innerWidth')
         g.fill('#cq','151');g.wait_for_timeout(200);g.screenshot(path=f'/tmp/q_{w}.png');assert g.locator('#catlist [data-id=sv3pt5]').count()==1
+        # abrir uma era mostra os sets desde o primeiro, venha-se de onde vier
+        g.fill('#cq','');g.evaluate('S.openSer=[];render()');assert g.locator('[data-act=newSet]').count()==0
+        nomes=g.evaluate('CAT.series');ordem=[nomes[1],nomes[4],nomes[2],nomes[8],nomes[0],nomes[5]]
+        for se in ordem:
+            g.evaluate("se=>{const b=[...document.querySelectorAll('.shead')].find(x=>x.dataset.s===se);b.closest('.ser').scrollIntoView({block:'center'});scrollBy(0,60)}",se);g.wait_for_timeout(80)
+            g.evaluate("se=>[...document.querySelectorAll('.shead')].find(x=>x.dataset.s===se).click()",se);g.wait_for_timeout(120)
+            r=g.evaluate("(()=>{const h=document.querySelector('.shead[aria-expanded=true]').getBoundingClientRect(),i=document.querySelector('#catlist .item').getBoundingClientRect();return[document.querySelector('.stk').offsetHeight,h.top,h.bottom,i.top,i.bottom,innerHeight]})()")
+            assert r[0]-1<=r[1]<=r[0]+20 and r[3]>=r[2]-1 and r[4]<r[5]-90,(se,r)
+            g.evaluate('scrollTo(0,document.documentElement.scrollHeight)')
+        g.evaluate("scrollTo(0,0)")
+        print('eras abertas do inicio',len(ordem))
     assert not E,E
