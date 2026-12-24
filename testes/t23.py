@@ -1,0 +1,37 @@
+import os
+RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
+# Cabecalho do set: igual ao da Colecao, com a cor do set; pesquisa dentro; separadores fora e iguais.
+import http.server,threading,re
+from playwright.sync_api import sync_playwright as P
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k):super().__init__(*a,directory=RAIZ+'/public',**k)
+    def log_message(s,*a):pass
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',8144),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
+with P() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);E=[];x=ctx(b,viewport={'width':375,'height':760},device_scale_factor=2,service_workers='block');x.route(re.compile('https://'),lambda r:r.abort())
+    g=x.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.goto('http://127.0.0.1:8144/');g.wait_for_function('CAT.ready')
+    g.evaluate("for(const n of['1','1','25','4','6'])quickAdd('sv3pt5',n);S.cards.sv3pt5_1.acqs.push({id:uid(),fin:S.cards.sv3pt5_1.acqs[0].fin,date:today(),method:'Compra'});persist();closeSheet&&closeSheet()")
+    abre=lambda i:(g.evaluate("i=>{Object.assign(S,{view:'set',setId:i,stab:'cards',q:''});render();scrollTo(0,0)}",i),g.wait_for_timeout(150))
+    B=lambda q:g.locator(q).first.bounding_box();fim=lambda r:r['y']+r['height']
+    for w in(375,320):
+        g.set_viewport_size({'width':w,'height':760})
+        for tema in('claro','escuro'):
+            g.evaluate("t=>document.documentElement.dataset.tema=t",tema);abre('sv3pt5');g.screenshot(path=f'/tmp/st_{w}_{tema}.png')
+        assert g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.shero .hstats div,.stabs button')].every(e=>e.scrollWidth<=e.clientWidth)")
+        h=B('.hero');o=[B(q) for q in('.shbt','.shero h1','.shbody p','.hstats','#q')];assert all(fim(a)<=c['y']+1 for a,c in zip(o,o[1:])) and fim(o[-1])<=fim(h)
+        t=[e.bounding_box() for e in g.locator('.stabs button').all()];assert len(t)==2 and abs(t[0]['width']-t[1]['width'])<1 and t[0]['y']>=fim(h)
+        assert g.locator('.shero .ibtn').count()==3 and g.locator('.shero .ring').count()==1
+        q=[e.inner_text().replace('\n',' ') for e in g.locator('.shero .hstats>div').all()];s=g.evaluate("setStats(CAT.byId.sv3pt5)");assert q==[f"{s['inRange']} de {s['total']} diferentes",'1 repetida'],q
+        assert g.inner_text('.shbody p')=='Scarlet & Violet · Set/2023'
+    cor=lambda:g.evaluate("getComputedStyle(document.querySelector('.hero')).backgroundImage");c1=cor();abre('swshp');assert cor()!=c1
+    # nomes compridos aparecem inteiros
+    abre(g.evaluate("CAT.sets.slice().sort((a,b)=>b.name.length-a.name.length)[0].id"));g.wait_for_timeout(100);assert g.evaluate("(e=>e.scrollWidth<=e.clientWidth)(document.querySelector('.shero h1'))");g.screenshot(path='/tmp/st_longo.png')
+    # ao deslizar ficam a pesquisa, os separadores e os filtros
+    g.set_viewport_size({'width':375,'height':760});abre('sv3pt5');g.evaluate('scrollTo(0,1500)');g.wait_for_timeout(200);assert 0<=B('#q')['y']<20 and B('.stabs')['y']<100 and B('.shero h1')['y']<0;g.screenshot(path='/tmp/st_desl.png')
+    # nas estatisticas os separadores nao saltam; tocar na pesquisa volta as cartas
+    g.evaluate('scrollTo(0,0)');y=B('.stabs')['y'];g.click('[data-act=stab][data-t=stats]');assert abs(B('.stabs')['y']-y)<1 and g.locator('#setlist').count()==0;g.wait_for_timeout(200);g.screenshot(path='/tmp/st_est.png')
+    g.click('#q');g.keyboard.type('pika');assert g.locator('#setlist .item').count()>=1 and 'Pikachu' in g.inner_text('#setlist') and g.input_value('#q')=='pika'
+    # set pessoal sem total
+    g.evaluate("S.sets.cm={id:'cm',name:'Meu',total:0};S.cards.cm_1={id:'cm_1',setId:'cm',num:'1',name:'a',acqs:[{id:'q1',date:today(),method:'Compra',fin:''}]}");abre('cm');assert g.inner_text('.shdif').replace('\n',' ')=='1 diferente' and g.locator('.ring').count()==0
+    print('ok cabecalho do set');assert not E,E

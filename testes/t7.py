@@ -22,7 +22,7 @@ with P() as p:
     g.evaluate("S.htab='fav';render()")
 
     print('favoritos',g.inner_text('.set').replace('\n',' '))
-    g.click('[data-act=openSet]');print(g.inner_text('.shero .big'));g.click('[data-act=stab][data-t=stats]')
+    g.click('[data-act=openSet]');print(g.inner_text('.shero .shdif'));g.click('[data-act=stab][data-t=stats]')
     x.set_offline(True);g.reload();est('sem rede');x.set_offline(False)
     g.route('**/catalog.json',lambda r:r.abort());x2=ctx(b);
     g.evaluate("rHome=()=>{throw new Error('teste')};S.view='home';render()");print('protecao:',g.inner_text('#app')[:60].replace('\n',' '))

@@ -13,7 +13,7 @@ with P() as p:
     print('totais',g.evaluate("['sv3pt5','sv8pt5','sv9','me2pt5','base1','swsh9tg','swshp'].map(i=>i+' '+totalDe(CAT.byId[i])+' em '+CAT.byId[i].total)"))
     print('sem versao',g.evaluate("CAT.sets.flatMap(s=>s.cards.filter(k=>!slotsOf(s,k).length)).length"))
     g.click('[data-v=catalog]');g.fill('#cq','151');g.click('#catlist [data-act=openSet]:has-text("151")')
-    st=lambda:(g.inner_text('.shero .big'),g.inner_text('.item.split >> nth=0').replace('\n',' '),g.evaluate("JSON.stringify(setStats(CAT.byId.sv3pt5))"))
+    st=lambda:(g.inner_text('.shero .shdif'),g.inner_text('.item.split >> nth=0').replace('\n',' '),g.evaluate("JSON.stringify(setStats(CAT.byId.sv3pt5))"))
     q='.item.split:first-child .qk'
     g.click(q);print(st());g.screenshot(path='/tmp/v1.png');g.click(q);print(st());print(g.inner_text('#toast'))
     g.click('[data-act=quick][data-num="25"]');g.wait_for_timeout(100);g.screenshot(path='/tmp/v1.png')

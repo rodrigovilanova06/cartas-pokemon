@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-24.7';
+const VERSAO='2026-12-24.8';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -219,6 +219,8 @@ async function atualizarPrecos(force){
 }
 let pt0;const precosJa=()=>{clearTimeout(pt0);pt0=setTimeout(()=>atualizarPrecos(),1200)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarPrecos()});
+/* procurar a partir das estatísticas leva à lista das cartas */
+document.addEventListener('focusin',e=>{if(e.target.id==='q'&&S.view==='set'&&S.stab==='stats'){S.stab='cards';render();$('#q').focus()}});
 window.addEventListener('online',()=>atualizarPrecos());
 setInterval(()=>{if(!document.hidden)atualizarPrecos()},3600e3);
 function mktUrl(c,s,fonte){
@@ -255,7 +257,7 @@ function desenhar(){
   $('#app').innerHTML=({home:rHome,set:rSet,catalog:rCatalog,comm:()=>rComm(),history:rHistory,more:rMore})[S.view]();
   miniRepor($('#app'));
   /* no set, o cabeçalho sobe ao deslizar; ficam presos só a pesquisa e os filtros */
-  const k2=$('.stk2'),q2=k2&&($('#q')||k2.querySelector('.stabs'));
+  const k2=$('.stk2'),q2=k2&&k2.querySelector(S.stab==='stats'?'.stabs':'#q');
   if(k2)k2.style.top='calc(env(safe-area-inset-top) - '+Math.max(0,Math.round(q2.getBoundingClientRect().top-k2.getBoundingClientRect().top)-10)+'px)';
   const k=$('.stk');if(k){const f=()=>document.documentElement.style.setProperty('--stkh',k.offsetHeight+'px');f();if(window.ResizeObserver){render.ro=new ResizeObserver(f);render.ro.observe(k)}}
 }
@@ -417,12 +419,13 @@ function rSet(){
     S.view='home';return rHome();
   }
   const x=setStats(s),F=[['all','Todas'],['have','Tenho'],['miss','Faltam'],['dup','Repetidas']];
-  const sub=s.catalog?`${esc(s.series)} · ${whenOf(s)}${s.code?' · '+esc(s.code):''}`:'Set personalizado';
-  return`<div class="stk2"><div class="shero" style="--h:${hueOf(s.series||s.name)}"><div class="top"><button class="ibtn" data-act="back" aria-label="Voltar">←</button><h1>${esc(s.name)}</h1><button class="ibtn" data-act="add" aria-label="Registar carta">＋</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
-  <div class="shbody"><div class="tx"><p>${sub}</p><p class="big">${x.total?`${x.inRange} de ${x.total}`:`${x.owned} cartas`}${x.total&&x.pct===100?'<span class="done">Completo 🎉</span>':''}</p><p>${x.dupes} repetidas${x.secrets>0&&x.total?' · '+x.secrets+' extras':''}${x.spent?' · '+eur(x.spent)+' gastos':''} ${s.catalog&&x.total!==s.core.size?info('Como contam as cartas','Cada versão conta como uma carta. Por exemplo, a Normal e a Reverse da mesma carta são duas.'):''}</p></div>${x.total?ring(x.pct,76,8,'#fff','rgba(255,255,255,.28)'):''}</div></div>
-  <div class="seg stabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
-  ${S.stab==='stats'?'':`<input class="q" id="q" type="search" placeholder="Procurar carta por nome ou número" value="${esc(S.q)}" autocomplete="off">
-  <div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
+  const sub=s.catalog?`${esc(s.series)} · ${whenOf(s)}`:'Set personalizado',n=x.total?x.inRange:x.owned;
+  return`<div class="stk2"><div class="hero shero" style="--h:${hueOf(s.series||s.name)}"><div class="shbt"><button class="ibtn" data-act="back" aria-label="Voltar">←</button><button class="ibtn" data-act="add" aria-label="Registar carta">＋</button>${s.catalog?`<button class="ibtn" data-act="follow" aria-label="${S.sets[s.id]?'Tirar dos favoritos':'Marcar como favorito'}" aria-pressed="${!!S.sets[s.id]}">${S.sets[s.id]?'★':'☆'}</button>`:`<button class="ibtn" data-act="editSet" aria-label="Editar set">⋯</button>`}</div>
+  <div class="shbody"><div class="tx"><h1>${esc(s.name)}</h1><p>${sub}${x.total&&x.pct===100?' <span class="done">Completo 🎉</span>':''}</p></div>${x.total?ring(x.pct,68,7,'#fff','rgba(255,255,255,.28)'):''}</div>
+  <div class="hstats"><div class="shdif"><b>${n}</b><span>${x.total?`de ${x.total} diferentes`:n===1?'diferente':'diferentes'}</span></div><div><b>${x.dupes}</b><span>${x.dupes===1?'repetida':'repetidas'}</span></div></div>
+  <input class="q" id="q" type="search" placeholder="Procurar nome ou número" value="${esc(S.q)}" autocomplete="off"></div>
+  <div class="seg stabs htabs" role="tablist">${[['cards','Cartas'],['stats','Estatísticas']].map(([k,l])=>`<button role="tab" data-act="stab" data-t="${k}" aria-pressed="${S.stab===k}">${l}</button>`).join('')}</div>
+  ${S.stab==='stats'?'':`<div class="seg">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}<button data-act="mode" data-m="${S.mode==='grid'?'list':'grid'}" aria-label="Mudar vista">${S.mode==='grid'?'☰ Lista':'▦ Grelha'}</button></div>`}
   </div>
   ${S.stab==='stats'?statsHtml(s,x):`<div id="setlist">${setListHtml(s)}</div>${x.total&&x.missing?`<div class="btns"><button class="btn alt" data-act="copyMissing">Copiar lista das que faltam</button></div>`:''}`}`;
 }
@@ -433,7 +436,7 @@ function statsHtml(s,x){
     c.acqs.forEach(a=>{meth[a.method]=(meth[a.method]||0)+1;if(a.date){if(!first||a.date<first)first=a.date;if(!last||a.date>last)last=a.date}});
   });
   const row=(l,v)=>`<div class="strow"><span>${l}</span><b>${v}</b></div>`;
-  let out=`<div class="card2"><div class="bar"><i style="width:${x.pct}%"></i></div><div class="strows">${x.total?row('Cartas do set, com versões',x.inRange+' de '+x.total+' ('+x.pct+'%)')+row('Em falta',x.missing):row('Cartas',x.owned)}${s.catalog?row('Números com pelo menos uma versão',x.nums+' de '+s.core.size):''}${x.secrets>0&&x.total?row('Extras fora do total',x.secrets):''}${row('Cópias no total',x.copies)}${row('Repetidas',x.dupes)}</div></div>
+  let out=`<div class="card2"><div class="bar"><i style="width:${x.pct}%"></i></div><div class="strows">${x.total?row('Cartas do set, com versões'+(s.catalog&&x.total!==s.core.size?' '+info('Como contam as cartas','Cada versão conta como uma carta. Por exemplo, a Normal e a Reverse da mesma carta são duas.'):''),x.inRange+' de '+x.total+' ('+x.pct+'%)')+row('Em falta',x.missing):row('Cartas',x.owned)}${s.catalog?row('Números com pelo menos uma versão',x.nums+' de '+s.core.size):''}${x.secrets>0&&x.total?row('Extras fora do total',x.secrets):''}${row('Cópias no total',x.copies)}${row('Repetidas',x.dupes)}</div></div>
   <div class="card2"><div class="strows">${row('Gasto',eur(x.spent))}${row('Valor estimado',priced?'≈ '+eur(val):'—')}${row('Números com valor',priced+' de '+cs.length)}${first?row('Primeira aquisição',fmtDate(first)):''}${last&&last!==first?row('Última aquisição',fmtDate(last)):''}</div></div>`;
   if(s.catalog){
     const bloco=(t,g)=>`<h2>${t}</h2><div class="card2">${Object.entries(g).sort((a,b)=>b[1].t-a[1].t).map(([r,o])=>`<div class="rr"><div class="rh"><span><i class="dot tr${o.tr}"></i>${esc(r)}</span><b>${o.o}/${o.t}</b></div><div class="bar sm2"><i style="width:${o.o/o.t*100}%"></i></div></div>`).join('')}</div>`;
