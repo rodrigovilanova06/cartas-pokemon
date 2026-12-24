@@ -21,7 +21,7 @@ with P() as p:
         assert g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.shero .hstats div,.stabs button')].every(e=>e.scrollWidth<=e.clientWidth)")
         h=B('.hero');o=[B(q) for q in('.shbt','.shero h1','.shbody p','.hstats','#q')];assert all(fim(a)<=c['y']+1 for a,c in zip(o,o[1:])) and fim(o[-1])<=fim(h)
         t=[e.bounding_box() for e in g.locator('.stabs button').all()];assert len(t)==2 and abs(t[0]['width']-t[1]['width'])<1 and t[0]['y']>=fim(h)
-        assert g.locator('.shero .ibtn').count()==3 and g.locator('.shero .ring').count()==1
+        assert g.locator('.shero .ibtn').count()==2 and g.locator('.shero [data-act=add]').count()==0 and g.locator('.shero .ring').count()==1
         q=[e.inner_text().replace('\n',' ') for e in g.locator('.shero .hstats>div').all()];s=g.evaluate("setStats(CAT.byId.sv3pt5)");assert q==[f"{s['inRange']} de {s['total']} diferentes",'1 repetida'],q
         assert g.inner_text('.shbody p')=='Scarlet & Violet · Set/2023'
     cor=lambda:g.evaluate("getComputedStyle(document.querySelector('.hero')).backgroundImage");c1=cor();abre('swshp');assert cor()!=c1
