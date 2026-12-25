@@ -18,7 +18,7 @@ with P() as p:
         if F and nome=='a':g.screenshot(path=f'{F}/e_erro.png')
         g.evaluate("quickAdd('sv3pt5','25')")
         g.fill('#en-mail','ana@gmail.com');g.fill('#en-pass','Segredo-123');g.click('[data-ct=ver]');assert g.get_attribute('#en-pass','type')=='text'
-        g.keyboard.press('Enter') if False else g.click('.en-ir');g.wait_for_selector('#entrada',state='detached')
+        g.keyboard.press('Enter') if False else g.click('.en-ir');g.click('.en-ini [data-k=planta]');g.click('[data-ct=comecar]');g.wait_for_selector('#entrada',state='detached')
         assert 'Segredo-123' not in g.evaluate('JSON.stringify({...localStorage})+JSON.stringify({...sessionStorage})') and not any('Segredo' in u or 'ana@' in u or 'ana%40' in u for u in R)
         g.reload();g.wait_for_timeout(700);assert not g.locator('#entrada').count()
         g.click('[data-v=more]');assert 'ana@gmail.com' in g.inner_text('#app');g.click('[data-ct=sair]');assert g.is_visible('#en-mail') and g.inner_text('.en-ir')=='Entrar'

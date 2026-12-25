@@ -38,8 +38,16 @@ function ctModo(m){
   d.querySelector('#en-pass').placeholder=m==='criar'?'Pelo menos 8 caracteres':'A tua palavra-passe';
   d.querySelectorAll('.en-erro').forEach(e=>e.textContent='');d.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
 }
-function ctGuardar(o){
-  try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}
+const ctGrava=o=>{try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}};
+/* depois de criar conta: escolher um inicial, que dá as cores à app. A escolha vê-se logo */
+function ctInicial(){
+  const d=document.getElementById('entrada'),c=corLer();
+  d.querySelector('.en-folha').innerHTML=`<h1 id="en-t" tabindex="-1">Escolhe o teu inicial</h1><p class="en-sub">A app fica com as cores dele. Podes mudar quando quiseres em Mais → Definições.</p>
+  <div class="en-ini" role="group" aria-label="Pokémon inicial">${['planta','fogo','agua'].map(k=>`<button type="button" class="corv ${k}" data-ct="ini" data-k="${k}" aria-pressed="${c===k}">${corSimb(k)}<b>${CORES[k][0]}</b><span>${CORES[k][1]}</span></button>`).join('')}</div>
+  <button type="button" class="en-ir" data-ct="comecar" ${CORES[c][1]?'':'disabled'}>Começar</button><button type="button" class="en-sem" data-ct="semini">Ficar com o azul</button>`;
+  d.scrollTop=0;d.querySelector('#en-t').focus({preventScroll:true});
+}
+function ctFecha(){
   const d=document.getElementById('entrada');d.classList.add('sai');document.documentElement.classList.remove('fechada');
   setTimeout(()=>d.remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:380);
   if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render();
@@ -51,12 +59,15 @@ document.addEventListener('submit',e=>{
   erro(m,'en-e1',okM?'':'Confirma o email: parece incompleto.');
   erro(p,'en-e2',okP?'':CT.modo==='criar'?'Usa pelo menos 8 caracteres.':'Escreve a palavra-passe.');
   if(!okM)return m.focus();if(!okP)return p.focus();
-  p.value='';ctGuardar({tipo:'demo',email});
+  p.value='';ctGrava({tipo:'demo',email});if(CT.modo==='criar')ctInicial();else ctFecha();
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-ct]');if(!b)return;const a=b.dataset.ct;
   if(a==='criar'||a==='entrar')ctModo(a);
-  else if(a==='sem')ctGuardar({tipo:'sem'});
+  else if(a==='sem'){ctGrava({tipo:'sem'});ctFecha()}
+  else if(a==='ini'){corMuda(b.dataset.k);document.querySelectorAll('.en-ini button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.en-ir').disabled=false}
+  else if(a==='comecar')ctFecha();
+  else if(a==='semini'){corMuda('azul');ctFecha()}
   else if(a==='ver'){const p=document.getElementById('en-pass'),v=p.type==='password';p.type=v?'text':'password';b.setAttribute('aria-pressed',String(v));b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe')}
   else if(a==='sair'){try{localStorage.removeItem(LSU)}catch(x){}CT.modo='entrar';ctMostrar();document.getElementById('entrada').scrollTop=0}
 });

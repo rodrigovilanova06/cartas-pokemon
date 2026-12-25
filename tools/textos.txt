@@ -783,3 +783,11 @@ Não consegui abrir a câmara. Usa a Galeria ou cola o link.|I couldn't open the
 Link da tua lista copiado|Link to your list copied|Enlace de tu lista copiado|Lien de ta liste copié
 Adiciona-me como amigo na PKM Community:|Add me as a friend on PKM Community:|Añádeme como amigo en PKM Community:|Ajoute-moi en ami sur PKM Community :
 A minha lista de trocas Pokémon na PKM Community. Abre para veres o que podemos trocar:|My Pokémon trade list on PKM Community. Open it to see what we can trade:|Mi lista de cambios Pokémon en PKM Community. Ábrela para ver qué podemos cambiar:|Ma liste d'échanges Pokémon sur PKM Community. Ouvre-la pour voir ce qu'on peut échanger :
+Escolhe o teu inicial|Choose your starter|Elige tu inicial|Choisis ton starter
+A app fica com as cores dele. Podes mudar quando quiseres em Mais → Definições.|The app takes on its colours. You can change them any time in More → Settings.|La app se queda con sus colores. Puedes cambiarlos cuando quieras en Más → Ajustes.|L'app prend ses couleurs. Tu peux les changer quand tu veux dans Plus → Réglages.
+Pokémon inicial|Starter Pokémon|Pokémon inicial|Pokémon de départ
+Planta|Grass|Planta|Plante
+Fogo|Fire|Fuego|Feu
+Água|Water|Agua|Eau
+Começar|Start|Empezar|Commencer
+Ficar com o azul|Keep the blue|Quedarme con el azul|Garder le bleu
