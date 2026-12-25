@@ -86,9 +86,10 @@ function trSvg(url,nome){
   const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
   return`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="${esc(nome)}"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#000" d="${d}"/></svg>`;
 }
-async function trPartilhar(dados,copiado){
+async function trPartilhar(dados,copiado,cru){
+  if(!cru)dados={...dados,text:tx(dados.text),...(dados.title?{title:tx(dados.title)}:{})};
   if(navigator.share){try{await navigator.share(dados);return}catch(e){if(e&&e.name==='AbortError')return}}
-  copy([dados.text,dados.url].filter(Boolean).join('\n'),copiado);
+  copy([dados.text,dados.url].filter(Boolean).join('\n'),copiado,true);
 }
 const trMeuLink=()=>location.origin+'/#troca='+trCod(trNome(),new Set(trMeus().map(s=>s.id)));
 
@@ -125,8 +126,8 @@ function trSoma(){
   b.innerHTML=`<div class="card2"><div class="strows"><div class="strow"><span>Recebes ${ct(r.n)}</span><b>≈ ${eur(r.c/100)}</b></div><div class="strow"><span>Dás ${ct(d.n)}</span><b>≈ ${eur(d.c/100)}</b></div><div class="strow"><span>Diferença</span><b>${df?eur(Math.abs(df)/100)+(df>0?' a teu favor':' a favor da outra pessoa'):'Equilibrada'}</b></div></div>${z?`<p class="ms">${z===1?'1 carta sem valor não entra':z+' cartas sem valor não entram'} nas contas.</p>`:''}</div>`;
 }
 function trTexto(){
-  const l=(t,a)=>{const m=a.filter(x=>x.on);return m.length?t+'\n'+m.map(x=>{const p=trPos(x.s)[x.i];return'• '+p.k.name+' #'+p.k.num+' ('+x.s.name+', '+p.f+')'+(x.cent?' ≈ '+eur(x.cent/100):'')}).join('\n'):''};
-  return[TR.o.nome?'Olá '+TR.o.nome+'! Proposta de troca Pokémon:':'Olá! Proposta de troca Pokémon:',l('Tu dás-me:',TR.recebo),l('Eu dou-te:',TR.dou)].filter(Boolean).join('\n\n');
+  const l=(t,a)=>{const m=a.filter(x=>x.on);return m.length?t+'\n'+m.map(x=>{const p=trPos(x.s)[x.i];return'• '+p.k.name+' #'+p.k.num+' ('+x.s.name+', '+tx(p.f)+')'+(x.cent?' ≈ '+eur(x.cent/100):'')}).join('\n'):''};
+  return[TR.o.nome?'Olá '+TR.o.nome+'! Proposta de troca Pokémon:':'Olá! Proposta de troca Pokémon:',l('Tu dás-me:',TR.recebo),l('Eu dou-te:',TR.dou)].filter(Boolean).map(tx).join('\n\n');
 }
 function trColar(){
   openSheet(`<h3>Colar link de troca</h3><form id="trform"><label class="fld"><span>Link que recebeste</span><textarea id="tr-link" placeholder="https://…/#troca=…" autocapitalize="off" autocorrect="off" spellcheck="false" required></textarea></label><div class="btns"><button type="button" class="btn alt" data-act="trAbrir">Cancelar</button><button class="btn" type="submit">Ver troca</button></div></form>`);

@@ -1,0 +1,785 @@
+# português | inglês | espanhol | francês. {a} = qualquer texto, {n} {m} = números. Correr tools/textos.py depois de mudar.
+Coleção|Collection|Colección|Collection
+Comunidade|Community|Comunidad|Communauté
+Mais|More|Más|Plus
+Principal|Main|Principal|Principal
+Adicionar cartas|Add cards|Añadir cartas|Ajouter des cartes
+Compra|Purchase|Compra|Achat
+Troca|Trade|Intercambio|Échange
+Presente|Gift|Regalo|Cadeau
+Booster aberto|Opened booster|Sobre abierto|Booster ouvert
+Pack especial|Special pack|Pack especial|Pack spécial
+Evento / prémio|Event / prize|Evento / premio|Événement / prix
+Outro|Other|Otro|Autre
+Outra|Other|Otra|Autre
+Other|Other|Otras|Autres
+1ª Edição|1st Edition|1.ª edición|1re édition
+1ª Edição Holo|1st Edition Holo|1.ª edición Holo|1re édition Holo
+1ª Ed.|1st Ed.|1.ª ed.|1re éd.
+1ª Ed. Holo|1st Ed. Holo|1.ª ed. Holo|1re éd. Holo
+Perfeito (NM)|Near mint (NM)|Perfecto (NM)|Parfait (NM)
+Muito bom (EX)|Excellent (EX)|Muy bueno (EX)|Très bon (EX)
+Bom (GD)|Good (GD)|Bueno (GD)|Bon (GD)
+Jogado (PL)|Played (PL)|Jugado (PL)|Joué (PL)
+Danificado|Damaged|Dañado|Abîmé
+A minha coleção|My collection|Mi colección|Ma collection
+única|single|única|unique
+Não consegui guardar neste navegador. Exporta uma cópia em Mais.|I couldn't save in this browser. Export a backup in More.|No he podido guardar en este navegador. Exporta una copia en Más.|Impossible d'enregistrer dans ce navigateur. Exporte une copie dans Plus.
+Coleção: {a}|Collection: {a}|Colección: {a}|Collection : {a}
+Em uso|In use|En uso|Utilisée
+Tocar para abrir|Tap to open|Toca para abrir|Touche pour ouvrir
+Apagar esta coleção|Delete this collection|Borrar esta colección|Supprimer cette collection
+As minhas coleções|My collections|Mis colecciones|Mes collections
+Renomear esta|Rename this one|Renombrar esta|Renommer celle-ci
++ Nova coleção|+ New collection|+ Nueva colección|+ Nouvelle collection
+Fechar|Close|Cerrar|Fermer
+ex.: Coleção do João|e.g. John's collection|ej.: Colección de Juan|ex. : Collection de Jean
+Nome da coleção|Collection name|Nombre de la colección|Nom de la collection
+Cancelar|Cancel|Cancelar|Annuler
+Guardar|Save|Guardar|Enregistrer
+Dá um nome à coleção|Give the collection a name|Ponle un nombre a la colección|Donne un nom à la collection
+A atualizar preços… {n} de {m}|Updating prices… {n} of {m}|Actualizando precios… {n} de {m}|Mise à jour des prix… {n} sur {m}
+Preços vistos hoje|Prices checked today|Precios vistos hoy|Prix vérifiés aujourd'hui
+Preços vistos a {a}|Prices checked on {a}|Precios vistos el {a}|Prix vérifiés le {a}
+Preços por atualizar|Prices not updated yet|Precios sin actualizar|Prix à mettre à jour
+Não há cartas com preço para consultar|There are no cards with a price to look up|No hay cartas con precio para consultar|Aucune carte avec un prix à consulter
+Sem ligação à internet|No internet connection|Sin conexión a internet|Pas de connexion internet
+Sem ligação à internet.|No internet connection.|Sin conexión a internet.|Pas de connexion internet.
+Alguns preços não foram atualizados. Tento de novo quando voltares a abrir a app.|Some prices weren't updated. I'll try again next time you open the app.|Algunos precios no se han actualizado. Lo intentaré de nuevo cuando vuelvas a abrir la app.|Certains prix n'ont pas été mis à jour. Je réessaierai quand tu rouvriras l'app.
+Preços atualizados|Prices updated|Precios actualizados|Prix mis à jour
+Valor estimado|Estimated value|Valor estimado|Valeur estimée
+Valor estimado ≈|Estimated value ≈|Valor estimado ≈|Valeur estimée ≈
+É uma estimativa para esta versão da carta. O valor real depende do estado e do idioma.|This is an estimate for this version of the card. The real value depends on its condition and language.|Es una estimación para esta versión de la carta. El valor real depende del estado y del idioma.|C'est une estimation pour cette version de la carte. La valeur réelle dépend de l'état et de la langue.
+Só há preço em dólares. Não entra no valor total.|The price is only available in dollars. It isn't included in the total.|Solo hay precio en dólares. No entra en el valor total.|Le prix n'existe qu'en dollars. Il ne compte pas dans le total.
+Ver no Cardmarket|View on Cardmarket|Ver en Cardmarket|Voir sur Cardmarket
+Esta carta não tem fonte de preço automática.|This card has no automatic price source.|Esta carta no tiene fuente de precio automática.|Cette carte n'a pas de source de prix automatique.
+Sem preço fiável desta versão.|No reliable price for this version.|Sin precio fiable de esta versión.|Pas de prix fiable pour cette version.
+A consultar o preço…|Checking the price…|Consultando el precio…|Recherche du prix…
+As minhas cartas|My cards|Mis cartas|Mes cartes
+Algo correu mal neste ecrã|Something went wrong on this screen|Algo ha ido mal en esta pantalla|Un problème est survenu sur cet écran
+As tuas cartas continuam guardadas neste aparelho. Não apagues a app. Podes guardar já uma cópia.|Your cards are still saved on this device. Don't delete the app. You can save a backup now.|Tus cartas siguen guardadas en este dispositivo. No borres la app. Puedes guardar una copia ahora.|Tes cartes sont toujours enregistrées sur cet appareil. Ne supprime pas l'app. Tu peux enregistrer une copie maintenant.
+{a} · versão {b}|{a} · version {b}|{a} · versión {b}|{a} · version {b}
+Guardar cópia|Save backup|Guardar copia|Enregistrer une copie
+Tentar de novo|Try again|Intentar de nuevo|Réessayer
+Set personalizado|Custom set|Set personalizado|Set personnalisé
+Sets personalizados|Custom sets|Sets personalizados|Sets personnalisés
+Personalizados|Custom|Personalizados|Personnalisés
+de {n}|of {n}|de {n}|sur {n}
+{n} de {m}|{n} of {m}|{n} de {m}|{n} sur {m}
+{n} de {m} ({a}%)|{n} of {m} ({a}%)|{n} de {m} ({a}%)|{n} sur {m} ({a} %)
+de|of|de|sur
+em falta|missing|faltan|manquantes
+Em falta|Missing|Faltan|Manquantes
+{n} em falta|{n} missing|faltan {n}|{n} manquantes
+cartas|cards|cartas|cartes
+carta|card|carta|carte
+Cartas|Cards|Cartas|Cartes
+Carta|Card|Carta|Carte
+{n} carta|{n} card|{n} carta|{n} carte
+{n} cartas|{n} cards|{n} cartas|{n} cartes
+{n}/{m} cartas|{n}/{m} cards|{n}/{m} cartas|{n}/{m} cartes
+repetidas|duplicates|repetidas|doubles
+repetida|duplicate|repetida|double
+Repetidas|Duplicates|Repetidas|Doubles
+diferentes|different|diferentes|différentes
+no total|in total|en total|au total
+Total|Total|Total|Total
+Ainda sem preços|No prices yet|Aún sin precios|Pas encore de prix
+As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.|Your 10 most valuable cards will appear here once there are prices.|Tus 10 cartas más valiosas aparecerán aquí en cuanto haya precios.|Tes 10 cartes les plus chères apparaîtront ici dès qu'il y aura des prix.
+Sem nome|No name|Sin nombre|Sans nom
+tens {n}|you have {n}|tienes {n}|tu en as {n}
+já tens {n}|you already have {n}|ya tienes {n}|tu en as déjà {n}
+As mais valiosas|Most valuable|Las más valiosas|Les plus chères
+{n} carta com preço|{n} card with a price|{n} carta con precio|{n} carte avec prix
+{n} cartas com preço|{n} cards with a price|{n} cartas con precio|{n} cartes avec prix
+Mudar de coleção|Switch collection|Cambiar de colección|Changer de collection
+Os meus sets|My sets|Mis sets|Mes sets
+Favoritos|Favourites|Favoritos|Favoris
+Ainda sem favoritos|No favourites yet|Aún sin favoritos|Pas encore de favoris
+No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.|In the Sets tab, open a set and tap the star ☆ to mark it as a favourite.|En la pestaña Sets, abre un set y toca la estrella ☆ para marcarlo como favorito.|Dans l'onglet Sets, ouvre un set et touche l'étoile ☆ pour l'ajouter aux favoris.
+Vamos começar a coleção|Let's start your collection|Empecemos la colección|Commençons ta collection
+Digitaliza as cartas com a câmara ou assinala-as no separador Sets. Se já tens uma cópia da outra app, importa-a.|Scan your cards with the camera or tick them in the Sets tab. If you already have a backup from the other app, import it.|Escanea las cartas con la cámara o márcalas en la pestaña Sets. Si ya tienes una copia de la otra app, impórtala.|Scanne tes cartes avec l'appareil photo ou coche-les dans l'onglet Sets. Si tu as déjà une copie de l'autre app, importe-la.
+Digitalizar carta|Scan card|Escanear carta|Scanner une carte
+Importar cópia|Import backup|Importar copia|Importer une copie
+Importar cópia {a}|Import backup {a}|Importar copia {a}|Importer une copie {a}
+Não foi possível carregar a lista de sets.|The list of sets couldn't be loaded.|No se ha podido cargar la lista de sets.|Impossible de charger la liste des sets.
+A carregar o catálogo…|Loading the catalogue…|Cargando el catálogo…|Chargement du catalogue…
+Nenhum set encontrado.|No sets found.|No se ha encontrado ningún set.|Aucun set trouvé.
+sem total|no total|sin total|sans total
+Procurar set, era ou código|Search set, era or code|Buscar set, era o código|Chercher set, ère ou code
+Eras & Sets|Eras & Sets|Eras y Sets|Ères et Sets
+{n} eras|{n} eras|{n} eras|{n} ères
+{n} repetida|{n} duplicate|{n} repetida|{n} double
+{n} repetidas|{n} duplicates|{n} repetidas|{n} doubles
+Sem valor|No value|Sin valor|Sans valeur
+Completa, tenho {n}|Complete, I have {n}|Completa, tengo {n}|Complète, j'en ai {n}
+Tenho {n} de {m}. Adicionar {a}|I have {n} of {m}. Add {a}|Tengo {n} de {m}. Añadir {a}|J'ai {n} sur {m}. Ajouter {a}
+Marcar como tenho|Mark as owned|Marcar como la tengo|Marquer comme possédée
+Carta {a} (tenho {n} de {m} versões)|Card {a} (I have {n} of {m} versions)|Carta {a} (tengo {n} de {m} versiones)|Carte {a} (j'ai {n} versions sur {m})
+Carta {a} (tenho)|Card {a} (owned)|Carta {a} (la tengo)|Carte {a} (possédée)
+Carta {a} (falta)|Card {a} (missing)|Carta {a} (falta)|Carte {a} (manquante)
+Carta {a}|Card {a}|Carta {a}|Carte {a}
+Carta · {a}|Card · {a}|Carta · {a}|Carte · {a}
+Não te falta nenhuma carta. 🎉|You're not missing any cards. 🎉|No te falta ninguna carta. 🎉|Il ne te manque aucune carte. 🎉
+Nada para mostrar aqui.|Nothing to show here.|Nada que mostrar aquí.|Rien à afficher ici.
+Secretas e especiais|Secret and special|Secretas y especiales|Secrètes et spéciales
+Cartas fora do total|Cards outside the total|Cartas fuera del total|Cartes hors total
+Voltar|Back|Volver|Retour
+A carregar…|Loading…|Cargando…|Chargement…
+Todas|All|Todas|Toutes
+Todos|All|Todos|Tous
+Tenho|Owned|Tengo|J'ai
+tenho|owned|tengo|j'ai
+Faltam|Missing|Faltan|Manquent
+Falta|Missing|Falta|Manque
+falta|missing|falta|manque
+Faltam {n}|{n} missing|Faltan {n}|Il en manque {n}
+Falta 1|1 missing|Falta 1|Il en manque 1
+Completo|Complete|Completo|Complet
+Completo 🎉|Complete 🎉|Completo 🎉|Complet 🎉
+Tirar dos favoritos|Remove from favourites|Quitar de favoritos|Retirer des favoris
+Marcar como favorito|Mark as favourite|Marcar como favorito|Ajouter aux favoris
+Editar set|Edit set|Editar set|Modifier le set
+Estatísticas|Statistics|Estadísticas|Statistiques
+Ver em lista|View as list|Ver en lista|Voir en liste
+Ver em grelha|View as grid|Ver en cuadrícula|Voir en grille
+Copiar lista das que faltam|Copy list of missing cards|Copiar lista de las que faltan|Copier la liste des manquantes
+Procurar nome ou número|Search name or number|Buscar nombre o número|Chercher nom ou numéro
+Cartas do set, com versões|Cards in the set, with versions|Cartas del set, con versiones|Cartes du set, avec versions
+Como contam as cartas|How cards are counted|Cómo se cuentan las cartas|Comment les cartes sont comptées
+Cada versão conta como uma carta. Por exemplo, a Normal e a Reverse da mesma carta são duas.|Each version counts as one card. For example, the Normal and the Reverse of the same card are two.|Cada versión cuenta como una carta. Por ejemplo, la Normal y la Reverse de la misma carta son dos.|Chaque version compte comme une carte. Par exemple, la Normal et la Reverse d'une même carte font deux.
+Números com pelo menos uma versão|Numbers with at least one version|Números con al menos una versión|Numéros avec au moins une version
+Extras fora do total|Extras outside the total|Extras fuera del total|Extras hors total
+Cópias no total|Copies in total|Copias en total|Exemplaires au total
+Gasto|Spent|Gastado|Dépensé
+Números com valor|Numbers with a value|Números con valor|Numéros avec une valeur
+Primeira aquisição|First acquisition|Primera adquisición|Première acquisition
+Última aquisição|Last acquisition|Última adquisición|Dernière acquisition
+Sem raridade|No rarity|Sin rareza|Sans rareté
+Por versão|By version|Por versión|Par version
+Por raridade|By rarity|Por rareza|Par rareté
+{n} cópia|{n} copy|{n} copia|{n} exemplaire
+{n} cópias|{n} copies|{n} copias|{n} exemplaires
+cópia|copy|copia|exemplaire
+cópias|copies|copias|exemplaires
+Como obtive|How I got it|Cómo la conseguí|Comment je l'ai eue
+Ainda não registaste cartas deste set.|You haven't registered any cards from this set yet.|Aún no has registrado cartas de este set.|Tu n'as pas encore enregistré de cartes de ce set.
+Ainda sem repetidas|No duplicates yet|Aún sin repetidas|Pas encore de doubles
+Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.|When you have two copies of the same version of a card, it shows up here, great for trading. Normal and Reverse count as different cards.|Cuando tengas dos copias de la misma versión de una carta, aparecerá aquí, ideal para intercambiar. Normal y Reverse cuentan como cartas diferentes.|Quand tu as deux exemplaires de la même version d'une carte, elle apparaît ici, idéal pour les échanges. Normal et Reverse comptent comme des cartes différentes.
+Trocar com alguém|Trade with someone|Intercambiar con alguien|Échanger avec quelqu'un
+{n} carta a mais para trocar|{n} spare card to trade|{n} carta de más para intercambiar|{n} carte en trop à échanger
+{n} cartas a mais para trocar|{n} spare cards to trade|{n} cartas de más para intercambiar|{n} cartes en trop à échanger
+Copiar lista|Copy list|Copiar lista|Copier la liste
+Histórico|History|Historial|Historique
+Ainda sem registos|No entries yet|Aún sin registros|Pas encore d'entrées
+Cada carta que registares fica aqui com a data e a forma como a obtiveste.|Every card you register shows up here with the date and how you got it.|Cada carta que registres queda aquí con la fecha y la forma en que la conseguiste.|Chaque carte enregistrée apparaît ici avec la date et la façon dont tu l'as obtenue.
+{a} gastos|{a} spent|{a} gastados|{a} dépensés
+Sem registos com este método.|No entries with this method.|Sin registros con este método.|Aucune entrée avec cette méthode.
+{n} registos|{n} entries|{n} registros|{n} entrées
+Definições|Settings|Ajustes|Réglages
+Conquistas|Achievements|Logros|Succès
+Valor das cartas|Card values|Valor de las cartas|Valeur des cartes
+Atualiza sozinho na primeira vez que abres a app em cada dia.|Updates by itself the first time you open the app each day.|Se actualiza solo la primera vez que abres la app cada día.|Se met à jour tout seul la première fois que tu ouvres l'app chaque jour.
+O Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.|The Top 10 shows the price of one copy of each version. Duplicates aren't added up and cards without a price aren't included.|El Top 10 muestra el precio de una copia de cada versión. Las repetidas no suman y las cartas sin precio no entran.|Le Top 10 montre le prix d'un exemplaire de chaque version. Les doubles ne s'additionnent pas et les cartes sans prix ne comptent pas.
+Todas as aquisições, da mais recente para a mais antiga.|All acquisitions, from newest to oldest.|Todas las adquisiciones, de la más reciente a la más antigua.|Toutes les acquisitions, de la plus récente à la plus ancienne.
+Coleções|Collections|Colecciones|Collections
+Podes ter várias coleções, cada uma com as suas cartas.|You can have several collections, each with its own cards.|Puedes tener varias colecciones, cada una con sus cartas.|Tu peux avoir plusieurs collections, chacune avec ses cartes.
+Exportar|Export|Exportar|Exporter
+Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.|Backup (JSON): saves everything, including your photos, so you can restore it later.|Copia (JSON): guarda todo, incluidas tus fotos, para poder restaurarlo más tarde.|Copie (JSON) : enregistre tout, y compris tes photos, pour pouvoir restaurer plus tard.
+Folha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.|Sheet (CSV): opens your acquisitions in a spreadsheet. Photos aren't included.|Hoja (CSV): abre las adquisiciones en una hoja de cálculo. No incluye las fotos.|Feuille (CSV) : ouvre les acquisitions dans un tableur. Sans les photos.
+Importar|Import|Importar|Importer
+Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.|Restores a backup exported earlier, from this app or the version in Claude. It's added to your current data.|Restaura una copia exportada antes, de esta app o de la versión en Claude. Se añade a los datos actuales.|Restaure une copie exportée auparavant, de cette app ou de la version dans Claude. S'ajoute aux données actuelles.
+Onde ficam os dados|Where your data lives|Dónde están los datos|Où sont les données
+Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas.|Only in this browser, on this device. The photos you scan are read on the device itself and aren't sent anywhere.|Solo en este navegador, en este dispositivo. Las fotos que escaneas se leen en el propio dispositivo y no se envían.|Seulement dans ce navigateur, sur cet appareil. Les photos que tu scannes sont lues sur l'appareil et ne sont pas envoyées.
+Ninguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador.|Nobody else sees your data, except the trade list you choose to share, but it also doesn't move to another phone or computer by itself.|Nadie más ve los datos, salvo la lista de intercambios que decidas compartir, pero tampoco pasan solos a otro móvil u ordenador.|Personne d'autre ne voit tes données, sauf la liste d'échanges que tu décides de partager, mais elles ne passent pas non plus toutes seules sur un autre téléphone ou ordinateur.
+Exporta uma cópia de vez em quando: leva as cartas e as fotos.|Export a backup now and then: it includes your cards and photos.|Exporta una copia de vez en cuando: incluye las cartas y las fotos.|Exporte une copie de temps en temps : elle contient les cartes et les photos.
+Fontes|Sources|Fuentes|Sources
+{n} sets e {m} cartas.|{n} sets and {m} cards.|{n} sets y {m} cartas.|{n} sets et {m} cartes.
+Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.|Catalogue from the Pokémon TCG project (pokemontcg.io). Cardmarket and TCGplayer prices via TCGdex. Images from TCGdex and Pokémon TCG.|Catálogo del proyecto Pokémon TCG (pokemontcg.io). Precios de Cardmarket y TCGplayer a través de TCGdex. Imágenes de TCGdex y Pokémon TCG.|Catalogue du projet Pokémon TCG (pokemontcg.io). Prix de Cardmarket et TCGplayer via TCGdex. Images de TCGdex et Pokémon TCG.
+App pessoal, sem ligação à Nintendo nem à The Pokémon Company.|Personal app, not affiliated with Nintendo or The Pokémon Company.|App personal, sin relación con Nintendo ni con The Pokémon Company.|App personnelle, sans lien avec Nintendo ni The Pokémon Company.
+Atualizar agora|Update now|Actualizar ahora|Mettre à jour maintenant
+Ver histórico|View history|Ver historial|Voir l'historique
+Em uso:|In use:|En uso:|Utilisée :
+Em uso: {a}|In use: {a}|En uso: {a}|Utilisée : {a}
+Gerir coleções|Manage collections|Gestionar colecciones|Gérer les collections
+Cópia (JSON)|Backup (JSON)|Copia (JSON)|Copie (JSON)
+Folha (CSV)|Sheet (CSV)|Hoja (CSV)|Feuille (CSV)
+Só neste aparelho. Exporta uma cópia de vez em quando.|Only on this device. Export a backup now and then.|Solo en este dispositivo. Exporta una copia de vez en cuando.|Seulement sur cet appareil. Exporte une copie de temps en temps.
+Versão {a}|Version {a}|Versión {a}|Version {a}
+Apagar todos os dados|Delete all data|Borrar todos los datos|Supprimer toutes les données
+Mais informação: {a}|More information: {a}|Más información: {a}|Plus d'informations : {a}
+Percebi|Got it|Entendido|Compris
+Desfazer|Undo|Deshacer|Annuler
+Editar set personalizado|Edit custom set|Editar set personalizado|Modifier le set personnalisé
+Novo set personalizado|New custom set|Nuevo set personalizado|Nouveau set personnalisé
+Os sets oficiais já existem na lista «Sets». Usa isto só para coleções que lá não estão.|Official sets are already in the “Sets” list. Use this only for collections that aren't there.|Los sets oficiales ya están en la lista «Sets». Usa esto solo para colecciones que no estén ahí.|Les sets officiels sont déjà dans la liste « Sets ». Utilise ceci seulement pour les collections qui n'y sont pas.
+Se não souberes o total, deixa em branco.|If you don't know the total, leave it blank.|Si no sabes el total, déjalo en blanco.|Si tu ne connais pas le total, laisse vide.
+Apagar este set|Delete this set|Borrar este set|Supprimer ce set
+ex.: Coleção de promos|e.g. Promo collection|ej.: Colección de promos|ex. : Collection de promos
+ex.: 165|e.g. 165|ej.: 165|ex. : 165
+Nome do set|Set name|Nombre del set|Nom du set
+Total de cartas do set|Total cards in the set|Total de cartas del set|Nombre total de cartes du set
+Dá um nome ao set|Give the set a name|Ponle un nombre al set|Donne un nom au set
+Apagar "{a}"?|Delete "{a}"?|¿Borrar "{a}"?|Supprimer « {a} » ?
+Apaga também todas as cartas registadas neste set. Não dá para desfazer.|This also deletes every card registered in this set. It can't be undone.|También borra todas las cartas registradas en este set. No se puede deshacer.|Supprime aussi toutes les cartes enregistrées dans ce set. C'est irréversible.
+Apagar|Delete|Borrar|Supprimer
+Set apagado|Set deleted|Set borrado|Set supprimé
+Escolhe o set…|Choose the set…|Elige el set…|Choisis le set…
+Data de aquisição|Acquisition date|Fecha de adquisición|Date d'acquisition
+Versão|Version|Versión|Version
+Estado|Condition|Estado|État
+Como adquiri|How I got it|Cómo la conseguí|Comment je l'ai eue
+Quanto me custou (€)|What it cost me (€)|Cuánto me costó (€)|Combien elle m'a coûté (€)
+Notas|Notes|Notas|Notes
+Não consegui abrir essa foto|I couldn't open that photo|No he podido abrir esa foto|Impossible d'ouvrir cette photo
+Não consegui abrir essa foto.|I couldn't open that photo.|No he podido abrir esa foto.|Impossible d'ouvrir cette photo.
+Preço inválido|Invalid price|Precio no válido|Prix invalide
+Procurar set…|Search set…|Buscar set…|Chercher un set…
+ex.: Pikachu|e.g. Pikachu|ej.: Pikachu|ex. : Pikachu
+Registar carta|Register card|Registrar carta|Enregistrer une carte
+Nº da carta|Card no.|N.º de la carta|N° de la carte
+Nome da carta (opcional)|Card name (optional)|Nombre de la carta (opcional)|Nom de la carte (facultatif)
+Guardar e outra|Save and add another|Guardar y otra|Enregistrer et une autre
+Este número não está na lista do set.|This number isn't in the set list.|Este número no está en la lista del set.|Ce numéro n'est pas dans la liste du set.
+Fora do total do set.|Outside the set total.|Fuera del total del set.|Hors du total du set.
+Já tens: {a}|You already have: {a}|Ya tienes: {a}|Tu as déjà : {a}
+Escolhe o set e o número.|Choose the set and the number.|Elige el set y el número.|Choisis le set et le numéro.
+Não consegui ver o preço agora.|I couldn't check the price right now.|No he podido ver el precio ahora.|Impossible de voir le prix pour l'instant.
+Escolhe um set|Choose a set|Elige un set|Choisis un set
+Escolhe um set.|Choose a set.|Elige un set.|Choisis un set.
+Indica o número da carta|Enter the card number|Indica el número de la carta|Indique le numéro de la carte
+Não consegui guardar a foto. A carta não foi registada.|I couldn't save the photo. The card wasn't registered.|No he podido guardar la foto. La carta no se ha registrado.|Impossible d'enregistrer la photo. La carte n'a pas été enregistrée.
+Carta registada|Card registered|Carta registrada|Carte enregistrée
+Guardada: {a}|Saved: {a}|Guardada: {a}|Enregistrée : {a}
+Foto da carta|Card photo|Foto de la carta|Photo de la carte
+Apagar foto|Delete photo|Borrar foto|Supprimer la photo
+Foto sem cópia|Photo without a copy|Foto sin copia|Photo sans exemplaire
+Fotos sem cópia|Photos without a copy|Fotos sin copia|Photos sans exemplaire
+{n}.ª cópia|Copy {n}|{n}.ª copia|Exemplaire {n}
+Cópia desta foto|Copy for this photo|Copia de esta foto|Exemplaire de cette photo
+Escolher cópia…|Choose copy…|Elegir copia…|Choisir l'exemplaire…
+Escolhe a que cópia pertence cada foto.|Choose which copy each photo belongs to.|Elige a qué copia pertenece cada foto.|Choisis à quel exemplaire appartient chaque photo.
+Foto guardada na cópia|Photo saved to the copy|Foto guardada en la copia|Photo enregistrée dans l'exemplaire
+Retirar a foto|Remove the photo|Quitar la foto|Retirer la photo
+Foto desta cópia|Photo of this copy|Foto de esta copia|Photo de cet exemplaire
+Foto|Photo|Foto|Photo
+Sem foto|No photo|Sin foto|Sans photo
+Trocar foto|Change photo|Cambiar foto|Changer la photo
+Esta cópia tem outra foto antiga.|This copy has another old photo.|Esta copia tiene otra foto antigua.|Cet exemplaire a une autre ancienne photo.
+Esta cópia tem mais {n} fotos antigas.|This copy has {n} more old photos.|Esta copia tiene {n} fotos antiguas más.|Cet exemplaire a {n} autres anciennes photos.
+Toca numa para a usares como imagem.|Tap one to use it as the image.|Toca una para usarla como imagen.|Touches-en une pour l'utiliser comme image.
+Usar esta foto|Use this photo|Usar esta foto|Utiliser cette photo
+Outra foto|Another photo|Otra foto|Autre photo
+Apagar esta foto|Delete this photo|Borrar esta foto|Supprimer cette photo
+Apagar esta foto?|Delete this photo?|¿Borrar esta foto?|Supprimer cette photo ?
+A foto é apagada deste aparelho. Não se pode desfazer.|The photo will be deleted from this device. This can't be undone.|La foto se borra de este dispositivo. No se puede deshacer.|La photo sera supprimée de cet appareil. C'est irréversible.
+Remover|Remove|Quitar|Retirer
+Menos|Fewer|Menos|Moins
+Digitaliza uma carta de cada vez ou escolhe várias da lista.|Scan one card at a time or choose several from the list.|Escanea una carta cada vez o elige varias de la lista.|Scanne une carte à la fois ou choisis-en plusieurs dans la liste.
+Adicionar|Add|Añadir|Ajouter
+cerca de {a} por carta|about {a} per card|unos {a} por carta|environ {a} par carte
+Total {a}|Total {a}|Total {a}|Total {a}
+Digitalizar|Scan|Escanear|Scanner
+Escolher da lista|Choose from the list|Elegir de la lista|Choisir dans la liste
+Data|Date|Fecha|Date
+Preço (€)|Price (€)|Precio (€)|Prix (€)
+Total do bloco|Batch total|Total del bloque|Total du lot
+Por carta|Per card|Por carta|Par carte
+Registar só uma carta, com mais detalhes|Register just one card, with more details|Registrar solo una carta, con más detalles|Enregistrer une seule carte, avec plus de détails
+Adiciona pelo menos uma carta|Add at least one card|Añade al menos una carta|Ajoute au moins une carte
+Adicionar {n} carta|Add {n} card|Añadir {n} carta|Ajouter {n} carte
+Adicionar {n} cartas|Add {n} cards|Añadir {n} cartas|Ajouter {n} cartes
+{n} carta adicionada|{n} card added|{n} carta añadida|{n} carte ajoutée
+{n} cartas adicionadas|{n} cards added|{n} cartas añadidas|{n} cartes ajoutées
+Concluir|Done|Listo|Terminer
+Concluir ({n})|Done ({n})|Listo ({n})|Terminer ({n})
+Concluir ({n} no bloco)|Done ({n} in batch)|Listo ({n} en el bloque)|Terminer ({n} dans le lot)
+Sem resultados.|No results.|Sin resultados.|Aucun résultat.
+Filtrar por nome ou número|Filter by name or number|Filtrar por nombre o número|Filtrer par nom ou numéro
+Escolher cartas|Choose cards|Elegir cartas|Choisir des cartes
+Toca nas cartas para as juntar ao bloco. Toca de novo para as tirar.|Tap cards to add them to the batch. Tap again to remove them.|Toca las cartas para añadirlas al bloque. Toca otra vez para quitarlas.|Touche les cartes pour les ajouter au lot. Touche à nouveau pour les retirer.
+Retirar uma {a}|Remove one {a}|Quitar una {a}|Retirer une {a}
+Adicionar uma {a}|Add one {a}|Añadir una {a}|Ajouter une {a}
+As tuas cópias|Your copies|Tus copias|Tes exemplaires
+Retirar a última cópia?|Remove the last copy?|¿Quitar la última copia?|Retirer le dernier exemplaire ?
+{a} sai da coleção, com as fotos que guardaste.|{a} leaves your collection, along with the photos you saved.|{a} sale de la colección, con las fotos que guardaste.|{a} sort de la collection, avec les photos que tu as enregistrées.
+{a} sai da coleção.|{a} leaves your collection.|{a} sale de la colección.|{a} sort de la collection.
+Retirar|Remove|Quitar|Retirer
+Carta removida|Card removed|Carta quitada|Carte retirée
+Retirar esta cópia?|Remove this copy?|¿Quitar esta copia?|Retirer cet exemplaire ?
+{a} tem foto guardada. A foto também é apagada.|{a} has a saved photo. The photo will be deleted too.|{a} tiene una foto guardada. La foto también se borra.|{a} a une photo enregistrée. La photo sera aussi supprimée.
+{a} retirada|{a} removed|{a} quitada|{a} retirée
+{a} registada|{a} registered|{a} registrada|{a} enregistrée
+A carta foi adicionada, mas não consegui guardar a foto.|The card was added, but I couldn't save the photo.|La carta se ha añadido, pero no he podido guardar la foto.|La carte a été ajoutée, mais impossible d'enregistrer la photo.
+Imagem da carta {a}|Image of card {a}|Imagen de la carta {a}|Image de la carte {a}
+Ainda não tens esta carta. Toca no + da versão que tiveres.|You don't have this card yet. Tap + on the version you have.|Aún no tienes esta carta. Toca el + de la versión que tengas.|Tu n'as pas encore cette carte. Touche le + de la version que tu as.
+Apagar cópia|Delete copy|Borrar copia|Supprimer l'exemplaire
+Voltar à carta|Back to the card|Volver a la carta|Retour à la carte
+Editar|Edit|Editar|Modifier
+Não consegui guardar a foto. Nada foi alterado.|I couldn't save the photo. Nothing was changed.|No he podido guardar la foto. No se ha cambiado nada.|Impossible d'enregistrer la photo. Rien n'a été modifié.
+Registo guardado|Entry saved|Registro guardado|Entrée enregistrée
+Número|Number|Número|Numéro
+Nome|Name|Nombre|Nom
+Método|Method|Método|Méthode
+Preço|Price|Precio|Prix
+Onde / com quem|Where / with whom|Dónde / con quién|Où / avec qui
+Valor de mercado|Market value|Valor de mercado|Valeur de marché
+Moeda|Currency|Moneda|Devise
+A preparar a cópia…|Preparing the backup…|Preparando la copia…|Préparation de la copie…
+A preparar a cópia… {n} de {m} foto|Preparing the backup… {n} of {m} photo|Preparando la copia… {n} de {m} foto|Préparation de la copie… {n} photo sur {m}
+A preparar a cópia… {n} de {m} fotos|Preparing the backup… {n} of {m} photos|Preparando la copia… {n} de {m} fotos|Préparation de la copie… {n} photos sur {m}
+Cópia guardada: {a} e {b} ({c})|Backup saved: {a} and {b} ({c})|Copia guardada: {a} y {b} ({c})|Copie enregistrée : {a} et {b} ({c})
+Cópia guardada: {a} ({c})|Backup saved: {a} ({c})|Copia guardada: {a} ({c})|Copie enregistrée : {a} ({c})
+{n} foto|{n} photo|{n} foto|{n} photo
+{n} fotos|{n} photos|{n} fotos|{n} photos
+{n} foto(s) não foram encontradas.|{n} photo(s) weren't found.|No se han encontrado {n} foto(s).|{n} photo(s) introuvable(s).
+Ficheiro guardado nas transferências|File saved to your downloads|Archivo guardado en las descargas|Fichier enregistré dans les téléchargements
+Escolhe o ficheiro JSON exportado ou cola o texto da cópia.|Choose the exported JSON file or paste the backup text.|Elige el archivo JSON exportado o pega el texto de la copia.|Choisis le fichier JSON exporté ou colle le texte de la copie.
+As cartas juntam-se às atuais. Se a mesma carta existir nas duas, fica a da cópia. As fotos juntam-se às que já tens.|The cards are added to your current ones. If the same card is in both, the one from the backup is kept. Photos are added to the ones you have.|Las cartas se añaden a las actuales. Si la misma carta está en las dos, se queda la de la copia. Las fotos se añaden a las que ya tienes.|Les cartes s'ajoutent aux actuelles. Si une carte est dans les deux, celle de la copie est gardée. Les photos s'ajoutent à celles que tu as.
+Ou cola aqui o texto da cópia|Or paste the backup text here|O pega aquí el texto de la copia|Ou colle ici le texte de la copie
+Ficheiro|File|Archivo|Fichier
+A importar…|Importing…|Importando…|Importation…
+A importar… {a}|Importing… {a}|Importando… {a}|Importation… {a}
+Texto inválido. Usa uma cópia exportada da app.|Invalid text. Use a backup exported from the app.|Texto no válido. Usa una copia exportada de la app.|Texte invalide. Utilise une copie exportée de l'app.
+Mudaste de coleção a meio. Importa de novo.|You switched collection midway. Import again.|Has cambiado de colección a mitad. Importa de nuevo.|Tu as changé de collection en cours de route. Importe à nouveau.
+{a} e {b} importadas|{a} and {b} imported|{a} y {b} importadas|{a} et {b} importées
+{n} carta importadas|{n} card imported|{n} carta importada|{n} carte importée
+{n} cartas importadas|{n} cards imported|{n} cartas importadas|{n} cartes importées
+{n} foto(s) falharam: pode faltar espaço.|{n} photo(s) failed: you may be out of space.|{n} foto(s) han fallado: puede faltar espacio.|{n} photo(s) ont échoué : il manque peut-être de l'espace.
+Não foi possível copiar|Couldn't copy|No se ha podido copiar|Impossible de copier
+Removido dos favoritos|Removed from favourites|Quitado de favoritos|Retiré des favoris
+Adicionado aos favoritos|Added to favourites|Añadido a favoritos|Ajouté aux favoris
+Já estou a atualizar|Already updating|Ya estoy actualizando|Mise à jour déjà en cours
+Apagar este registo?|Delete this entry?|¿Borrar este registro?|Supprimer cette entrée ?
+Remove esta cópia da coleção e apaga as fotos dela.|Removes this copy from the collection and deletes its photos.|Quita esta copia de la colección y borra sus fotos.|Retire cet exemplaire de la collection et supprime ses photos.
+Remove esta cópia da coleção.|Removes this copy from the collection.|Quita esta copia de la colección.|Retire cet exemplaire de la collection.
+Faltam-me ({n}): {a}|I'm missing ({n}): {a}|Me faltan ({n}): {a}|Il me manque ({n}) : {a}
+Lista copiada|List copied|Lista copiada|Liste copiée
+Repetidas:|Duplicates:|Repetidas:|Doubles :
+Não consegui criar a cópia. Tenta de novo.|I couldn't create the backup. Try again.|No he podido crear la copia. Inténtalo de nuevo.|Impossible de créer la copie. Réessaie.
+Nova coleção|New collection|Nueva colección|Nouvelle collection
+Renomear coleção|Rename collection|Renombrar colección|Renommer la collection
+Apagar esta coleção?|Delete this collection?|¿Borrar esta colección?|Supprimer cette collection ?
+Apaga «{a}» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.|Deletes “{a}” and all its cards. Your other collections aren't affected. This can't be undone.|Borra «{a}» y todas sus cartas. Las demás colecciones no se ven afectadas. No se puede deshacer.|Supprime « {a} » et toutes ses cartes. Les autres collections ne sont pas touchées. C'est irréversible.
+Apagar coleção|Delete collection|Borrar colección|Supprimer la collection
+Apagar tudo?|Delete everything?|¿Borrar todo?|Tout supprimer ?
+Remove todos os sets e cartas desta coleção. Exporta primeiro se quiseres guardar uma cópia.|Removes every set and card in this collection. Export first if you want to keep a backup.|Quita todos los sets y cartas de esta colección. Exporta primero si quieres guardar una copia.|Retire tous les sets et cartes de cette collection. Exporte d'abord si tu veux garder une copie.
+Apagar tudo|Delete everything|Borrar todo|Tout supprimer
+Tudo apagado|Everything deleted|Todo borrado|Tout est supprimé
+O catálogo ainda está a carregar. Tenta daqui a pouco.|The catalogue is still loading. Try again in a moment.|El catálogo aún se está cargando. Inténtalo en un momento.|Le catalogue est encore en chargement. Réessaie dans un instant.
+Digitalizar cartas|Scan cards|Escanear cartas|Scanner des cartes
+A carta que digitalizaste não fica guardada.|The card you scanned won't be saved.|La carta que has escaneado no se guardará.|La carte scannée ne sera pas enregistrée.
+As {n} cartas que digitalizaste não ficam guardadas.|The {n} cards you scanned won't be saved.|Las {n} cartas que has escaneado no se guardarán.|Les {n} cartes scannées ne seront pas enregistrées.
+Sair sem adicionar?|Leave without adding?|¿Salir sin añadir?|Quitter sans ajouter ?
+Sair|Exit|Salir|Quitter
+Voltar à lista|Back to the list|Volver a la lista|Retour à la liste
+Tirar foto|Take photo|Hacer foto|Prendre une photo
+A abrir a câmara…|Opening the camera…|Abriendo la cámara…|Ouverture de l'appareil photo…
+Galeria|Gallery|Galería|Galerie
+Encaixa a carta na moldura e tira a foto. Podes tirar várias seguidas.|Fit the card in the frame and take the photo. You can take several in a row.|Encaja la carta en el marco y haz la foto. Puedes hacer varias seguidas.|Place la carte dans le cadre et prends la photo. Tu peux en prendre plusieurs de suite.
+A câmara está bloqueada. Permite-a nas definições do navegador para este site, ou usa a Galeria.|The camera is blocked. Allow it for this site in your browser settings, or use the Gallery.|La cámara está bloqueada. Permítela para este sitio en los ajustes del navegador, o usa la Galería.|L'appareil photo est bloqué. Autorise-le pour ce site dans les réglages du navigateur, ou utilise la Galerie.
+Não consegui abrir a câmara. Usa o botão Galeria.|I couldn't open the camera. Use the Gallery button.|No he podido abrir la cámara. Usa el botón Galería.|Impossible d'ouvrir l'appareil photo. Utilise le bouton Galerie.
+A ler a carta…|Reading the card…|Leyendo la carta…|Lecture de la carte…
+A ler 1 carta…|Reading 1 card…|Leyendo 1 carta…|Lecture d'1 carte…
+A ler {n} cartas…|Reading {n} cards…|Leyendo {n} cartas…|Lecture de {n} cartes…
+⚠️ {a}: pode ser falsa. Vê porquê no fim.|⚠️ {a}: it may be fake. See why at the end.|⚠️ {a}: puede ser falsa. Mira por qué al final.|⚠️ {a} : elle est peut-être fausse. Vois pourquoi à la fin.
+{a} (confirma no fim)|{a} (confirm at the end)|{a} (confirma al final)|{a} (confirme à la fin)
+Não reconheci esta. Escolhes no fim.|I didn't recognise this one. You'll choose it at the end.|No he reconocido esta. La eliges al final.|Je n'ai pas reconnu celle-ci. Tu la choisiras à la fin.
+A leitura falhou. Podes repetir no fim.|The scan failed. You can retry at the end.|La lectura ha fallado. Puedes repetir al final.|La lecture a échoué. Tu pourras réessayer à la fin.
+Comum|Common|Común|Commune
+Incomum|Uncommon|Poco común|Peu commune
+Rara|Rare|Rara|Rare
+Rara Holo|Rare Holo|Rara Holo|Rare Holo
+Rara dupla|Double Rare|Rara doble|Double rare
+Ultra rara|Ultra Rare|Ultra rara|Ultra rare
+Ilustração rara|Illustration Rare|Ilustración rara|Illustration rare
+Ilustração especial rara|Special Illustration Rare|Ilustración especial rara|Illustration spéciale rare
+Hiper rara|Hyper Rare|Híper rara|Hyper rare
+Mega hiper rara|Mega Hyper Rare|Mega híper rara|Méga hyper rare
+Rara secreta|Secret Rare|Rara secreta|Rare secrète
+Não indicada|Not shown|No indicada|Non indiquée
+Rever as cartas|Review the cards|Revisar las cartas|Vérifier les cartes
+Escolhe a versão de cada carta. Só entram na coleção quando tocares em Adicionar.|Choose the version of each card. They only join your collection when you tap Add.|Elige la versión de cada carta. Solo entran en la colección cuando toques Añadir.|Choisis la version de chaque carte. Elles n'entrent dans la collection que quand tu touches Ajouter.
+Digitalizar mais|Scan more|Escanear más|En scanner d'autres
+Para todas|For all|Para todas|Pour toutes
+Preço (€, opcional)|Price (€, optional)|Precio (€, opcional)|Prix (€, facultatif)
+Total de todas|Total for all|Total de todas|Total de toutes
+Como confirmar à mão|How to check by hand|Cómo comprobarlo a mano|Comment vérifier à la main
+Compara-a com uma carta verdadeira da mesma época: cores, letras, espessura e o azul do verso.|Compare it with a real card from the same period: colours, lettering, thickness and the blue on the back.|Compárala con una carta auténtica de la misma época: colores, letras, grosor y el azul del reverso.|Compare-la avec une vraie carte de la même époque : couleurs, lettres, épaisseur et bleu du dos.
+Encosta uma luz forte por trás. Uma carta falsa costuma deixar passar muito mais luz.|Hold a strong light behind it. A fake card usually lets much more light through.|Pon una luz fuerte por detrás. Una carta falsa suele dejar pasar mucha más luz.|Place une lumière forte derrière. Une fausse carte laisse souvent passer bien plus de lumière.
+Procura erros de escrita, acentos em falta no «Pokémon» e símbolos esborratados.|Look for spelling mistakes, a missing accent in “Pokémon” and smudged symbols.|Busca errores de escritura, acentos que falten en «Pokémon» y símbolos borrosos.|Cherche des fautes, un accent manquant dans « Pokémon » et des symboles baveux.
+Nas ultra raras recentes, sente a textura. As falsas costumam ser lisas.|On recent ultra rares, feel the texture. Fakes are usually smooth.|En las ultra raras recientes, siente la textura. Las falsas suelen ser lisas.|Sur les ultra rares récentes, sens la texture. Les fausses sont souvent lisses.
+Se for cara, pede a opinião de uma loja ou de um serviço de certificação.|If it's expensive, ask a shop or a grading service.|Si es cara, pide opinión a una tienda o a un servicio de certificación.|Si elle est chère, demande l'avis d'une boutique ou d'un service de certification.
+Pode ser falsa|It may be fake|Puede ser falsa|Peut-être fausse
+Confirma primeiro se a carta encontrada é a certa.|First check that the card found is the right one.|Comprueba primero si la carta encontrada es la correcta.|Vérifie d'abord que la carte trouvée est la bonne.
+Sem sinais de alerta na foto|No warning signs in the photo|Sin señales de alerta en la foto|Aucun signe d'alerte sur la photo
+O desenho corresponde ao oficial. Uma boa falsificação também passa aqui, por isso isto não garante que é verdadeira.|The artwork matches the official one. A good fake would pass this too, so it doesn't guarantee the card is real.|El dibujo coincide con el oficial. Una buena falsificación también pasa aquí, así que esto no garantiza que sea auténtica.|Le dessin correspond à l'officiel. Une bonne contrefaçon passe aussi ce test, donc cela ne garantit pas qu'elle est vraie.
+Ajusta o recorte para eu poder comparar.|Adjust the crop so I can compare.|Ajusta el recorte para que pueda comparar.|Ajuste le recadrage pour que je puisse comparer.
+Não consegui obter a imagem oficial para comparar.|I couldn't get the official image to compare.|No he podido obtener la imagen oficial para comparar.|Impossible d'obtenir l'image officielle pour comparer.
+A foto não chega para comparar com segurança.|The photo isn't good enough for a safe comparison.|La foto no basta para comparar con seguridad.|La photo ne suffit pas pour comparer de façon fiable.
+Não deu para verificar se é verdadeira|Couldn't check whether it's real|No se ha podido comprobar si es auténtica|Impossible de vérifier si elle est vraie
+Ajustar o recorte da foto|Adjust the photo crop|Ajustar el recorte de la foto|Ajuster le recadrage de la photo
+A tua foto|Your photo|Tu foto|Ta photo
+Tirar esta carta|Remove this card|Quitar esta carta|Retirer cette carte
+A ler…|Reading…|Leyendo…|Lecture…
+A confirmar…|Confirming…|Confirmando…|Confirmation…
+A ver melhor…|Taking a closer look…|Mirando mejor…|Examen plus précis…
+A leitura falhou|The scan failed|La lectura ha fallado|La lecture a échoué
+Verifica a ligação à internet. A leitura é descarregada na primeira vez.|Check your internet connection. The reader is downloaded the first time.|Comprueba la conexión a internet. El lector se descarga la primera vez.|Vérifie ta connexion internet. Le lecteur est téléchargé la première fois.
+Escolher à mão|Choose by hand|Elegir a mano|Choisir à la main
+Ajustar recorte|Adjust crop|Ajustar recorte|Ajuster le recadrage
+Também não encontrei os cantos.|I didn't find the corners either.|Tampoco he encontrado las esquinas.|Je n'ai pas trouvé les coins non plus.
+Não reconheci esta carta|I didn't recognise this card|No he reconocido esta carta|Je n'ai pas reconnu cette carte
+Escolhe-a à mão ou tira outra foto.|Choose it by hand or take another photo.|Elígela a mano o haz otra foto.|Choisis-la à la main ou prends une autre photo.
+Escolher a carta|Choose the card|Elegir la carta|Choisir la carte
+É esta carta?|Is this the card?|¿Es esta carta?|C'est cette carte ?
+Sim, é esta|Yes, this one|Sí, es esta|Oui, c'est elle
+Não encontrei os cantos, por isso a foto não foi endireitada.|I didn't find the corners, so the photo wasn't straightened.|No he encontrado las esquinas, así que la foto no se ha enderezado.|Je n'ai pas trouvé les coins, donc la photo n'a pas été redressée.
+Imagem oficial|Official image|Imagen oficial|Image officielle
+Não é esta|Not this one|No es esta|Ce n'est pas elle
+Rever 1 carta|Review 1 card|Revisar 1 carta|Vérifier 1 carte
+Rever {n} cartas|Review {n} cards|Revisar {n} cartas|Vérifier {n} cartes
+Pode ser uma destas. Toca na certa.|It may be one of these. Tap the right one.|Puede ser una de estas. Toca la correcta.|C'est peut-être l'une d'elles. Touche la bonne.
+Nome e número, ex.: Pikachu 25|Name and number, e.g. Pikachu 25|Nombre y número, ej.: Pikachu 25|Nom et numéro, ex. : Pikachu 25
+Qual é a carta?|Which card is it?|¿Qué carta es?|Quelle est cette carte ?
+Procurar à mão|Search by hand|Buscar a mano|Chercher à la main
+Foto original|Original photo|Foto original|Photo d'origine
+Arrasta cada ponto para um canto da carta. A app endireita-a e deixa 2 mm à volta.|Drag each point to a corner of the card. The app straightens it and leaves 2 mm around it.|Arrastra cada punto a una esquina de la carta. La app la endereza y deja 2 mm alrededor.|Fais glisser chaque point vers un coin de la carte. L'app la redresse et laisse 2 mm autour.
+Guardar recorte|Save crop|Guardar recorte|Enregistrer le recadrage
+Os quatro pontos têm de ficar nos cantos da carta|The four points must be on the corners of the card|Los cuatro puntos tienen que estar en las esquinas de la carta|Les quatre points doivent être sur les coins de la carte
+Falta confirmar 1 carta|1 card left to confirm|Falta confirmar 1 carta|Il reste 1 carte à confirmer
+Falta confirmar {n} cartas|{n} cards left to confirm|Falta confirmar {n} cartas|Il reste {n} cartes à confirmer
+A guardar…|Saving…|Guardando…|Enregistrement…
+O número é de {a}, mas o nome lido na carta é {b}.|The number belongs to {a}, but the name read on the card is {b}.|El número es de {a}, pero el nombre leído en la carta es {b}.|Le numéro est celui de {a}, mais le nom lu sur la carte est {b}.
+O nome lido é {a}, mas o número {b} é de {c}.|The name read is {a}, but number {b} belongs to {c}.|El nombre leído es {a}, pero el número {b} es de {c}.|Le nom lu est {a}, mais le numéro {b} est celui de {c}.
+O desenho não corresponde à imagem oficial desta carta.|The artwork doesn't match the official image of this card.|El dibujo no coincide con la imagen oficial de esta carta.|Le dessin ne correspond pas à l'image officielle de cette carte.
+tendência de preço|price trend|tendencia de precio|tendance du prix
+média de 30 dias|30-day average|media de 30 días|moyenne sur 30 jours
+média de 7 dias|7-day average|media de 7 días|moyenne sur 7 jours
+preço médio|average price|precio medio|prix moyen
+preço de mercado|market price|precio de mercado|prix du marché
+Sem espaço para guardar as mensagens|No space to save the messages|Sin espacio para guardar los mensajes|Plus d'espace pour enregistrer les messages
+Só me falta metade do 151. Troco em mão ou por correio.|I'm only missing half of 151. I trade in person or by post.|Solo me falta la mitad de 151. Cambio en mano o por correo.|Il ne me manque que la moitié de 151. J'échange en main propre ou par courrier.
+Coleciono tipo Planta e tudo o que brilhe.|I collect Grass types and anything shiny.|Colecciono tipo Planta y todo lo que brille.|Je collectionne le type Plante et tout ce qui brille.
+Regressei às cartas este ano. Procuro as antigas.|I came back to cards this year. Looking for old ones.|He vuelto a las cartas este año. Busco las antiguas.|Je suis revenu aux cartes cette année. Je cherche les anciennes.
+Mestra das ilustrações raras.|Master of illustration rares.|Maestra de las ilustraciones raras.|Reine des illustrations rares.
+Eu e a minha irmã partilhamos a coleção.|My sister and I share the collection.|Mi hermana y yo compartimos la colección.|Ma sœur et moi partageons la collection.
+Boa tarde a todos! Alguém tem repetidas do 151?|Good afternoon everyone! Does anyone have duplicates from 151?|¡Buenas tardes a todos! ¿Alguien tiene repetidas de 151?|Bonjour à tous ! Quelqu'un a des doubles de 151 ?
+Tenho algumas, vê o meu perfil 👀|I have some, check my profile 👀|Tengo algunas, mira mi perfil 👀|J'en ai quelques-unes, regarde mon profil 👀
+Hoje saiu-me uma ilustração rara do Ascended Heroes, nem acreditei|I pulled an illustration rare from Ascended Heroes today, I couldn't believe it|Hoy me ha salido una ilustración rara de Ascended Heroes, no me lo creía|J'ai eu une illustration rare d'Ascended Heroes aujourd'hui, je n'y croyais pas
+Que sorte! Eu só apanho energias 😂|Lucky you! I only get energies 😂|¡Qué suerte! A mí solo me salen energías 😂|Quelle chance ! Moi je n'ai que des énergies 😂
+Alguém vai a algum torneio nas férias?|Is anyone going to a tournament over the holidays?|¿Alguien va a algún torneo en vacaciones?|Quelqu'un va à un tournoi pendant les vacances ?
+Eu gostava! Levo o álbum das trocas|I'd love to! I'll bring my trade binder|¡Me gustaría! Llevo el álbum de cambios|J'aimerais bien ! J'apporte mon classeur d'échanges
+Boa! Vê as minhas repetidas, pode haver alguma que te falte.|Nice! Check my duplicates, there may be one you're missing.|¡Bien! Mira mis repetidas, puede que haya alguna que te falte.|Super ! Regarde mes doubles, il y en a peut-être une qui te manque.
+Também ando à procura dessa 😄|I'm looking for that one too 😄|Yo también busco esa 😄|Je cherche celle-là aussi 😄
+Olá! De que sets andas à procura?|Hi! Which sets are you looking for?|¡Hola! ¿Qué sets buscas?|Salut ! Quels sets cherches-tu ?
+Se quiseres trocar, adiciona-me como amigo.|If you want to trade, add me as a friend.|Si quieres cambiar, añádeme como amigo.|Si tu veux échanger, ajoute-moi en ami.
+Que fixe! Eu acabei de abrir duas saquetas e nada…|Cool! I just opened two packs and got nothing…|¡Qué guay! Yo acabo de abrir dos sobres y nada…|Trop bien ! Je viens d'ouvrir deux boosters et rien…
+Olá! Sim, ainda tenho. O que tens para trocar?|Hi! Yes, I still have it. What do you have to trade?|¡Hola! Sí, aún la tengo. ¿Qué tienes para cambiar?|Salut ! Oui, je l'ai encore. Qu'as-tu à échanger ?
+Boa, deixa-me ver as tuas repetidas.|Great, let me see your duplicates.|Bien, déjame ver tus repetidas.|Super, montre-moi tes doubles.
+Parece-me justo 👍|Sounds fair 👍|Me parece justo 👍|Ça me paraît juste 👍
+Combinado! Põe-na numa capa rija, por favor.|Deal! Put it in a toploader, please.|¡Hecho! Ponla en una funda rígida, por favor.|Marché conclu ! Mets-la dans une pochette rigide, s'il te plaît.
+Agora não consigo ver, mas respondo-te logo.|I can't look right now, but I'll reply later.|Ahora no puedo mirar, pero te respondo luego.|Je ne peux pas regarder maintenant, mais je te réponds plus tard.
+Os palavrões são trocados por asteriscos|Swear words are replaced with asterisks|Las palabrotas se cambian por asteriscos|Les gros mots sont remplacés par des astérisques
+Exemplo|Example|Ejemplo|Exemple
+Hoje|Today|Hoy|Aujourd'hui
+Ontem|Yesterday|Ayer|Hier
+Demonstração.|Demo.|Demostración.|Démonstration.
+As pessoas marcadas “Exemplo” são inventadas e as tuas mensagens não saem deste aparelho.|People marked “Example” are made up and your messages don't leave this device.|Las personas marcadas «Ejemplo» son inventadas y tus mensajes no salen de este dispositivo.|Les personnes marquées « Exemple » sont inventées et tes messages ne quittent pas cet appareil.
+Chat|Chat|Chat|Chat
+Amigos|Friends|Amigos|Amis
+Trocas|Trades|Cambios|Échanges
+Enviar|Send|Enviar|Envoyer
+Alguém|Someone|Alguien|Quelqu'un
+Ver perfil de {a}|View {a}'s profile|Ver perfil de {a}|Voir le profil de {a}
+{a}. Opções|{a}. Options|{a}. Opciones|{a}. Options
+Eu: {a}. Opções|Me: {a}. Options|Yo: {a}. Opciones|Moi : {a}. Options
+{a} está a escrever|{a} is typing|{a} está escribiendo|{a} est en train d'écrire
+Fala com outros colecionadores|Talk to other collectors|Habla con otros coleccionistas|Parle avec d'autres collectionneurs
+Cria uma conta para entrares no chat, adicionares amigos e combinares trocas.|Create an account to join the chat, add friends and arrange trades.|Crea una cuenta para entrar en el chat, añadir amigos y acordar cambios.|Crée un compte pour rejoindre le chat, ajouter des amis et organiser des échanges.
+Criar conta ou entrar|Create account or log in|Crear cuenta o entrar|Créer un compte ou se connecter
+A Comunidade ainda é uma demonstração, com pessoas de exemplo.|The Community is still a demo, with example people.|La Comunidad aún es una demostración, con personas de ejemplo.|La Communauté est encore une démonstration, avec des personnes d'exemple.
+Não foi possível carregar a lista de cartas.|The list of cards couldn't be loaded.|No se ha podido cargar la lista de cartas.|Impossible de charger la liste des cartes.
+Escreve para todos…|Write to everyone…|Escribe a todos…|Écris à tout le monde…
+O teu nome|Your name|Tu nombre|Ton nom
+É o que os outros veem. O teu email nunca aparece.|This is what others see. Your email is never shown.|Es lo que ven los demás. Tu email nunca aparece.|C'est ce que les autres voient. Ton email n'apparaît jamais.
+ex.: Mestre das Holo|e.g. Holo Master|ej.: Maestro de las Holo|ex. : Maître des Holo
+Escolhe o teu nome na Comunidade|Choose your Community name|Elige tu nombre en la Comunidad|Choisis ton nom dans la Communauté
+Evita usar o teu nome completo.|Avoid using your full name.|Evita usar tu nombre completo.|Évite d'utiliser ton nom complet.
+Tenho 13 anos ou mais|I'm 13 or older|Tengo 13 años o más|J'ai 13 ans ou plus
+Respeita toda a gente. Os palavrões são trocados por asteriscos.|Respect everyone. Swear words are replaced with asterisks.|Respeta a todo el mundo. Las palabrotas se cambian por asteriscos.|Respecte tout le monde. Les gros mots sont remplacés par des astérisques.
+Não partilhes morada, telefone, escola ou palavras-passe.|Don't share your address, phone, school or passwords.|No compartas dirección, teléfono, escuela ni contraseñas.|Ne partage pas ton adresse, ton téléphone, ton école ni tes mots de passe.
+Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.|To trade in person, choose a public place. If you're under 18, go with an adult.|Para cambiar en mano, elige un sitio público. Si eres menor, ve con un adulto.|Pour échanger en main propre, choisis un lieu public. Si tu es mineur, viens avec un adulte.
+Entrar na Comunidade|Join the Community|Entrar en la Comunidad|Rejoindre la Communauté
+Usa pelo menos 2 caracteres.|Use at least 2 characters.|Usa al menos 2 caracteres.|Utilise au moins 2 caractères.
+Usa letras ou números.|Use letters or numbers.|Usa letras o números.|Utilise des lettres ou des chiffres.
+Escolhe um nome sem palavrões.|Choose a name without swear words.|Elige un nombre sin palabrotas.|Choisis un nom sans gros mots.
+Não ponhas contactos no nome.|Don't put contact details in your name.|No pongas contactos en el nombre.|Ne mets pas de coordonnées dans ton nom.
+Amigo|Friend|Amigo|Ami
+Tu: {a}|You: {a}|Tú: {a}|Toi : {a}
+Diz olá|Say hi|Di hola|Dis bonjour
+Ainda sem amigos|No friends yet|Aún sin amigos|Pas encore d'amis
+Lê o QR de alguém, escreve o código dele, ou toca num nome no chat.|Scan someone's QR, type their code, or tap a name in the chat.|Lee el QR de alguien, escribe su código o toca un nombre en el chat.|Scanne le QR de quelqu'un, écris son code, ou touche un nom dans le chat.
+Desbloquear|Unblock|Desbloquear|Débloquer
+Bloqueados|Blocked|Bloqueados|Bloqués
+O meu código: {a}|My code: {a}|Mi código: {a}|Mon code : {a}
+Ver perfil|View profile|Ver perfil|Voir le profil
+O meu QR|My QR|Mi QR|Mon QR
+Mensagens ({n})|Messages ({n})|Mensajes ({n})|Messages ({n})
+Ver perfil e repetidas|View profile and duplicates|Ver perfil y repetidas|Voir le profil et les doubles
+Esta pessoa é inventada e as respostas são automáticas.|This person is made up and the replies are automatic.|Esta persona es inventada y las respuestas son automáticas.|Cette personne est inventée et les réponses sont automatiques.
+{a} ainda não recebe estas mensagens. Toca numa mensagem para a enviares por outra app.|{a} doesn't receive these messages yet. Tap a message to send it through another app.|{a} aún no recibe estos mensajes. Toca un mensaje para enviarlo por otra app.|{a} ne reçoit pas encore ces messages. Touche un message pour l'envoyer par une autre app.
+Mensagem privada…|Private message…|Mensaje privado…|Message privé…
+Perfil|Profile|Perfil|Profil
+Não foi possível abrir este perfil.|This profile couldn't be opened.|No se ha podido abrir este perfil.|Impossible d'ouvrir ce profil.
+O meu perfil|My profile|Mi perfil|Mon profil
+Mais opções|More options|Más opciones|Plus d'options
+É assim que os outros veem o teu perfil.|This is how others see your profile.|Así ven los demás tu perfil.|C'est ainsi que les autres voient ton profil.
+A tua coleção está escondida. Só tu vês as cartas abaixo.|Your collection is hidden. Only you can see the cards below.|Tu colección está oculta. Solo tú ves las cartas de abajo.|Ta collection est masquée. Toi seul vois les cartes ci-dessous.
+Mostrar o meu QR|Show my QR|Mostrar mi QR|Afficher mon QR
+Mensagem|Message|Mensaje|Message
+Propor troca|Propose trade|Proponer cambio|Proposer un échange
+Cartas vistas em {a}. Para atualizar, lê o QR outra vez.|Cards seen on {a}. To update, scan the QR again.|Cartas vistas el {a}. Para actualizar, lee el QR otra vez.|Cartes vues le {a}. Pour actualiser, scanne le QR à nouveau.
+Alguns sets não puderam ser lidos, porque as duas apps têm versões diferentes.|Some sets couldn't be read because the two apps have different versions.|Algunos sets no se han podido leer, porque las dos apps tienen versiones diferentes.|Certains sets n'ont pas pu être lus, car les deux apps ont des versions différentes.
+Código {a}|Code {a}|Código {a}|Code {a}
+Esta pessoa não mostra a coleção.|This person doesn't show their collection.|Esta persona no muestra la colección.|Cette personne ne montre pas sa collection.
+Para trocar ({n})|To trade ({n})|Para cambiar ({n})|À échanger ({n})
+Coleções ({n})|Collections ({n})|Colecciones ({n})|Collections ({n})
+Ainda sem cartas.|No cards yet.|Aún sin cartas.|Pas encore de cartes.
+Só as que me faltam ({n})|Only the ones I'm missing ({n})|Solo las que me faltan ({n})|Seulement celles qui me manquent ({n})
+Falta-te|You need it|Te falta|Il te la faut
+Pedir {a}|Ask for {a}|Pedir {a}|Demander {a}
+Pedir|Ask|Pedir|Demander
+Ver mais {n}|Show {n} more|Ver {n} más|En voir {n} de plus
+Sem cartas repetidas para trocar.|No duplicates to trade.|Sin cartas repetidas para cambiar.|Pas de doubles à échanger.
+Perfil de {a} atualizado|{a}'s profile updated|Perfil de {a} actualizado|Profil de {a} mis à jour
+{a} é teu amigo|{a} is now your friend|{a} es tu amigo|{a} est ton ami
+Isto não é um código de amigo desta app|This isn't a friend code from this app|Esto no es un código de amigo de esta app|Ce n'est pas un code ami de cette app
+Entra na Comunidade para adicionares {a}|Join the Community to add {a}|Entra en la Comunidad para añadir a {a}|Rejoins la Communauté pour ajouter {a}
+Esse é o teu próprio código|That's your own code|Ese es tu propio código|C'est ton propre code
+Esse é o teu próprio código.|That's your own code.|Ese es tu propio código.|C'est ton propre code.
+O código traz só o nome, sem cartas.|The code only has the name, no cards.|El código solo trae el nombre, sin cartas.|Le code ne contient que le nom, sans cartes.
+{n} set|{n} set|{n} set|{n} set
+{n} sets|{n} sets|{n} sets|{n} sets
+{n} repetidas para trocar|{n} duplicates to trade|{n} repetidas para cambiar|{n} doubles à échanger
+Adicionar {a}?|Add {a}?|¿Añadir a {a}?|Ajouter {a} ?
+Adicionar amigo|Add friend|Añadir amigo|Ajouter un ami
+Ler código QR|Scan QR code|Leer código QR|Scanner un QR code
+Ou escreve o código ou cola o link|Or type the code or paste the link|O escribe el código o pega el enlace|Ou écris le code ou colle le lien
+Procurar|Search|Buscar|Chercher
+Nesta demonstração, um código escrito só encontra as pessoas de exemplo (experimenta {a}). Com amigos verdadeiros usa o QR ou o link.|In this demo, a typed code only finds the example people (try {a}). With real friends, use the QR or the link.|En esta demostración, un código escrito solo encuentra a las personas de ejemplo (prueba {a}). Con amigos de verdad usa el QR o el enlace.|Dans cette démonstration, un code écrit ne trouve que les personnes d'exemple (essaie {a}). Avec de vrais amis, utilise le QR ou le lien.
+Como usar o código|How to use the code|Cómo usar el código|Comment utiliser le code
+A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.|The other person opens the app, goes to Community → Friends → Add and scans this QR.|La otra persona abre la app, va a Comunidad → Amigos → Añadir y lee este QR.|L'autre personne ouvre l'app, va dans Communauté → Amis → Ajouter et scanne ce QR.
+Leva só o teu nome, porque escondeste a coleção.|It only includes your name, because you hid your collection.|Solo lleva tu nombre, porque has ocultado la colección.|Il ne contient que ton nom, car tu as masqué ta collection.
+A tua coleção é grande demais para um QR: este leva só o nome. O link leva também as cartas.|Your collection is too big for a QR: this one only has your name. The link includes the cards too.|Tu colección es demasiado grande para un QR: este solo lleva el nombre. El enlace lleva también las cartas.|Ta collection est trop grande pour un QR : celui-ci ne contient que ton nom. Le lien contient aussi les cartes.
+Leva o teu nome, as tuas cartas e as repetidas. Não leva o email nem as fotos.|It includes your name, your cards and your duplicates. Not your email or photos.|Lleva tu nombre, tus cartas y las repetidas. No lleva el email ni las fotos.|Il contient ton nom, tes cartes et tes doubles. Pas ton email ni tes photos.
+O meu código de amigo|My friend code|Mi código de amigo|Mon code ami
+Enviar link|Send link|Enviar enlace|Envoyer le lien
+Link copiado|Link copied|Enlace copiado|Lien copié
+O meu código QR de amigo|My friend QR code|Mi código QR de amigo|Mon QR code ami
+Cor {n}|Colour {n}|Color {n}|Couleur {n}
+ex.: Procuro cartas do 151|e.g. Looking for cards from 151|ej.: Busco cartas de 151|ex. : Je cherche des cartes de 151
+Editar perfil|Edit profile|Editar perfil|Modifier le profil
+Sobre ti (opcional)|About you (optional)|Sobre ti (opcional)|À propos de toi (facultatif)
+Cor|Colour|Color|Couleur
+Mostrar a minha coleção e as repetidas|Show my collection and duplicates|Mostrar mi colección y las repetidas|Montrer ma collection et mes doubles
+Bloquear {a}?|Block {a}?|¿Bloquear a {a}?|Bloquer {a} ?
+Bloquear|Block|Bloquear|Bloquer
+Deixas de ver as mensagens desta pessoa e ela sai dos teus amigos. Podes desbloquear em Amigos.|You'll stop seeing this person's messages and they'll be removed from your friends. You can unblock them in Friends.|Dejas de ver los mensajes de esta persona y sale de tus amigos. Puedes desbloquearla en Amigos.|Tu ne verras plus les messages de cette personne et elle sort de tes amis. Tu peux la débloquer dans Amis.
+{a} foi bloqueado|{a} was blocked|{a} ha sido bloqueado|{a} a été bloqué
+Insultos ou linguagem ofensiva|Insults or offensive language|Insultos o lenguaje ofensivo|Insultes ou langage offensant
+Pede dados pessoais|Asks for personal information|Pide datos personales|Demande des données personnelles
+Tentativa de burla|Attempted scam|Intento de estafa|Tentative d'arnaque
+Conteúdo impróprio|Inappropriate content|Contenido inapropiado|Contenu inapproprié
+Outro motivo|Another reason|Otro motivo|Autre raison
+Denunciar {a}|Report {a}|Denunciar a {a}|Signaler {a}
+Qual é o problema?|What's the problem?|¿Cuál es el problema?|Quel est le problème ?
+Nesta demonstração a denúncia não é enviada a ninguém: a mensagem fica só escondida para ti.|In this demo the report isn't sent to anyone: the message is only hidden for you.|En esta demostración la denuncia no se envía a nadie: el mensaje solo queda oculto para ti.|Dans cette démonstration, le signalement n'est envoyé à personne : le message est seulement masqué pour toi.
+Olá! Tens repetida a carta {a} #{b} ({c}, {d}). Queres trocar?|Hi! You have a duplicate of {a} #{b} ({c}, {d}). Want to trade?|¡Hola! Tienes repetida la carta {a} #{b} ({c}, {d}). ¿Quieres cambiar?|Salut ! Tu as en double la carte {a} #{b} ({c}, {d}). Tu veux échanger ?
+Pedido copiado: cola-o numa mensagem|Request copied: paste it into a message|Petición copiada: pégala en un mensaje|Demande copiée : colle-la dans un message
+{n} cartas de {a}|{n} cards from {a}|{n} cartas de {a}|{n} cartes de {a}
+Remover dos amigos|Remove from friends|Quitar de los amigos|Retirer des amis
+Remover {a}?|Remove {a}?|¿Quitar a {a}?|Retirer {a} ?
+Denunciar|Report|Denunciar|Signaler
+A conversa com esta pessoa também é apagada deste aparelho.|The conversation with this person is also deleted from this device.|La conversación con esta persona también se borra de este dispositivo.|La conversation avec cette personne est aussi supprimée de cet appareil.
+Mensagem escondida|Message hidden|Mensaje oculto|Message masqué
+Denúncia de demonstração: não foi enviada|Demo report: it wasn't sent|Denuncia de demostración: no se ha enviado|Signalement de démonstration : non envoyé
+A tua mensagem|Your message|Tu mensaje|Ton message
+Copiar texto|Copy text|Copiar texto|Copier le texte
+Enviar por outra app|Send with another app|Enviar por otra app|Envoyer par une autre app
+Denunciar mensagem|Report message|Denunciar mensaje|Signaler le message
+Bloquear pessoa|Block person|Bloquear persona|Bloquer la personne
+Copiado|Copied|Copiado|Copié
+Mensagem copiada|Message copied|Mensaje copiado|Message copié
+Proposta copiada|Proposal copied|Propuesta copiada|Proposition copiée
+A Comunidade é para maiores de 13 anos.|The Community is for people aged 13 and over.|La Comunidad es para mayores de 13 años.|La Communauté est réservée aux plus de 13 ans.
+O código tem 8 letras e números, como ABCD-2345.|The code has 8 letters and numbers, like ABCD-2345.|El código tiene 8 letras y números, como ABCD-2345.|Le code a 8 lettres et chiffres, comme ABCD-2345.
+Esta demonstração não consegue procurar pessoas pelo código. Pede o QR ou o link.|This demo can't find people by code. Ask for the QR or the link.|Esta demostración no puede buscar personas por el código. Pide el QR o el enlace.|Cette démonstration ne peut pas chercher des personnes par code. Demande le QR ou le lien.
+Cartas colecionadas|Cards collected|Cartas coleccionadas|Cartes collectionnées
+Primeira carta|First card|Primera carta|Première carte
+A aquecer|Warming up|Calentando|Échauffement
+Centena|One hundred|Centena|Centaine
+Colecionador|Collector|Coleccionista|Collectionneur
+Meio milhar|Half a thousand|Medio millar|Demi-millier
+Mil cartas|A thousand cards|Mil cartas|Mille cartes
+Colecionador de elite|Elite collector|Coleccionista de élite|Collectionneur d'élite
+Museu Pokémon|Pokémon museum|Museo Pokémon|Musée Pokémon
+Lenda viva|Living legend|Leyenda viva|Légende vivante
+Regista a tua primeira carta.|Register your first card.|Registra tu primera carta.|Enregistre ta première carte.
+{n} cartas diferentes. Cada versão conta.|{n} different cards. Every version counts.|{n} cartas diferentes. Cada versión cuenta.|{n} cartes différentes. Chaque version compte.
+Sets completos|Complete sets|Sets completos|Sets complets
+A meio caminho|Halfway there|A medio camino|À mi-chemin
+Chega a metade de um set base.|Reach half of a base set.|Llega a la mitad de un set base.|Atteins la moitié d'un set de base.
+Primeiro set base completo|First complete base set|Primer set base completo|Premier set de base complet
+Todas as cartas numeradas de um set, em qualquer versão, sem as secretas.|Every numbered card in a set, in any version, without the secret ones.|Todas las cartas numeradas de un set, en cualquier versión, sin las secretas.|Toutes les cartes numérotées d'un set, dans n'importe quelle version, sans les secrètes.
+Estante cheia|Full shelf|Estantería llena|Étagère pleine
+Biblioteca|Library|Biblioteca|Bibliothèque
+{n} sets base completos.|{n} complete base sets.|{n} sets base completos.|{n} sets de base complets.
+Primeiro master set completo|First complete master set|Primer master set completo|Premier master set complet
+Todas as cartas e todas as versões de um set, secretas incluídas.|Every card and every version in a set, secret ones included.|Todas las cartas y todas las versiones de un set, secretas incluidas.|Toutes les cartes et toutes les versions d'un set, secrètes comprises.
+Mestre dos master sets|Master of master sets|Maestro de los master sets|Maître des master sets
+{n} master sets completos.|{n} complete master sets.|{n} master sets completos.|{n} master sets complets.
+Impossível? Nada disso|Impossible? Not at all|¿Imposible? Para nada|Impossible ? Pas du tout
+Explorador|Explorer|Explorador|Explorateur
+De saqueta em saqueta|Pack after pack|De sobre en sobre|De booster en booster
+Viajante|Traveller|Viajero|Voyageur
+Volta ao mundo|Around the world|Vuelta al mundo|Tour du monde
+Já vi de tudo|Seen it all|Lo he visto todo|J'ai tout vu
+Cartas de {n} sets diferentes.|Cards from {n} different sets.|Cartas de {n} sets diferentes.|Cartes de {n} sets différents.
+Todas as gerações|Every generation|Todas las generaciones|Toutes les générations
+Pelo menos uma carta de cada era.|At least one card from every era.|Al menos una carta de cada era.|Au moins une carte de chaque ère.
+Máquina do tempo|Time machine|Máquina del tiempo|Machine à remonter le temps
+Uma carta de um set anterior a 2003.|One card from a set before 2003.|Una carta de un set anterior a 2003.|Une carte d'un set antérieur à 2003.
+Arqueólogo|Archaeologist|Arqueólogo|Archéologue
+50 cartas de sets anteriores a 2003.|50 cards from sets before 2003.|50 cartas de sets anteriores a 2003.|50 cartes de sets antérieurs à 2003.
+Raridades|Rarities|Rarezas|Raretés
+Tudo brilha|Everything shines|Todo brilla|Tout brille
+25 cartas Holo.|25 Holo cards.|25 cartas Holo.|25 cartes Holo.
+Do avesso|Inside out|Del revés|À l'envers
+100 cartas Reverse.|100 Reverse cards.|100 cartas Reverse.|100 cartes Reverse.
+Obra de arte|Work of art|Obra de arte|Œuvre d'art
+A tua primeira Illustration Rare.|Your first Illustration Rare.|Tu primera Illustration Rare.|Ta première Illustration Rare.
+Galeria privada|Private gallery|Galería privada|Galerie privée
+Mãos de sorte|Lucky hands|Manos con suerte|Mains chanceuses
+Uma Special Illustration Rare.|One Special Illustration Rare.|Una Special Illustration Rare.|Une Special Illustration Rare.
+Febre do ouro|Gold rush|Fiebre del oro|Ruée vers l'or
+Uma Hyper Rare, Rainbow ou Secret.|One Hyper Rare, Rainbow or Secret.|Una Hyper Rare, Rainbow o Secret.|Une Hyper Rare, Rainbow ou Secret.
+O primeiro dilema|The first dilemma|El primer dilema|Le premier dilemme
+Bulbasaur, Charmander e Squirtle na coleção.|Bulbasaur, Charmander and Squirtle in your collection.|Bulbasaur, Charmander y Squirtle en la colección.|Bulbizarre, Salamèche et Carapuce dans la collection.
+Família completa|Complete family|Familia completa|Famille au complet
+Eevee e as suas 8 evoluções.|Eevee and its 8 evolutions.|Eevee y sus 8 evoluciones.|Évoli et ses 8 évolutions.
+Alta tensão|High voltage|Alta tensión|Haute tension
+25 cartas diferentes de Pikachu.|25 different Pikachu cards.|25 cartas diferentes de Pikachu.|25 cartes Pikachu différentes.
+Cuidado que queima|Careful, it's hot|Cuidado, que quema|Attention, ça brûle
+10 cartas diferentes de Charizard.|10 different Charizard cards.|10 cartas diferentes de Charizard.|10 cartes Dracaufeu différentes.
+Valor|Value|Valor|Valeur
+Boa saqueta|Good pack|Buen sobre|Bon booster
+Uma carta que valha 50 € ou mais.|A card worth €50 or more.|Una carta que valga 50 € o más.|Une carte valant 50 € ou plus.
+Põe já numa capa|Sleeve it now|Ponla ya en una funda|Mets-la vite sous pochette
+Uma carta que valha 200 € ou mais.|A card worth €200 or more.|Una carta que valga 200 € o más.|Une carte valant 200 € ou plus.
+Investimento sério|Serious investment|Inversión seria|Investissement sérieux
+Coleção avaliada em 500 €.|Collection valued at €500.|Colección valorada en 500 €.|Collection estimée à 500 €.
+Cofre-forte|Vault|Caja fuerte|Coffre-fort
+Coleção avaliada em 2500 €.|Collection valued at €2,500.|Colección valorada en 2500 €.|Collection estimée à 2 500 €.
+Hábitos|Habits|Hábitos|Habitudes
+Negócio fechado|Done deal|Trato hecho|Affaire conclue
+Regista a tua primeira carta obtida por troca.|Register your first card obtained in a trade.|Registra tu primera carta conseguida por intercambio.|Enregistre ta première carte obtenue par échange.
+Rei das trocas|King of trades|Rey de los cambios|Roi des échanges
+50 cartas obtidas por troca.|50 cards obtained in trades.|50 cartas conseguidas por intercambio.|50 cartes obtenues par échange.
+Fotógrafo|Photographer|Fotógrafo|Photographe
+10 cartas com foto tua.|10 cards with your own photo.|10 cartas con foto tuya.|10 cartes avec ta photo.
+Pronto para trocar|Ready to trade|Listo para cambiar|Prêt à échanger
+50 cartas repetidas.|50 duplicate cards.|50 cartas repetidas.|50 cartes en double.
+{n} conquistas novas|{n} new achievements|{n} logros nuevos|{n} nouveaux succès
+Conquista nova|New achievement|Logro nuevo|Nouveau succès
+Quase lá|Almost there|Casi, casi|Presque
+conquistas em {a}|achievements in {a}|logros en {a}|succès dans {a}
+Tema|Theme|Tema|Thème
+Automático segue o tema do teu telemóvel ou computador.|Automatic follows the theme of your phone or computer.|Automático sigue el tema de tu móvil u ordenador.|Automatique suit le thème de ton téléphone ou ordinateur.
+Automático|Automatic|Automático|Automatique
+Claro|Light|Claro|Clair
+Escuro|Dark|Oscuro|Sombre
+Azul|Blue|Azul|Bleu
+Vermelho|Red|Rojo|Rouge
+Cores|Colours|Colores|Couleurs
+Idioma|Language|Idioma|Langue
+Os nomes das cartas e dos sets ficam em inglês, como no catálogo oficial.|Card and set names stay in English, as in the official catalogue.|Los nombres de las cartas y de los sets se quedan en inglés, como en el catálogo oficial.|Les noms des cartes et des sets restent en anglais, comme dans le catalogue officiel.
+Mostrar palavra-passe|Show password|Mostrar contraseña|Afficher le mot de passe
+Esconder palavra-passe|Hide password|Ocultar contraseña|Masquer le mot de passe
+A tua coleção Pokémon, carta a carta.|Your Pokémon collection, card by card.|Tu colección Pokémon, carta a carta.|Ta collection Pokémon, carte par carte.
+Criar conta|Create account|Crear cuenta|Créer un compte
+Entrar|Log in|Entrar|Se connecter
+Email|Email|Email|Email
+nome@gmail.com|name@gmail.com|nombre@gmail.com|nom@gmail.com
+Palavra-passe|Password|Contraseña|Mot de passe
+Versão de demonstração.|Demo version.|Versión de demostración.|Version de démonstration.
+A palavra-passe não é guardada nem verificada. Não uses a do teu Gmail.|The password isn't saved or checked. Don't use your Gmail one.|La contraseña no se guarda ni se comprueba. No uses la de tu Gmail.|Le mot de passe n'est ni enregistré ni vérifié. N'utilise pas celui de ton Gmail.
+Continuar sem conta|Continue without an account|Continuar sin cuenta|Continuer sans compte
+Pelo menos 8 caracteres|At least 8 characters|Al menos 8 caracteres|Au moins 8 caractères
+A tua palavra-passe|Your password|Tu contraseña|Ton mot de passe
+Confirma o email: parece incompleto.|Check the email: it looks incomplete.|Revisa el email: parece incompleto.|Vérifie l'email : il semble incomplet.
+Usa pelo menos 8 caracteres.|Use at least 8 characters.|Usa al menos 8 caracteres.|Utilise au moins 8 caractères.
+Escreve a palavra-passe.|Enter your password.|Escribe la contraseña.|Écris le mot de passe.
+Entraste como|You're logged in as|Has entrado como|Tu es connecté en tant que
+Estás a usar a app sem conta.|You're using the app without an account.|Estás usando la app sin cuenta.|Tu utilises l'app sans compte.
+Conta|Account|Cuenta|Compte
+As contas ainda são de demonstração: não protegem as cartas nem as passam para outro aparelho.|Accounts are still a demo: they don't protect your cards or move them to another device.|Las cuentas aún son de demostración: no protegen las cartas ni las pasan a otro dispositivo.|Les comptes sont encore une démonstration : ils ne protègent pas les cartes et ne les transfèrent pas sur un autre appareil.
+Mostra o QR ou envia o link. A outra pessoa abre-o e vê logo o que podem trocar.|Show the QR or send the link. The other person opens it and sees straight away what you can trade.|Muestra el QR o envía el enlace. La otra persona lo abre y ve enseguida qué podéis cambiar.|Montre le QR ou envoie le lien. L'autre personne l'ouvre et voit tout de suite ce que vous pouvez échanger.
+Vai tudo dentro do link: quem o tiver consegue ver a lista.|Everything is inside the link: anyone who has it can see the list.|Todo va dentro del enlace: quien lo tenga puede ver la lista.|Tout est dans le lien : quiconque l'a peut voir la liste.
+Leva só o nome que puseres aqui, a tua carta repetida com o valor, e o que te falta nos sets marcados.|It only includes the name you enter here, your duplicate card with its value, and what you're missing in the ticked sets.|Solo lleva el nombre que pongas aquí, tu carta repetida con su valor y lo que te falta en los sets marcados.|Il ne contient que le nom que tu mets ici, ton double avec sa valeur, et ce qui te manque dans les sets cochés.
+Leva só o nome que puseres aqui, as tuas {n} repetidas com o valor, e o que te falta nos sets marcados.|It only includes the name you enter here, your {n} duplicates with their value, and what you're missing in the ticked sets.|Solo lleva el nombre que pongas aquí, tus {n} repetidas con su valor y lo que te falta en los sets marcados.|Il ne contient que le nom que tu mets ici, tes {n} doubles avec leur valeur, et ce qui te manque dans les sets cochés.
+Leva só o nome que puseres aqui, e o que te falta nos sets marcados.|It only includes the name you enter here and what you're missing in the ticked sets.|Solo lleva el nombre que pongas aquí y lo que te falta en los sets marcados.|Il ne contient que le nom que tu mets ici et ce qui te manque dans les sets cochés.
+A minha lista|My list|Mi lista|Ma liste
+ex.: João|e.g. John|ej.: Juan|ex. : Jean
+O teu nome (opcional)|Your name (optional)|Tu nombre (opcional)|Ton nom (facultatif)
+Copiar link|Copy link|Copiar enlace|Copier le lien
+Procuro cartas destes sets|I'm looking for cards from these sets|Busco cartas de estos sets|Je cherche des cartes de ces sets
+Para partilhares a tua lista, regista primeiro as tuas cartas ou marca um set como favorito.|To share your list, first register your cards or mark a set as a favourite.|Para compartir tu lista, registra primero tus cartas o marca un set como favorito.|Pour partager ta liste, enregistre d'abord tes cartes ou mets un set en favori.
+Ler QR|Scan QR|Leer QR|Scanner le QR
+Colar link|Paste link|Pegar enlace|Coller le lien
+A lista é grande demais para um QR. Usa o link, ou desmarca alguns sets.|The list is too big for a QR. Use the link, or untick some sets.|La lista es demasiado grande para un QR. Usa el enlace o desmarca algunos sets.|La liste est trop grande pour un QR. Utilise le lien, ou décoche quelques sets.
+Código QR da minha lista de trocas|QR code of my trade list|Código QR de mi lista de cambios|QR code de ma liste d'échanges
+Não consegui criar o QR. Usa o link.|I couldn't create the QR. Use the link.|No he podido crear el QR. Usa el enlace.|Impossible de créer le QR. Utilise le lien.
+Isto não é um link de trocas desta app|This isn't a trade link from this app|Esto no es un enlace de cambios de esta app|Ce n'est pas un lien d'échange de cette app
+As duas apps têm versões diferentes. Fechem e voltem a abrir as duas.|The two apps have different versions. Close and reopen both.|Las dos apps tienen versiones diferentes. Cerrad y volved a abrir las dos.|Les deux apps ont des versions différentes. Fermez et rouvrez les deux.
+a outra pessoa|the other person|la otra persona|l'autre personne
+set novo para ti|new set for you|set nuevo para ti|nouveau set pour toi
+Ainda não há cartas neste navegador|There are no cards in this browser yet|Aún no hay cartas en este navegador|Il n'y a pas encore de cartes dans ce navigateur
+Se tens a app no ecrã principal do telemóvel, as tuas cartas estão lá. Copia o link, abre a app e escolhe Comunidade → Trocas → Trocar com alguém → Colar link.|If you have the app on your phone's home screen, your cards are there. Copy the link, open the app and choose Community → Trades → Trade with someone → Paste link.|Si tienes la app en la pantalla de inicio del móvil, tus cartas están ahí. Copia el enlace, abre la app y elige Comunidad → Cambios → Intercambiar con alguien → Pegar enlace.|Si tu as l'app sur l'écran d'accueil du téléphone, tes cartes sont là. Copie le lien, ouvre l'app et choisis Communauté → Échanges → Échanger avec quelqu'un → Coller le lien.
+Copiar este link|Copy this link|Copiar este enlace|Copier ce lien
+Alguns sets não puderam ser comparados, porque as duas apps têm versões diferentes.|Some sets couldn't be compared because the two apps have different versions.|Algunos sets no se han podido comparar, porque las dos apps tienen versiones diferentes.|Certains sets n'ont pas pu être comparés, car les deux apps ont des versions différentes.
+Não tem repetida nenhuma carta que te falte.|They have no duplicates of cards you're missing.|No tiene repetida ninguna carta que te falte.|Aucun de ses doubles ne te manque.
+Não tens repetida nenhuma carta das que procura.|You have no duplicates of the cards they're looking for.|No tienes repetida ninguna de las cartas que busca.|Tu n'as en double aucune des cartes recherchées.
+Enviar proposta|Send proposal|Enviar propuesta|Envoyer la proposition
+Enviar a minha lista|Send my list|Enviar mi lista|Envoyer ma liste
+Troca com {a}|Trade with {a}|Cambio con {a}|Échange avec {a}
+Podes receber ({n})|You can get ({n})|Puedes recibir ({n})|Tu peux recevoir ({n})
+Podes dar ({n})|You can give ({n})|Puedes dar ({n})|Tu peux donner ({n})
+Marca as cartas que queres trocar para veres se fica equilibrado.|Tick the cards you want to trade to see if it's balanced.|Marca las cartas que quieres cambiar para ver si queda equilibrado.|Coche les cartes que tu veux échanger pour voir si c'est équilibré.
+{a} a teu favor|{a} in your favour|{a} a tu favor|{a} en ta faveur
+{a} a favor da outra pessoa|{a} in the other person's favour|{a} a favor de la otra persona|{a} en faveur de l'autre personne
+Equilibrada|Balanced|Equilibrado|Équilibré
+1 carta sem valor não entra nas contas.|1 card without a value isn't counted.|1 carta sin valor no entra en la cuenta.|1 carte sans valeur n'est pas comptée.
+{n} cartas sem valor não entram nas contas.|{n} cards without a value aren't counted.|{n} cartas sin valor no entran en la cuenta.|{n} cartes sans valeur ne sont pas comptées.
+Recebes {a}|You get {a}|Recibes {a}|Tu reçois {a}
+Dás {a}|You give {a}|Das {a}|Tu donnes {a}
+Recebes|You get|Recibes|Tu reçois
+Dás|You give|Das|Tu donnes
+Diferença|Difference|Diferencia|Différence
+Olá {a}! Proposta de troca Pokémon:|Hi {a}! Pokémon trade proposal:|¡Hola {a}! Propuesta de cambio Pokémon:|Salut {a} ! Proposition d'échange Pokémon :
+Olá! Proposta de troca Pokémon:|Hi! Pokémon trade proposal:|¡Hola! Propuesta de cambio Pokémon:|Salut ! Proposition d'échange Pokémon :
+Tu dás-me:|You give me:|Tú me das:|Tu me donnes :
+Eu dou-te:|I give you:|Yo te doy:|Je te donne :
+Colar link de troca|Paste trade link|Pegar enlace de cambio|Coller un lien d'échange
+Link que recebeste|Link you received|Enlace que has recibido|Lien que tu as reçu
+Ver troca|View trade|Ver cambio|Voir l'échange
+Este QR não é desta app|This QR isn't from this app|Este QR no es de esta app|Ce QR n'est pas de cette app
+Não encontrei nenhum QR nessa imagem|I didn't find a QR in that image|No he encontrado ningún QR en esa imagen|Aucun QR trouvé dans cette image
+Não consegui ler essa imagem|I couldn't read that image|No he podido leer esa imagen|Impossible de lire cette image
+Aponta para o QR da outra pessoa|Point at the other person's QR|Apunta al QR de la otra persona|Vise le QR de l'autre personne
+A câmara está bloqueada. Permite-a nas definições do navegador, usa a Galeria ou cola o link.|The camera is blocked. Allow it in your browser settings, use the Gallery or paste the link.|La cámara está bloqueada. Permítela en los ajustes del navegador, usa la Galería o pega el enlace.|L'appareil photo est bloqué. Autorise-le dans les réglages du navigateur, utilise la Galerie ou colle le lien.
+Sem ligação para carregar o leitor. Tenta de novo.|No connection to load the reader. Try again.|Sin conexión para cargar el lector. Inténtalo de nuevo.|Pas de connexion pour charger le lecteur. Réessaie.
+Não consegui abrir a câmara. Usa a Galeria ou cola o link.|I couldn't open the camera. Use the Gallery or paste the link.|No he podido abrir la cámara. Usa la Galería o pega el enlace.|Impossible d'ouvrir l'appareil photo. Utilise la Galerie ou colle le lien.
+Link da tua lista copiado|Link to your list copied|Enlace de tu lista copiado|Lien de ta liste copié
+Adiciona-me como amigo na PKM Community:|Add me as a friend on PKM Community:|Añádeme como amigo en PKM Community:|Ajoute-moi en ami sur PKM Community :
+A minha lista de trocas Pokémon na PKM Community. Abre para veres o que podemos trocar:|My Pokémon trade list on PKM Community. Open it to see what we can trade:|Mi lista de cambios Pokémon en PKM Community. Ábrela para ver qué podemos cambiar:|Ma liste d'échanges Pokémon sur PKM Community. Ouvre-la pour voir ce qu'on peut échanger :

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-25.1';
+const VERSAO='2026-12-25.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -48,9 +48,9 @@ function saveCols(){try{localStorage.setItem(LSC,JSON.stringify(store.cols));loc
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-const fmtDate=i=>/^\d{4}-\d\d-\d\d$/.test(i||'')?new Date(i+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short',year:'numeric'}):'';
-const eur=n=>new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'}).format(n||0);
-const money=(v,cur)=>cur==='USD'?new Intl.NumberFormat('pt-PT',{style:'currency',currency:'USD'}).format(v):eur(v);
+const fmtDate=i=>/^\d{4}-\d\d-\d\d$/.test(i||'')?new Date(i+'T12:00:00').toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'}):'';
+const eur=n=>new Intl.NumberFormat(LOC,{style:'currency',currency:'EUR'}).format(n||0);
+const money=(v,cur)=>cur==='USD'?new Intl.NumberFormat(LOC,{style:'currency',currency:'USD'}).format(v):eur(v);
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
 const normNum=v=>{v=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(/^\d+$/.test(v))v=String(parseInt(v,10));return v};
 const isNum=n=>/^\d+$/.test(n);
@@ -255,7 +255,7 @@ function desenhar(){
   document.body.classList.toggle('cat',S.view==='catalog');
   if(render.ro){render.ro.disconnect();render.ro=null}
   $('#app').innerHTML=({home:rHome,set:rSet,catalog:rCatalog,comm:()=>rComm(),history:rHistory,more:rMore})[S.view]();
-  miniRepor($('#app'));
+  idAplica($('#app'));miniRepor($('#app'));
   /* no set, o cabeçalho sobe ao deslizar; ficam presos só a pesquisa e os filtros */
   const k2=$('.stk2'),q2=k2&&k2.querySelector(S.stab==='stats'?'.stabs':'#q');
   if(k2)k2.style.top='calc(env(safe-area-inset-top) - '+Math.max(0,Math.round(q2.getBoundingClientRect().top-k2.getBoundingClientRect().top)-10)+'px)';
@@ -271,7 +271,7 @@ const codeIcon=s=>{
   return`<svg class="bx" viewBox="0 0 48 48" role="img" aria-label="${esc(c)}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hh} 62% 54%)"/><stop offset="1" stop-color="hsl(${(hh+28)%360} 62% 38%)"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#${gid})"/><rect x="6.5" y="6.5" width="35" height="35" rx="8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Fredoka,ui-rounded,system-ui,sans-serif" font-weight="700" font-size="${fs}" fill="#fff" letter-spacing=".3">${esc(c)}</text></svg>`;
 };
 const BALL='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="18" y="14" width="44" height="62" rx="7" transform="rotate(-8 40 45)"/><rect x="34" y="20" width="44" height="62" rx="7" transform="rotate(8 56 51)" fill="var(--card)"/><path d="M44 46h24M44 56h16" stroke-linecap="round"/></svg>';
-const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESES=idMeses(['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']);
 const whenOf=s=>{if(!s.date)return'';const m=+s.date.slice(5,7);return(MESES[m-1]?MESES[m-1]+'/':'')+s.date.slice(0,4)};
 const imgUrl=(s,num,small)=>s&&s.catalog&&s.byNum&&s.byNum[num]?(s.scry?'https://images.scrydex.com/pokemon/'+s.id+'-'+num+(small?'/small':'/large'):'https://images.pokemontcg.io/'+s.id+'/'+num+(small?'.png':'_hires.png')):'';
 function homeSetBtn(s,star){
@@ -471,13 +471,14 @@ function rMore(){
   if(S.mtab==='conq')return tabs+rConquistas();
   return tabs+`${ctCartao()}
   ${tmCartao()}
+  ${idCartao()}
   <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
   <div class="card2"><p><b>Histórico</b> ${info('Histórico','Todas as aquisições, da mais recente para a mais antiga.')}</p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
   <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b> ${info('Importar','Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.')}</p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
   <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados','Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas.\nNinguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">Só neste aparelho. Exporta uma cópia de vez em quando.</span></p></div>
-  <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString('pt-PT')+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
+  <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString(LOC)+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
 
@@ -849,8 +850,8 @@ function quickAdd(setId,num){
 const exportData=()=>({app:'cartas-pokemon',version:2,exported:new Date().toISOString(),sets:Object.values(S.sets),cards:Object.values(S.cards)});
 function csvText(){
   const q=v=>{v=String(v??'');if(/^[=+@-]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
-  const rows=[['Set','Número','Nome','Data','Método','Preço','Onde / com quem','Versão','Estado','Notas','Valor de mercado','Moeda']];
-  Object.values(S.cards).sort((a,b)=>((getSet(a.setId)||{}).name||'').localeCompare((getSet(b.setId)||{}).name||'')||cmpNum(a,b)).forEach(c=>c.acqs.forEach(a=>{const s=getSet(c.setId),m=mktOf(c,s,finOf(a,c,s));rows.push([(s||{}).name||'',c.num,c.name,a.date,a.method,a.price==null?'':String(a.price).replace('.',','),a.from,a.fin||'',a.cond,a.notes,m?String(m.price).replace('.',','):'',m?m.currency:''])}));
+  const rows=[['Set','Número','Nome','Data','Método','Preço','Onde / com quem','Versão','Estado','Notas','Valor de mercado','Moeda'].map(tx)];
+  Object.values(S.cards).sort((a,b)=>((getSet(a.setId)||{}).name||'').localeCompare((getSet(b.setId)||{}).name||'')||cmpNum(a,b)).forEach(c=>c.acqs.forEach(a=>{const s=getSet(c.setId),m=mktOf(c,s,finOf(a,c,s));rows.push([(s||{}).name||'',c.num,c.name,a.date,tx(a.method),a.price==null?'':String(a.price).replace('.',','),a.from,tx(a.fin||''),tx(a.cond),a.notes,m?String(m.price).replace('.',','):'',m?m.currency:''])}));
   return'\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');
 }
 const mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
@@ -901,7 +902,7 @@ function importSheet(){
     nomesOficiais();persist();closeSheet();S.htab='mine';render();toast(nc+(nc===1?' carta':' cartas')+(novas.size?' e '+novas.size+(novas.size===1?' foto':' fotos'):'')+' importadas'+(mal?'. '+mal+' foto(s) falharam: pode faltar espaço.':''));atualizarPrecos();
   };
 }
-async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Não foi possível copiar')}}
+async function copy(text,ok,cru){if(!cru)text=tx(text);try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Não foi possível copiar')}}
 
 /* ---------- ações ---------- */
 const A={

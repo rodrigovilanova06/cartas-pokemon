@@ -125,7 +125,7 @@ function scFalta(e){
   return vs.find(v=>v!=='Outra'&&!n[v])||vs[0];
 }
 const RAR={'common':'Comum','uncommon':'Incomum','rare':'Rara','rare holo':'Rara Holo','double rare':'Rara dupla','ultra rare':'Ultra rara','illustration rare':'Ilustração rara','special illustration rare':'Ilustração especial rara','hyper rare':'Hiper rara','mega hyper rare':'Mega hiper rara','rare secret':'Rara secreta','rare ultra':'Ultra rara','promo':'Promo'};
-const rarPt=r=>r?(RAR[r.toLowerCase()]?RAR[r.toLowerCase()]+' ('+r+')':r):'Não indicada';
+const rarPt=r=>r?(RAR[r.toLowerCase()]&&IDI!=='en'?tx(RAR[r.toLowerCase()])+' ('+r+')':r):'Não indicada';
 
 /* ---------- rever ---------- */
 function scRever(){

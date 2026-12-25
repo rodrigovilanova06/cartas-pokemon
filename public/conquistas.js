@@ -2,7 +2,7 @@
 /* Conquistas: calculadas a partir das cartas da coleção em uso. Só a data em que cada uma apareceu fica guardada.
    Para juntar uma nova: acrescentar uma linha em CQ (id nunca muda). v = valor atual, m = meta. `fixa`: não se perde se o preço descer. */
 const LSQ='cartas-pokemon-conquistas';
-const cqN=n=>n.toLocaleString('pt-PT',{useGrouping:'always'});
+const cqN=n=>n.toLocaleString(LOC,{useGrouping:'always'});
 const cqSerie=(id,ic,campo,l,nome,desc)=>l.map((m,i)=>({id:id+m,ic,v:campo,m,n:nome[i],d:desc(m),g:Math.min(3,Math.floor(i*4/l.length))}));
 const CQ=[
   {t:'Cartas colecionadas',l:cqSerie('c','🃏','dif',[1,50,100,250,500,1000,2500,5000,10000],['Primeira carta','A aquecer','Centena','Colecionador','Meio milhar','Mil cartas','Colecionador de elite','Museu Pokémon','Lenda viva'],m=>m===1?'Regista a tua primeira carta.':cqN(m)+' cartas diferentes. Cada versão conta.')},
@@ -79,7 +79,7 @@ let cqF;function cqFesta(l){
   clearTimeout(cqF);requestAnimationFrame(()=>b.classList.add('on'));cqF=setTimeout(()=>b.classList.remove('on'),5200);
 }
 function cqLinha(q,M,D){
-  const on=!!D[q.id],m=cqMeta(q),v=Math.min(M[q.v],m),pc=on?100:Math.min(99,Math.floor(v/m*100)),f=n=>q.e?eur(Math.floor(n)).replace(/,00/,''):cqN(Math.floor(n));
+  const on=!!D[q.id],m=cqMeta(q),v=Math.min(M[q.v],m),pc=on?100:Math.min(99,Math.floor(v/m*100)),f=n=>q.e?eur(Math.floor(n)).replace(/[.,]00(?!\d)/,''):cqN(Math.floor(n));
   return`<div class="item cq ${on?'on':''}">${cqMed(q,on)}<span class="t"><b>${esc(q.n)}</b><small>${esc(q.d)}</small>${on?`<small class="cqd">✓ ${fmtDate(D[q.id])}</small>`:`<span class="cqp"><span class="sbar" aria-hidden="true"><i style="width:${v?Math.max(2,pc):0}%"></i></span><em>${q.v==='meio'?Math.floor(v*50)+'%':f(v)+' / '+f(m)}</em></span>`}</span></div>`;
 }
 function rConquistas(){
