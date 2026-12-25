@@ -43,8 +43,8 @@ function ctMostrar(aviso){
 }
 function ctModo(m,aviso){
   const antes=document.getElementById('en-mail');if(antes)CT.email=antes.value.trim();CT.modo=m;
-  const abas=m==='criar'||m==='entrar',mail=m!=='codigo'&&m!=='novo',pass=m!=='codigo'&&m!=='recuperar',cod=m==='codigo'||(m==='novo'&&!CT.ok),nova=m==='criar'||m==='novo',em='<b>'+ctEsc(CT.email)+'</b>';
-  document.getElementById('en-c').innerHTML=`<h1 id="en-t">${m==='codigo'?'Vê o teu email':m==='recuperar'?'Recuperar palavra-passe':m==='novo'?'Palavra-passe nova':'As minhas cartas'}</h1>
+  const abas=m==='criar'||m==='entrar',mail=m!=='codigo'&&m!=='novo',pass=m!=='codigo'&&m!=='recuperar',cod=m==='codigo'||(m==='novo'&&!CT.ok),nova=m==='criar'||m==='novo',em='<b data-cru>'+ctEsc(CT.email)+'</b>';
+  document.getElementById('en-c').innerHTML=`<h1 id="en-t">${m==='codigo'?'Vê o teu email':m==='recuperar'?'Recuperar palavra-passe':m==='novo'?'Palavra-passe nova':'PKM Community'}</h1>
   <p class="en-sub">${m==='codigo'?'Enviámos um código para '+em+'. Se não o vires, procura no spam.':m==='recuperar'?'Enviamos-te um código para escolheres uma palavra-passe nova.':m==='novo'?(CT.ok?'Escolhe a tua palavra-passe nova.':'Se houver uma conta com '+em+', chega lá um código. Procura também no spam.'):'A tua coleção Pokémon, carta a carta.'}</p>
   ${abas?`<div class="en-abas" role="tablist" data-m="${m}"><button type="button" role="tab" data-ct="criar" aria-selected="${m==='criar'}">Criar conta</button><button type="button" role="tab" data-ct="entrar" aria-selected="${m==='entrar'}">Entrar</button><i></i></div>`:''}
   <p class="en-geral${aviso?' av':''}" id="en-e0" role="alert">${ctEsc(aviso||'')}</p>
@@ -53,7 +53,7 @@ function ctModo(m,aviso){
     ${cod?`<label for="en-cod">Código do email</label><div class="en-c"><input id="en-cod" class="en-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-describedby="en-e3"></div><p class="en-erro" id="en-e3" role="alert"></p>`:''}
     ${pass?`<label for="en-pass">Palavra-passe${m==='novo'?' nova':''}</label><div class="en-c"><input id="en-pass" name="password" type="password" autocomplete="${nova?'new-password':'current-password'}" maxlength="72" placeholder="${nova?'Pelo menos 8 caracteres':'A tua palavra-passe'}" aria-describedby="en-e2"><button type="button" class="en-ver" data-ct="ver" aria-pressed="false" aria-label="Mostrar palavra-passe">${CT_OLHO}</button></div><p class="en-erro" id="en-e2" role="alert"></p>`:''}
     ${m==='entrar'?'<button type="button" class="en-liga" data-ct="recuperar">Esqueci-me da palavra-passe</button>':''}
-    ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos só o teu email e a palavra-passe cifrada, num servidor na União Europeia. As tuas cartas ficam neste aparelho.</p>':''}
+    ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos só o teu email, o idioma e a palavra-passe cifrada, num servidor na União Europeia. As tuas cartas ficam neste aparelho.</p>':''}
     <button class="en-ir" type="submit">${CTM[m][0]}</button>
   </form>
   ${cod?`<button type="button" class="en-sem" data-ct="reenviar" id="en-re">Enviar outro código</button>${m==='codigo'?'<p class="en-aviso" style="text-align:center">Se já tinhas conta com este email, não recebes código: volta atrás e entra.</p>':''}`:''}
@@ -69,7 +69,9 @@ function ctFecha(){
   if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render();
 }
 function ctGuardar(o){try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}ctPoeEspera();ctFecha()}
-function ctEntrou(u,msg){CT.ok=false;CT.email='';ctGuardar({tipo:'conta',email:u.email,uid:u.id});if(msg&&typeof toast==='function')toast(msg)}
+function ctEntrou(u,msg){
+  if(((u.user_metadata||{}).idioma||'pt')!==IDI)ctSb().then(s=>s.auth.updateUser({data:{idioma:IDI}})).catch(()=>{});
+  CT.ok=false;CT.email='';ctGuardar({tipo:'conta',email:u.email,uid:u.id});if(msg&&typeof toast==='function')toast(msg)}
 function ctFora(aviso){try{localStorage.removeItem(LSU);localStorage.removeItem(LSSB)}catch(x){}ctPoeEspera();CT.modo='entrar';CT.ok=false;ctMostrar(aviso);document.getElementById('entrada').scrollTop=0;if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render()}
 async function ctEnvia(){
   const g=i=>document.getElementById(i),mail=g('en-mail'),pas=g('en-pass'),cod=g('en-cod'),m=CT.modo,bt=document.querySelector('.en-ir');if(CT.ocupado)return;
@@ -81,7 +83,7 @@ async function ctEnvia(){
   const email=CT.email,password=pas?pas.value:'';CT.ocupado=true;bt.disabled=true;bt.setAttribute('aria-busy','true');bt.textContent='Um momento…';
   try{
     const{auth}=await ctSb(),x=r=>{if(r.error)throw r.error;return r.data};
-    if(m==='criar'){const d=x(await auth.signUp({email,password}));if(d.session)return ctEntrou(d.user,'Conta criada');CT.env=Date.now();ctPoeEspera('codigo');return ctModo('codigo')}
+    if(m==='criar'){const d=x(await auth.signUp({email,password,options:{data:{idioma:IDI}}}));if(d.session)return ctEntrou(d.user,'Conta criada');CT.env=Date.now();ctPoeEspera('codigo');return ctModo('codigo')}
     if(m==='entrar')return ctEntrou(x(await auth.signInWithPassword({email,password})).user,'Bem-vindo de volta');
     if(m==='codigo')return ctEntrou(x(await auth.verifyOtp({email,token:c,type:'signup'})).user,'Conta criada');
     if(m==='recuperar'){x(await auth.resetPasswordForEmail(email));CT.env=Date.now();CT.ok=false;ctPoeEspera('novo');return ctModo('novo')}

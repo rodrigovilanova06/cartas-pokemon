@@ -1,0 +1,73 @@
+import os
+RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
+# Idiomas: percorre a app em inglês, espanhol e francês; nada em português, dados iguais, partilhas traduzidas, texto das pessoas intacto.
+import http.server,threading,re,json,subprocess
+from playwright.sync_api import sync_playwright as P
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k):super().__init__(*a,directory=RAIZ+'/public',**k)
+    def log_message(s,*a):pass
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',8147),H);threading.Thread(target=sv.serve_forever,daemon=True).start()
+F=os.environ.get('FOTOS');U='http://127.0.0.1:8147/'
+antes=[open(f'{RAIZ}/public/idiomas/{i}.js').read() for i in('en','es','fr')]
+r=subprocess.run([sys.executable,RAIZ+'/tools/textos.py'],capture_output=True,text=True);assert r.returncode==0,r.stdout
+assert antes==[open(f'{RAIZ}/public/idiomas/{i}.js').read() for i in('en','es','fr')],'correr tools/textos.py'
+PT=re.compile(r'[ãõ]|ção\b|\b(não|uma|dos|das|tua|teu|meu|minha|ainda|apagar|escolhe|preço|versão|já|só|às|é|se|primeiro|repetidas? [ae]|faltam?|tens|tenho|podes|obtive)\b',re.I)
+with P() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);erros=[];falta={}
+    for w,h,i,sets,mais in((390,844,'en','Eras & Sets','More'),(340,640,'fr','Ères et Sets','Plus'),(1280,800,'es','Eras y Sets','Más')):
+        x=ctx(b,viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce');x.route(re.compile('https://'),lambda r:r.abort())
+        x.add_init_script("""window.IDFALTA=new Set();try{if(localStorage.getItem('cartas-pokemon-conta')==='{"tipo":"sem"}')localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',uid:'u1',email:'ana@gmail.com'}));
+          localStorage.setItem('cartas-pokemon-sessao',JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.c',refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:'u1',email:'ana@gmail.com'}}))}catch(e){}""")
+        g=x.new_page();g.on('pageerror',lambda e:erros.append(str(e)));g.goto(U);g.wait_for_function('CAT.ready')
+        def ve(n):
+            g.wait_for_timeout(120);assert g.evaluate('document.documentElement.scrollWidth<=innerWidth'),(i,n)
+            for t in g.evaluate('[...IDFALTA]'):falta.setdefault(t,(i,n))
+            g.evaluate('IDFALTA.clear()')
+            if F and n in F_:g.screenshot(path=f'{F}/i_{i}_{n}.png')
+        F_=('casa','sets','set','carta','mais','conq','chat','perfil','troca','rever')
+        g.evaluate("for(let i=0;i<4;i++)quickAdd('sv3pt5','25');quickAdd('base1','4')");dados=g.evaluate("localStorage.getItem('cartas-pokemon-v1')")
+        g.click('#nav [data-v=more]');assert g.locator('.ids button').count()==4;g.click(f'[data-idi={i}]');g.wait_for_function(f"document.documentElement.lang.startsWith('{i}')&&typeof CAT!=='undefined'&&CAT.ready")
+        assert g.locator('h1').first.inner_text()==mais,g.locator('h1').first.inner_text()
+        assert g.evaluate("localStorage.getItem('cartas-pokemon-v1')")==dados;ve('mais')
+        for j in range(g.locator('#app .inf').count()):g.locator('#app .inf').nth(j).click();ve('inf');g.click('#inf-ok')
+        g.click('[data-act=mtab][data-t=conq]');ve('conq')
+        g.click('#nav [data-v=home]');ve('casa')
+        for t in g.locator('#app .stabs button,#app [role=tab]').all():t.click();ve('casa2')
+        g.click('#nav [data-v=catalog]');assert g.locator('h1').first.inner_text()==sets;ve('sets');g.locator('.shead').nth(1).click();ve('sets2')
+        g.evaluate("A.openSet({dataset:{id:'sv3pt5'}})");ve('set')
+        for f in g.evaluate("[...document.querySelectorAll('#app [data-f]')].map(e=>e.dataset.f).filter((v,i,a)=>v&&a.indexOf(v)===i&&v.length<9)"):
+            if g.locator(f'#app button[data-act=filter][data-f="{f}"]').count():g.click(f'#app button[data-act=filter][data-f="{f}"]');ve('filtro')
+        if g.locator('[data-t=stats]').count():g.click('[data-t=stats]');ve('stats')
+        # cartas, cópias, registar, bloco
+        g.evaluate("S.view='home';S.htab='mine';render()")
+        for js in("openCard('sv3pt5_25')","openCopia('sv3pt5_25',S.cards.sv3pt5_25.acqs[0].id)","openAdd({setId:'base1'})","A.bulk({dataset:{}})","openSetSheet()","colsSheet()","A.wipe()","A.import&&A.import()","coAddSheet()"):
+            g.evaluate('js=>{try{eval(js)}catch(e){console.log(js,e.message)}}',js);ve('carta' if 'openCard' in js else js)
+            for s in g.locator('#sheet select').all():
+                v=s.evaluate("e=>[...e.options].map(o=>o.value)");assert not any(z in v for z in('Purchase','Trade','Achat','Échange','Intercambio','1st Edition')),v
+            g.evaluate('closeSheet()')
+        g.evaluate("A.nav({dataset:{v:'history'}})");ve('hist')
+        # digitalizar e rever
+        g.evaluate("scAbrir()");g.wait_for_timeout(500);ve('camara')
+        g.evaluate("""()=>{const s=CAT.byId.sv3pt5,k=s.cards[0],b={lista:[],s:null,k:null,fin:'',conf:false,sin:null,A:null,url:'',st:'ok',lido:{}};
+          SC.q=[{...b,id:'a',s,k,fin:'Normal',conf:true,sin:{est:'alerta',raz:['O desenho não corresponde à imagem oficial desta carta.']}},{...b,id:'b',s,k,fin:'Normal',sin:{est:'ok',raz:[]}},{...b,id:'f',s,k,fin:'Normal',sin:{est:'nao',raz:[]}},{...b,id:'c',st:'erro'},{...b,id:'d'},{...b,id:'e',st:'ler'}];scRever()}""");ve('rever')
+        t=g.inner_text('#sclista');assert not re.search(r'Confirma primeiro| é ',t),t
+        g.evaluate("scEscolher(SC.q[0])");ve('escolher');g.evaluate("SC.q=[];scSair()")
+        # comunidade
+        g.click('#nav [data-v=comm]');ve('boas');g.fill('#co-nome','Carta');g.check('#co-id');g.click('#co-boas .btn');g.wait_for_selector('#co-lista .com');ve('chat')
+        g.fill('#co-txt','Hoje');g.click('.cocomp button');assert g.locator('.com.meu .cobal span').last.inner_text()=='Hoje';g.wait_for_timeout(2700);ve('chat2')
+        assert not PT.search(g.locator('.com:not(.meu) .cobal span').last.inner_text())
+        g.locator('.com:not(.meu) .cobal').first.click();ve('msg');g.click('[data-act=coDenM]');ve('den');g.evaluate('closeSheet()')
+        g.locator('.conome').first.click();ve('perfil');g.click('[data-act=coPtab][data-t=col]');ve('perfil2');g.click('[data-act=coTroca]');ve('troca')
+        g.locator('[data-trk=recebo]').first.check();ve('troca2');t=g.evaluate('trTexto()');assert 'Proposta' not in t and 'dás' not in t,t
+        g.evaluate("closeSheet();CO.pag='';CO.aba='amigos';render()");ve('amigos');g.evaluate('coEditaSheet()');ve('edita');g.evaluate('coQrSheet()');ve('qr');g.evaluate("closeSheet();CO.aba='trocas';render()");ve('trocas');g.evaluate('A.trAbrir()');ve('trabrir');g.evaluate('trColar()');ve('colar')
+        g.evaluate("closeSheet();window.COP='';navigator.clipboard.writeText=async t=>{COP=t};copy('Faltam-me (2): 4, 25','Lista copiada')");g.wait_for_timeout(150);assert 'Faltam' not in g.evaluate('COP');ve('copiar')
+        assert not PT.search(g.evaluate('csvText().split("\\r\\n")[0]').replace('Carta','')),g.evaluate('csvText().split("\\r\\n")[0]')
+        # página de entrada
+        g.evaluate("closeSheet();localStorage.removeItem('cartas-pokemon-conta');ctMostrar()");ve('entrada');assert g.locator('#entrada .ids button').count()==4;
+        for m in('entrar','recuperar','codigo','novo'):g.evaluate("m=>{CT.email='ana@gmail.com';CT.env=Date.now();ctModo(m,'A tua sessão terminou. Entra outra vez.')}",m);ve('conta '+m)
+        for c in('rede','invalid_credentials','weak_password','same_password','otp_expired','over_email_send_rate_limit','over_request_rate_limit','email_address_invalid','email_address_not_authorized','signup_disabled','user_banned','x'):assert g.evaluate("c=>{const p=ctErro({code:c});return tx(p)!==p}",c),c
+        x.close()
+    ruim={t:o for t,o in falta.items() if PT.search(t)};todos=falta
+    if os.environ.get('VER'):print('\n'.join(f'{o} {t}' for t,o in todos.items() if t not in ruim))
+    assert not erros,erros;assert not ruim,'\n'+'\n'.join(f'{o} {t}' for t,o in ruim.items());b.close()

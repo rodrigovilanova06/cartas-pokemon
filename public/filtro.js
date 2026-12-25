@@ -4,6 +4,7 @@
    Quando houver servidor, o mesmo filtro tem de correr também lá. */
 const FL_PAL='caralh* foda* fode* fodi* fodo merda* merdinh* merdos* puta putas putinha* putaria* putona putedo cona conas conaç* cabrao cabroes cabrona cu cus colhao colhoes punhet* paneleir* panasca* piça piças piçudo piroca* porra porras mamadas broch(ista) buceta* boceta* viado viados arrombad* rabeta* badalhoc* vadia vadias otario otarios fdp pqp crl krl vsf vtf krlh fds escrot* cagalh* cuzao cuzoes cuzinho desgraçad* xota xoxota* '+
  'fuck* motherfuck* fck shit shits shitty bullshit bitch* cunt* asshole* dickhead* pussy whore* slut* nigg* faggot* retard retarded wank* '+
+ 'putain putains pute putes merde* connard* connasse* salope* encul* batard* pendejo* '+
  'joder mierda* gilipoll* cabron cabrones hijoputa* puto_de zorra';
 const FL_CL={a:'a4@',e:'e3',i:'i1!|',o:'o0',s:'s5$',t:'t7',u:'uv',c:'ckç',g:'g9'};
 const flCl=l=>'['+(l==='ç'?'ç':FL_CL[l]||l).replace(/[$|]/g,'\\$&')+']';

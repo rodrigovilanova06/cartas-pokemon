@@ -1,4 +1,4 @@
-# As minhas cartas Pokémon
+# PKM Community
 
 App estática (sem servidor nem chaves). A Vercel publica a pasta `public/` a cada push.
 

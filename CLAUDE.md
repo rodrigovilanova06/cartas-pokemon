@@ -1,4 +1,4 @@
-# As minhas cartas Pokémon
+# PKM Community
 
 App estática (PWA) em português de Portugal. Endereço: https://cartas-pokemon-navy.vercel.app
 A Vercel publica `public/` a cada push na branch `main`. Não há build. As contas estão na Supabase; o resto não tem servidor.
@@ -9,13 +9,15 @@ A Vercel publica `public/` a cada push na branch `main`. Não há build. As cont
 - Em cada publicação, subir `VERSAO` em `public/app.js` e pôr o mesmo valor em `public/versao.json`. As apps abertas recarregam sozinhas.
 - Correr `testes/correr.sh` antes de cada push. Se algum falhar, não publicar.
 - Fazer `git pull` antes de começar: há mais do que um editor.
-- Textos sempre em português de Portugal, a tratar por tu.
+- Textos no código sempre em português de Portugal, a tratar por tu; traduções em `tools/textos.txt`.
 
 ## Ficheiros
 - `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/recorte.js`: cantos, endireitar e recortar com 2 mm, comparação com a imagem oficial. `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão. `.github/workflows/catalogo.yml` atualiza-o todos os dias; `tools/verificar_catalogo.py` impede publicar um catálogo que perca sets, cartas ou versões. Estas publicações não mexem em `VERSAO`: a app lê o catálogo sempre que abre.
 
 ## Decisões do dono
+- A app chama-se PKM Community (separador, instalação, entrada e partilhas). O título da página Coleção continua «As minhas cartas». As chaves dos dados e o endereço mantêm o nome antigo de propósito.
+- Idiomas: português, inglês, espanhol e francês, em Mais → Definições e na página de entrada (`public/idioma.js`, chave `cartas-pokemon-idioma`). Escrever o código sempre em português. **Cada texto novo ou alterado tem de ir para `tools/textos.txt`** (uma linha: pt|en|es|fr) e depois correr `python3 tools/textos.py`; sem isso aparece em português nos outros idiomas. O teste t25 apanha os que faltarem. Datas e valores: usar `LOC`. Texto para copiar ou partilhar passa por `tx()`. Elementos com texto escrito pelas pessoas: `data-cru`. Os dados guardam sempre os valores em português. Nomes de cartas e sets ficam em inglês.
 - Tema (automático, claro, escuro) em Mais → Definições. As cores do tema escuro estão em `:root[data-tema=escuro]`; não usar `@media(prefers-color-scheme)` no CSS.
 - Cores: azul e amarelo por defeito, vermelho à escolha em Mais → Definições (`data-cor`, guardado em `cartas-pokemon-cor`). Usar sempre as variáveis do topo de `estilo.css`; `--warn` é só para erros e avisos. Ícone: três cartas com setas de troca (`tools/icone.svg`), também na entrada. Se o ícone mudar, dar nome novo aos ficheiros `icone-*.png`: é o que leva os telemóveis a ir buscá-lo. Manter `icon-192.png` e `icon-512.png` para instalações antigas.
 - Não usar logótipo, tipo de letra, Poké Ball nem personagens da Pokémon no desenho da app.

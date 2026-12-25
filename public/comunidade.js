@@ -213,7 +213,7 @@ async function coQrSheet(){
   openSheet(`<h3>O meu código de amigo ${info('Como usar o código','A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.')}</h3><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
   <p class="note">${!eu.mostra?'Leva só o teu nome, porque escondeste a coleção.':g?'A tua coleção é grande demais para um QR: este leva só o nome. O link leva também as cartas.':'Leva o teu nome, as tuas cartas e as repetidas. Não leva o email nem as fotos.'}</p>
   <div class="btns"><button class="btn" id="co-env">Enviar link</button><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
-  document.getElementById('co-env').onclick=()=>trPartilhar({title:'Cartas Pokémon',text:'Adiciona-me como amigo nas cartas Pokémon:',url:cheio},'Link copiado');
+  document.getElementById('co-env').onclick=()=>trPartilhar({title:'PKM Community',text:'Adiciona-me como amigo na PKM Community:',url:cheio},'Link copiado');
   trDesenhaQr('co-qr',url,'O meu código QR de amigo');
 }
 function coEditaSheet(){
@@ -242,7 +242,7 @@ Object.assign(A,{
   coDesbloq(t){const eu=coEu();eu.bloq=eu.bloq.filter(x=>x!==t.dataset.id);coGrava();keepY(render)},
   coAdd(){coAddSheet()},coQr(){coQrSheet()},coEdita(){coEditaSheet()},
   coTroca(t){const p=coPessoa(t.dataset.id);trReceber(coComoTroca(p));TR.com=p.id},
-  coPedir(t){const s=CAT.byId[t.dataset.s],x=trPos(s)[+t.dataset.i],id=CO.id,m=`Olá! Tens repetida a carta ${x.k.name} #${x.k.num} (${s.name}, ${x.f}). Queres trocar?`;if(!COEX.some(p=>p.id===id))return trPartilhar({text:m},'Pedido copiado: cola-o numa mensagem');if(!coEu().amigos.some(a=>a.id===id))coJuntar(id);CO.rasc[id]=m;coVai('dm',id);setTimeout(()=>{const i=document.getElementById('co-txt');if(i)i.focus()},50)},
+  coPedir(t){const s=CAT.byId[t.dataset.s],x=trPos(s)[+t.dataset.i],id=CO.id,m=tx(`Olá! Tens repetida a carta ${x.k.name} #${x.k.num} (${s.name}, ${x.f}). Queres trocar?`);if(!COEX.some(p=>p.id===id))return trPartilhar({text:m},'Pedido copiado: cola-o numa mensagem');if(!coEu().amigos.some(a=>a.id===id))coJuntar(id);CO.rasc[id]=m;coVai('dm',id);setTimeout(()=>{const i=document.getElementById('co-txt');if(i)i.focus()},50)},
   coSet(t){
     const p=coPessoa(CO.id),{s,q}=p.col[+t.dataset.i],pos=trPos(s),by=new Map();q.forEach((n,i)=>{if(n)by.set(pos[i].k,(by.get(pos[i].k)||0)+n)});
     openSheet(`<h3>${esc(s.name)}</h3><p class="note">${by.size} cartas de ${esc(p.nome)}</p><div class="cogrid">${[...by].map(([k,n])=>`<span class="cog">${cardMini(s,k.num,true,k.rarity)}${n>1?`<i>×${n}</i>`:''}<small>#${esc(k.num)}</small></span>`).join('')}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
@@ -255,8 +255,8 @@ Object.assign(A,{
     const o=t.dataset.o,m=coAcha(o,t.dataset.id);if(!m)return;const meu=m.de===coEu().id,b=(a,l)=>`<button class="item" data-act="${a}" data-o="${esc(o)}" data-id="${esc(m.id)}" data-p="${esc(m.de)}"><span class="t">${l}</span></button>`;
     openSheet(`<h3>${meu?'A tua mensagem':esc((coPessoa(m.de)||{nome:'Mensagem'}).nome)}</h3><p class="cocit">${esc(m.t)}</p><div class="list">${b('coCopia','Copiar texto')}${meu?b('coPart','Enviar por outra app')+b('coApaga','Apagar'):(o==='chat'?b('coDenM','Denunciar mensagem'):'')}${meu?'':`<button class="item" data-act="coBloq" data-id="${esc(m.de)}"><span class="t">Bloquear pessoa</span></button>`}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
   },
-  coCopia(t){copy(coAcha(t.dataset.o,t.dataset.id).t,'Copiado');closeSheet()},
-  coPart(t){const x=coAcha(t.dataset.o,t.dataset.id).t;closeSheet();trPartilhar({text:x},'Mensagem copiada')},
+  coCopia(t){copy(coAcha(t.dataset.o,t.dataset.id).t,'Copiado',true);closeSheet()},
+  coPart(t){const x=coAcha(t.dataset.o,t.dataset.id).t;closeSheet();trPartilhar({text:x},'Mensagem copiada',true)},
   coDenM(t){coDenuncia(t.dataset.p,t.dataset.id)},
   coApaga(t){const eu=coEu(),f=l=>l.filter(m=>m.id!==t.dataset.id);if(t.dataset.o==='chat')eu.chat=f(eu.chat);else eu.dm[t.dataset.o]=f(eu.dm[t.dataset.o]);coGrava();closeSheet();coLista()},
   trProposta(){
