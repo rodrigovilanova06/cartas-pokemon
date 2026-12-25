@@ -167,10 +167,10 @@ async function trCam(){
 /* ---------- ações e chegada por link ---------- */
 Object.assign(A,{
   trAbrir(){trAbrir()},trColar(){trColar()},trCam(){trCam()},trCamX(){trCamFechar()},trGal(){$('#trfile').click()},
-  trEnviar(){trPartilhar({title:'Trocas Pokémon',text:'A minha lista de trocas Pokémon. Abre para veres o que podemos trocar:',url:TR.url},'Link copiado')},
+  trEnviar(){trPartilhar({title:'PKM Community',text:'A minha lista de trocas Pokémon na PKM Community. Abre para veres o que podemos trocar:',url:TR.url},'Link copiado')},
   trCopiar(){copy(TR.url,'Link copiado')},
   trCopiarRec(){copy(TR.txt,'Link copiado')},
-  trVolta(){trPartilhar({title:'Trocas Pokémon',text:'A minha lista de trocas Pokémon. Abre para veres o que podemos trocar:',url:trMeuLink()},'Link da tua lista copiado')},
+  trVolta(){trPartilhar({title:'PKM Community',text:'A minha lista de trocas Pokémon na PKM Community. Abre para veres o que podemos trocar:',url:trMeuLink()},'Link da tua lista copiado')},
   trProposta(){trPartilhar({text:trTexto()},'Proposta copiada')}
 });
 document.addEventListener('change',e=>{

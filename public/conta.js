@@ -17,7 +17,7 @@ function ctMostrar(){
   if(!d){d=document.createElement('div');d.id='entrada';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','en-t');document.body.append(d)}
   document.documentElement.classList.add('fechada');
   d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')}</div></div>
-  <div class="en-folha"><h1 id="en-t">As minhas cartas</h1><p class="en-sub">A tua coleção Pokémon, carta a carta.</p>
+  <div class="en-folha"><h1 id="en-t">PKM Community</h1><p class="en-sub">A tua coleção Pokémon, carta a carta.</p>
   <div class="en-abas" role="tablist"><button type="button" role="tab" data-ct="criar">Criar conta</button><button type="button" role="tab" data-ct="entrar">Entrar</button><i></i></div>
   <form id="en-f" novalidate>
     <label for="en-mail">Email</label>

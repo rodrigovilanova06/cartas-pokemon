@@ -1,4 +1,4 @@
-# As minhas cartas Pokémon
+# PKM Community
 
 App estática (PWA) em português de Portugal. Endereço: https://cartas-pokemon-navy.vercel.app
 A Vercel publica `public/` a cada push na branch `main`. Não há servidor, build nem chaves.
@@ -16,6 +16,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão. `.github/workflows/catalogo.yml` atualiza-o todos os dias; `tools/verificar_catalogo.py` impede publicar um catálogo que perca sets, cartas ou versões. Estas publicações não mexem em `VERSAO`: a app lê o catálogo sempre que abre.
 
 ## Decisões do dono
+- A app chama-se PKM Community (separador, instalação, entrada e partilhas). O título da página Coleção continua «As minhas cartas». As chaves dos dados e o endereço mantêm o nome antigo de propósito.
 - Tema (automático, claro, escuro) em Mais → Definições. As cores do tema escuro estão em `:root[data-tema=escuro]`; não usar `@media(prefers-color-scheme)` no CSS.
 - Cores: azul e amarelo por defeito, vermelho à escolha em Mais → Definições (`data-cor`, guardado em `cartas-pokemon-cor`). Usar sempre as variáveis do topo de `estilo.css`; `--warn` é só para erros e avisos. Ícone: três cartas com setas de troca (`tools/icone.svg`), também na entrada. Se o ícone mudar, dar nome novo aos ficheiros `icone-*.png`: é o que leva os telemóveis a ir buscá-lo. Manter `icon-192.png` e `icon-512.png` para instalações antigas.
 - Não usar logótipo, tipo de letra, Poké Ball nem personagens da Pokémon no desenho da app.

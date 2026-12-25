@@ -213,7 +213,7 @@ async function coQrSheet(){
   openSheet(`<h3>O meu código de amigo ${info('Como usar o código','A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.')}</h3><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
   <p class="note">${!eu.mostra?'Leva só o teu nome, porque escondeste a coleção.':g?'A tua coleção é grande demais para um QR: este leva só o nome. O link leva também as cartas.':'Leva o teu nome, as tuas cartas e as repetidas. Não leva o email nem as fotos.'}</p>
   <div class="btns"><button class="btn" id="co-env">Enviar link</button><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
-  document.getElementById('co-env').onclick=()=>trPartilhar({title:'Cartas Pokémon',text:'Adiciona-me como amigo nas cartas Pokémon:',url:cheio},'Link copiado');
+  document.getElementById('co-env').onclick=()=>trPartilhar({title:'PKM Community',text:'Adiciona-me como amigo na PKM Community:',url:cheio},'Link copiado');
   trDesenhaQr('co-qr',url,'O meu código QR de amigo');
 }
 function coEditaSheet(){
