@@ -1,7 +1,7 @@
 # As minhas cartas Pokémon
 
 App estática (PWA) em português de Portugal. Endereço: https://cartas-pokemon-navy.vercel.app
-A Vercel publica `public/` a cada push na branch `main`. Não há servidor, build nem chaves.
+A Vercel publica `public/` a cada push na branch `main`. Não há build. As contas estão na Supabase; o resto não tem servidor.
 
 ## Regras
 - Os dados das pessoas vivem só no navegador delas (localStorage `cartas-pokemon-v1…` e fotos em IndexedDB `cartas-fotos`). Nunca mudar nomes de chaves ou formatos sem converter os dados antigos. Nunca apagar dados numa atualização.
@@ -30,7 +30,8 @@ A Vercel publica `public/` a cada push na branch `main`. Não há servidor, buil
 - A página dos sets chama-se Eras & Sets; nos textos dizer «era», não «série». Cada era mostra o período e cada set a data; por baixo, nos dois, «**27** de 360» como em Os meus sets, com o número que tenho a negrito se não for 0. As eras não têm linha colorida na borda nem barra de progresso; os sets têm barra. Ao abrir uma era, a lista começa no primeiro set. Não há botão de set personalizado nesta página; os que já existem continuam na lista.
 - Cabeçalho do set igual ao da Coleção (`.hero`), mas, para já, com a cor do set: nome, era e data à esquerda dos botões (voltar e favorito, sem +); diferentes e repetidas à esquerda do círculo de progresso; pesquisa. Por baixo, fora dele, Cartas e Estatísticas com a mesma largura, e os filtros, que cabem todos numa linha sem deslizar (lista/grelha só com o símbolo). Ao deslizar ficam presos a pesquisa, os separadores e os filtros.
 - Em Eras & Sets, cada era e cada set mostra à direita o logótipo oficial em fundo branco. As imagens vêm da TCGdex e da biblioteca Pokémon TCG por ligação; não são copiadas para o projeto.
-- A entrada (`public/conta.js`) é só de demonstração, a pedido do dono. Nunca guardar nem enviar a palavra-passe, e manter o aviso visível enquanto não houver contas a sério.
+- Contas a sério na Supabase (`public/conta.js`, projeto `cartas-pokemon`, ref `qyzwyvmjpepsuxjxfxic`, Paris): criar, confirmar por código, entrar, recuperar, mudar palavra-passe, sair e apagar. A chave no código é a pública; nunca pôr no projeto a chave secreta (`sb_secret_`/`service_role`). Qualquer tabela nova tem de ter RLS ligado e apontar para `auth.users` com `on delete cascade`. SQL em `supabase/migrations/`.
+- Ordem combinada: contas; depois perfil e coleção na conta; depois amigos e privadas; depois chat aberto. Até lá, a Comunidade continua demonstração, com o aviso.
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
 - Na lista há uma linha por carta, com imagem, número à direita e as versões por baixo com certinhos.

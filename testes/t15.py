@@ -13,7 +13,8 @@ with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);erros=[]
     def abre(w,h,t,conta=None):
         x=ctx(b,viewport={'width':w,'height':h},color_scheme=t,service_workers='block',reduced_motion='reduce');x.route(re.compile('https://'),lambda r:r.abort())
-        if conta:x.add_init_script("localStorage.setItem('cartas-pokemon-conta',%s)"%json.dumps(json.dumps({'tipo':'demo','email':conta})))
+        x.add_init_script("localStorage.setItem('cartas-pokemon-sessao',JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.c',refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:'u1',email:'x@x.pt'}}))")
+        if conta:x.add_init_script("localStorage.setItem('cartas-pokemon-conta',%s)"%json.dumps(json.dumps({'tipo':'conta','uid':'u1','email':conta})))
         g=x.new_page();g.on('pageerror',lambda e:erros.append(str(e)));g.goto(U);g.wait_for_function('CAT.ready');return g
     def entra(g,n):
         g.click('#nav [data-v=comm]');g.fill('#co-nome',n);g.check('#co-id');g.click('#co-boas .btn');g.wait_for_selector('#co-lista .com')
@@ -67,6 +68,6 @@ with P() as p:
             # esconder a coleção
             g.click('[data-act=coPerfil]');g.click('[data-act=coEdita]');g.uncheck('#co-mostra');g.click('#co-ed .btn[type=submit]');assert g.evaluate("coLink().split('~').length")==4;z.context.close()
         # outra conta no mesmo aparelho não vê estas mensagens
-        g.evaluate("localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'demo',email:'outra@x.pt'}));CO.pag='';S.view='comm';render()");assert g.is_visible('#co-boas')
+        g.evaluate("localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',email:'outra@x.pt'}));CO.pag='';S.view='comm';render()");assert g.is_visible('#co-boas')
         assert g.evaluate('Object.keys(S.cards).length')==2;g.context.close()
     assert not erros,erros;b.close()

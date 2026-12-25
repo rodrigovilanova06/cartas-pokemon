@@ -1,8 +1,9 @@
 'use strict';
-/* Entrada de DEMONSTRAÇÃO: não há servidor. A palavra-passe nunca é guardada nem enviada; só fica o email, neste aparelho.
-   Não protege as cartas. Para contas a sério é preciso um serviço de autenticação. */
+/* Contas na Supabase (projeto cartas-pokemon, União Europeia). A chave abaixo é pública: quem protege os dados são as regras no servidor.
+   A palavra-passe vai só para a Supabase, por ligação cifrada, e nunca fica guardada no aparelho. As cartas continuam só no aparelho. */
+const SBU='https://qyzwyvmjpepsuxjxfxic.supabase.co',SBK='sb_publishable_v5kLlreNZReMjvRDB1gWdw_EDRij3rG',LSSB='cartas-pokemon-sessao',LSEP='cartas-pokemon-espera';
 const LSU='cartas-pokemon-conta';
-const CT={modo:'criar'};
+const CT={modo:'criar',email:'',ok:false};
 const ctLer=()=>{try{const j=JSON.parse(localStorage.getItem(LSU)||'null');return j&&j.tipo?j:null}catch(e){return null}};
 const ctEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctAberto=()=>!!document.getElementById('entrada');
@@ -12,57 +13,130 @@ const CT_CARTAS=[['#ff5a50','#cf1f27'],['#173f98','#2b6cdc',1],['#ffe04d','#ffc4
 function ctCarta([a,b,setas],i){
   i++;return`<div class="ec ec${i}"><svg viewBox="0 0 126 176" aria-hidden="true"><defs><linearGradient id="ec${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="126" height="176" rx="14" fill="#fff"/><rect x="9.5" y="9.5" width="107" height="157" rx="7.5" fill="url(#ec${i})"/>${setas?'<path d="M32 67h60M75 49l19 18-19 18M94 109H34M51 91l-19 18 19 18" fill="none" stroke="#fff" stroke-width="12.3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg></div>`;
 }
-function ctMostrar(){
+/* a biblioteca só é carregada quando faz falta */
+let _sb;
+function ctSb(){
+  return _sb||(_sb=new Promise((ok,mal)=>{const s=document.createElement('script');s.src='/lib/supabase-2.121.0.js';s.onload=ok;s.onerror=()=>{s.remove();mal(Object.assign(new Error('rede'),{code:'rede'}))};document.head.append(s)}).then(()=>{
+    const c=supabase.createClient(SBU,SBK,{auth:{storageKey:LSSB,detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
+    c.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!CT.sair&&(ctLer()||{}).tipo==='conta')setTimeout(()=>ctFora('A tua sessão terminou. Entra outra vez.'),0)});
+    return c;
+  }).catch(e=>{_sb=null;throw e}));
+}
+/* à espera do código do email: sobrevive a fechar a app para ir ao email */
+const ctEspera=()=>{try{const j=JSON.parse(localStorage.getItem(LSEP)||'null');return j&&(j.modo==='codigo'||j.modo==='novo')&&j.email&&Date.now()-j.h<36e5?j:null}catch(e){return null}};
+function ctPoeEspera(modo){try{modo?localStorage.setItem(LSEP,JSON.stringify({modo,email:CT.email,h:Date.now()})):localStorage.removeItem(LSEP)}catch(e){}}
+const CTM={criar:['Criar conta'],entrar:['Entrar'],codigo:['Confirmar email'],recuperar:['Enviar código'],novo:['Guardar palavra-passe']};
+function ctErro(e){
+  const c=e&&(e.code||'');
+  if(c==='rede'||(e&&/fetch|network/i.test(e.name+' '+e.message))||navigator.onLine===false)return'Sem ligação. Verifica a internet e tenta de novo.';
+  return({invalid_credentials:'O email ou a palavra-passe não estão certos.',weak_password:'Esta palavra-passe é fácil de adivinhar. Escolhe outra.',same_password:'Essa já é a tua palavra-passe. Escolhe outra.',
+    otp_expired:'O código não está certo ou já expirou.',over_email_send_rate_limit:'Já foram enviados muitos emails. Espera um pouco e tenta de novo.',over_request_rate_limit:'Muitas tentativas seguidas. Espera uns minutos.',
+    email_address_invalid:'Este email não é aceite. Confirma se está bem escrito.',email_address_not_authorized:'Ainda não é possível enviar emails para este endereço.',signup_disabled:'De momento não é possível criar contas.',
+    user_banned:'Esta conta está bloqueada.'})[c]||(e&&e.status===429?'Muitas tentativas seguidas. Espera uns minutos.':'Algo correu mal. Tenta de novo daqui a pouco.');
+}
+function ctMostrar(aviso){
   let d=document.getElementById('entrada');
   if(!d){d=document.createElement('div');d.id='entrada';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','en-t');document.body.append(d)}
-  document.documentElement.classList.add('fechada');
-  d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')}</div></div>
-  <div class="en-folha"><h1 id="en-t">As minhas cartas</h1><p class="en-sub">A tua coleção Pokémon, carta a carta.</p>
-  <div class="en-abas" role="tablist"><button type="button" role="tab" data-ct="criar">Criar conta</button><button type="button" role="tab" data-ct="entrar">Entrar</button><i></i></div>
+  d.classList.remove('sai');document.documentElement.classList.add('fechada');
+  d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')}</div></div><div class="en-folha" id="en-c"></div>`;
+  ctModo(CT.modo,aviso);
+}
+function ctModo(m,aviso){
+  const antes=document.getElementById('en-mail');if(antes)CT.email=antes.value.trim();CT.modo=m;
+  const abas=m==='criar'||m==='entrar',mail=m!=='codigo'&&m!=='novo',pass=m!=='codigo'&&m!=='recuperar',cod=m==='codigo'||(m==='novo'&&!CT.ok),nova=m==='criar'||m==='novo',em='<b>'+ctEsc(CT.email)+'</b>';
+  document.getElementById('en-c').innerHTML=`<h1 id="en-t">${m==='codigo'?'Vê o teu email':m==='recuperar'?'Recuperar palavra-passe':m==='novo'?'Palavra-passe nova':'As minhas cartas'}</h1>
+  <p class="en-sub">${m==='codigo'?'Enviámos um código para '+em+'. Se não o vires, procura no spam.':m==='recuperar'?'Enviamos-te um código para escolheres uma palavra-passe nova.':m==='novo'?(CT.ok?'Escolhe a tua palavra-passe nova.':'Se houver uma conta com '+em+', chega lá um código. Procura também no spam.'):'A tua coleção Pokémon, carta a carta.'}</p>
+  ${abas?`<div class="en-abas" role="tablist" data-m="${m}"><button type="button" role="tab" data-ct="criar" aria-selected="${m==='criar'}">Criar conta</button><button type="button" role="tab" data-ct="entrar" aria-selected="${m==='entrar'}">Entrar</button><i></i></div>`:''}
+  <p class="en-geral${aviso?' av':''}" id="en-e0" role="alert">${ctEsc(aviso||'')}</p>
   <form id="en-f" novalidate>
-    <label for="en-mail">Email</label>
-    <div class="en-c"><input id="en-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nome@gmail.com" aria-describedby="en-e1"></div><p class="en-erro" id="en-e1" role="alert"></p>
-    <label for="en-pass">Palavra-passe</label>
-    <div class="en-c"><input id="en-pass" type="password" autocomplete="off" aria-describedby="en-e2 en-av"><button type="button" class="en-ver" data-ct="ver" aria-pressed="false" aria-label="Mostrar palavra-passe">${CT_OLHO}</button></div><p class="en-erro" id="en-e2" role="alert"></p>
-    <p class="en-aviso" id="en-av"><b>Versão de demonstração.</b> A palavra-passe não é guardada nem verificada. Não uses a do teu Gmail.</p>
-    <button class="en-ir" type="submit"></button>
+    ${mail?`<label for="en-mail">Email</label><div class="en-c"><input id="en-mail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="nome@gmail.com" value="${ctEsc(CT.email)}" aria-describedby="en-e1"></div><p class="en-erro" id="en-e1" role="alert"></p>`:`<input type="email" name="email" autocomplete="username" value="${ctEsc(CT.email)}" hidden>`}
+    ${cod?`<label for="en-cod">Código do email</label><div class="en-c"><input id="en-cod" class="en-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-describedby="en-e3"></div><p class="en-erro" id="en-e3" role="alert"></p>`:''}
+    ${pass?`<label for="en-pass">Palavra-passe${m==='novo'?' nova':''}</label><div class="en-c"><input id="en-pass" name="password" type="password" autocomplete="${nova?'new-password':'current-password'}" maxlength="72" placeholder="${nova?'Pelo menos 8 caracteres':'A tua palavra-passe'}" aria-describedby="en-e2"><button type="button" class="en-ver" data-ct="ver" aria-pressed="false" aria-label="Mostrar palavra-passe">${CT_OLHO}</button></div><p class="en-erro" id="en-e2" role="alert"></p>`:''}
+    ${m==='entrar'?'<button type="button" class="en-liga" data-ct="recuperar">Esqueci-me da palavra-passe</button>':''}
+    ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos só o teu email e a palavra-passe cifrada, num servidor na União Europeia. As tuas cartas ficam neste aparelho.</p>':''}
+    <button class="en-ir" type="submit">${CTM[m][0]}</button>
   </form>
-  <button type="button" class="en-sem" data-ct="sem">Continuar sem conta</button></div>`;
-  ctModo(CT.modo);
+  ${cod?`<button type="button" class="en-sem" data-ct="reenviar" id="en-re">Enviar outro código</button>${m==='codigo'?'<p class="en-aviso" style="text-align:center">Se já tinhas conta com este email, não recebes código: volta atrás e entra.</p>':''}`:''}
+  <button type="button" class="en-sem" data-ct="${abas?'sem':'atras'}">${abas?'Continuar sem conta':'Voltar'}</button>`;
+  if(cod)ctRelogio();
 }
-function ctModo(m){
-  CT.modo=m;const d=document.getElementById('entrada');
-  d.querySelector('.en-abas').dataset.m=m;
-  d.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ct===m)));
-  d.querySelector('.en-ir').textContent=m==='criar'?'Criar conta':'Entrar';
-  d.querySelector('#en-pass').placeholder=m==='criar'?'Pelo menos 8 caracteres':'A tua palavra-passe';
-  d.querySelectorAll('.en-erro').forEach(e=>e.textContent='');d.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+/* um minuto entre emails */
+let ctRT;function ctRelogio(){
+  clearInterval(ctRT);const f=()=>{const b=document.getElementById('en-re');if(!b)return clearInterval(ctRT);const n=Math.ceil(((CT.env||0)+6e4-Date.now())/1e3);b.disabled=n>0;b.textContent=n>0?`Enviar outro código (${n} s)`:'Enviar outro código';if(n<=0)clearInterval(ctRT)};f();ctRT=setInterval(f,1000);
 }
-function ctGuardar(o){
-  try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}
-  const d=document.getElementById('entrada');d.classList.add('sai');document.documentElement.classList.remove('fechada');
-  setTimeout(()=>d.remove(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:380);
+function ctFecha(){
+  clearInterval(ctRT);const d=document.getElementById('entrada');if(d){d.classList.add('sai');document.documentElement.classList.remove('fechada');setTimeout(()=>{if(d.classList.contains('sai'))d.remove()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:380)}
   if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render();
 }
-document.addEventListener('submit',e=>{
-  if(e.target.id!=='en-f')return;e.preventDefault();
-  const m=document.getElementById('en-mail'),p=document.getElementById('en-pass'),erro=(c,id,t)=>{document.getElementById(id).textContent=t;if(t)c.setAttribute('aria-invalid','true');else c.removeAttribute('aria-invalid')};
-  const email=m.value.trim(),okM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)&&email.length<200,okP=p.value.length>=(CT.modo==='criar'?8:1);
-  erro(m,'en-e1',okM?'':'Confirma o email: parece incompleto.');
-  erro(p,'en-e2',okP?'':CT.modo==='criar'?'Usa pelo menos 8 caracteres.':'Escreve a palavra-passe.');
-  if(!okM)return m.focus();if(!okP)return p.focus();
-  p.value='';ctGuardar({tipo:'demo',email});
-});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-ct]');if(!b)return;const a=b.dataset.ct;
-  if(a==='criar'||a==='entrar')ctModo(a);
+function ctGuardar(o){try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}ctPoeEspera();ctFecha()}
+function ctEntrou(u,msg){CT.ok=false;CT.email='';ctGuardar({tipo:'conta',email:u.email,uid:u.id});if(msg&&typeof toast==='function')toast(msg)}
+function ctFora(aviso){try{localStorage.removeItem(LSU);localStorage.removeItem(LSSB)}catch(x){}ctPoeEspera();CT.modo='entrar';CT.ok=false;ctMostrar(aviso);document.getElementById('entrada').scrollTop=0;if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render()}
+async function ctEnvia(){
+  const g=i=>document.getElementById(i),mail=g('en-mail'),pas=g('en-pass'),cod=g('en-cod'),m=CT.modo,bt=document.querySelector('.en-ir');if(CT.ocupado)return;
+  const erro=(c,id,t)=>{g(id).textContent=t;t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');if(t&&!mau)mau=c};let mau=null;g('en-e0').textContent='';g('en-e0').className='en-geral';
+  if(mail){CT.email=mail.value.trim();erro(mail,'en-e1',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CT.email)&&CT.email.length<200?'':'Confirma o email: parece incompleto.')}
+  const c=cod?cod.value.replace(/\D/g,''):'';if(cod)erro(cod,'en-e3',c.length>=6?'':'Escreve o código que está no email.');
+  if(pas)erro(pas,'en-e2',m==='entrar'?(pas.value?'':'Escreve a palavra-passe.'):pas.value.length>=8?'':'Usa pelo menos 8 caracteres.');
+  if(mau)return mau.focus();
+  const email=CT.email,password=pas?pas.value:'';CT.ocupado=true;bt.disabled=true;bt.setAttribute('aria-busy','true');bt.textContent='Um momento…';
+  try{
+    const{auth}=await ctSb(),x=r=>{if(r.error)throw r.error;return r.data};
+    if(m==='criar'){const d=x(await auth.signUp({email,password}));if(d.session)return ctEntrou(d.user,'Conta criada');CT.env=Date.now();ctPoeEspera('codigo');return ctModo('codigo')}
+    if(m==='entrar')return ctEntrou(x(await auth.signInWithPassword({email,password})).user,'Bem-vindo de volta');
+    if(m==='codigo')return ctEntrou(x(await auth.verifyOtp({email,token:c,type:'signup'})).user,'Conta criada');
+    if(m==='recuperar'){x(await auth.resetPasswordForEmail(email));CT.env=Date.now();CT.ok=false;ctPoeEspera('novo');return ctModo('novo')}
+    if(m==='novo'){if(!CT.ok){x(await auth.verifyOtp({email,token:c,type:'recovery'}));CT.ok=true}const d=x(await auth.updateUser({password}));return ctEntrou(d.user,'Palavra-passe alterada')}
+  }catch(e){
+    if(e.code==='email_not_confirmed'){CT.modo='codigo';ctPoeEspera('codigo');CT.env=0;return ctModo('codigo','Falta confirmar o teu email. Pede outro código se já não tiveres o primeiro.')}
+    if(m==='novo'&&CT.ok&&!CT.okv){CT.okv=1;ctModo('novo');CT.okv=0}
+    const t=document.getElementById('en-e0');if(t)t.textContent=ctErro(e);
+  }finally{
+    CT.ocupado=false;const b=document.querySelector('.en-ir');if(b){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=CTM[CT.modo][0]}
+  }
+}
+async function ctReenvia(){
+  const b=document.getElementById('en-re'),e0=document.getElementById('en-e0');b.disabled=true;e0.textContent='';e0.className='en-geral';
+  try{const{auth}=await ctSb(),r=CT.modo==='codigo'?await auth.resend({type:'signup',email:CT.email}):await auth.resetPasswordForEmail(CT.email);if(r.error)throw r.error;CT.env=Date.now();ctPoeEspera(CT.modo);ctRelogio()}
+  catch(e){b.disabled=false;e0.textContent=ctErro(e)}
+}
+document.addEventListener('submit',e=>{if(e.target.id==='en-f'){e.preventDefault();ctEnvia()}});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ct]');if(!b||CT.ocupado)return;const a=b.dataset.ct;
+  if(a==='criar'||a==='entrar'||a==='recuperar')ctModo(a);
   else if(a==='sem')ctGuardar({tipo:'sem'});
+  else if(a==='abrir'){CT.modo='criar';ctMostrar()}
+  else if(a==='reenviar')ctReenvia();
+  else if(a==='atras'){
+    /* a meio de mudar a palavra-passe já há sessão aberta: quem não estava dentro sai */
+    if(CT.ok&&(ctLer()||{}).tipo!=='conta'){try{const s=await ctSb();CT.sair=true;await s.auth.signOut({scope:'local'})}catch(x){}CT.sair=false}
+    CT.ok=false;ctPoeEspera();if((ctLer()||{}).tipo==='conta')ctFecha();else ctModo('entrar');
+  }
+  else if(a==='mudar'){CT.email=ctLer().email;CT.modo='recuperar';ctMostrar()}
   else if(a==='ver'){const p=document.getElementById('en-pass'),v=p.type==='password';p.type=v?'text':'password';b.setAttribute('aria-pressed',String(v));b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe')}
-  else if(a==='sair'){try{localStorage.removeItem(LSU)}catch(x){}CT.modo='entrar';ctMostrar();document.getElementById('entrada').scrollTop=0}
+  else if(a==='sair')confirmSheet('Sair da conta?','As cartas continuam neste aparelho.','Sair',async()=>{CT.sair=true;try{await(await ctSb()).auth.signOut({scope:'local'})}catch(x){}CT.sair=false;closeSheet();ctFora()});
+  else if(a==='apagar')confirmSheet('Apagar a conta?','O teu email e a tua conta são apagados do servidor, sem volta. As cartas continuam neste aparelho.','Apagar conta',async()=>{
+    const y=document.getElementById('cf-yes');if(y)y.disabled=true;
+    try{
+      const s=await ctSb(),r=await s.rpc('apagar_conta');if(r.error)throw r.error;const m=ctLer().email.toLowerCase();
+      try{const t=JSON.parse(localStorage.getItem('cartas-pokemon-com')||'{}');delete t[m];localStorage.setItem('cartas-pokemon-com',JSON.stringify(t))}catch(x){}
+      CT.sair=true;try{await s.auth.signOut({scope:'local'})}catch(x){}CT.sair=false;closeSheet();ctFora('A tua conta foi apagada.');
+    }catch(x){if(y)y.disabled=false;toast(ctErro(x))}
+  });
 });
 /* cartão no separador Mais */
 function ctCartao(){
-  const c=ctLer(),demo=c&&c.tipo==='demo';
-  return`<div class="card2"><p><b>Conta</b><br><span class="note">${demo?'Entraste como <b>'+ctEsc(c.email)+'</b>. ':'Estás a usar a app sem conta. '}As contas ainda são de demonstração: não protegem as cartas nem as passam para outro aparelho.</span></p><button class="btn alt wide" data-ct="sair">${demo?'Sair':'Criar conta ou entrar'}</button></div>`;
+  const c=ctLer(),on=c&&c.tipo==='conta';
+  return`<div class="card2"><p><b>Conta</b> ${info('Conta','As cartas ainda ficam só neste aparelho. Para as passares para outro, usa a cópia de segurança.')}<br><span class="note">${on?'Entraste como <b>'+ctEsc(c.email)+'</b>.':'Estás a usar a app sem conta.'}</span></p>${on?'<div class="btns"><button class="btn alt" data-ct="mudar">Mudar palavra-passe</button><button class="btn alt" data-ct="sair">Sair</button></div><button class="en-liga" data-ct="apagar">Apagar conta</button>':'<button class="btn alt wide" data-ct="abrir">Criar conta ou entrar</button>'}</div>`;
 }
-if(!ctLer())ctMostrar();
+/* arranque */
+(()=>{
+  const c=ctLer(),w=ctEspera();
+  if(c&&c.tipo==='conta'){
+    /* confirma a sessão sem bloquear a app; sem internet fica tudo como está */
+    ctSb().then(s=>s.auth.getSession()).then(r=>{if(r.error&&/Retryable|fetch/i.test(r.error.name+r.error.message))return;if(!r.data.session&&navigator.onLine!==false&&(ctLer()||{}).tipo==='conta'&&!ctAberto())ctFora('A tua sessão terminou. Entra outra vez.')}).catch(()=>{});
+    return;
+  }
+  if(w){CT.email=w.email;CT.modo=w.modo;CT.env=w.h;return ctMostrar()}
+  if(c&&c.tipo==='demo'){CT.email=c.email;CT.modo='criar';return ctMostrar('As contas agora são a sério. Cria a tua para continuares. As tuas cartas estão guardadas.')}
+  if(!c)ctMostrar();
+})();

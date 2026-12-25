@@ -10,7 +10,7 @@ const coFmt=c=>c.slice(0,4)+'-'+c.slice(4);
 const coLimpa=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
 /* ---------- dados, separados por conta ---------- */
-const coEmail=()=>{const c=ctLer();return c&&c.tipo==='demo'?c.email.toLowerCase():''};
+const coEmail=()=>{const c=ctLer();return c&&c.tipo==='conta'?c.email.toLowerCase():''};
 const coTudo=()=>{try{const j=JSON.parse(localStorage.getItem(LSCO)||'{}');return j&&typeof j==='object'?j:{}}catch(e){return{}}};
 let _eu=null,_euK='';
 function coEu(){const k=coEmail();if(!k)return null;if(_euK!==k||!_eu){_euK=k;_eu=Object.hasOwn(coTudo(),k)?coTudo()[k]:null}return _eu}
