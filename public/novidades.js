@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-26.6',d:'2026-12-26',
+   pt:['Escolhe as coleções que os amigos veem','Se tens mais de uma coleção, decides uma a uma quais aparecem aos teus amigos. Em Mais → Coleções → Gerir coleções, liga ou desliga «Mostrar aos amigos». As coleções novas começam escondidas.'],
+   en:['Choose which collections friends see','If you have more than one collection, you decide one by one which ones your friends can see. In More → Collections → Manage collections, turn “Show to friends” on or off. New collections start hidden.'],
+   es:['Elige qué colecciones ven tus amigos','Si tienes más de una colección, decides una a una cuáles ven tus amigos. En Más → Colecciones → Gestionar colecciones, activa o desactiva «Mostrar a los amigos». Las colecciones nuevas empiezan ocultas.'],
+   fr:['Choisis les collections que tes amis voient','Si tu as plusieurs collections, tu décides une par une lesquelles tes amis voient. Dans Plus → Collections → Gérer les collections, active ou désactive « Montrer aux amis ». Les nouvelles collections sont masquées au départ.']},
   {v:'2026-12-26.5',d:'2026-12-26',
    pt:['As fotos também vão para a conta','As fotos que tiras às cartas passam a aparecer em todos os aparelhos onde entras com o teu email. Ficam num espaço privado: só tu as vês. Podes desligar em Mais → Conta.'],
    en:['Photos go to your account too','The photos you take of your cards now show up on every device where you sign in with your email. They’re kept in a private space: only you can see them. You can turn this off in More → Account.'],

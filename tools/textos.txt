@@ -508,7 +508,7 @@ Perfil|Profile|Perfil|Profil
 Não foi possível abrir este perfil.|This profile couldn't be opened.|No se ha podido abrir este perfil.|Impossible d'ouvrir ce profil.
 O meu perfil|My profile|Mi perfil|Mon profil
 Mais opções|More options|Más opciones|Plus d'options
-É assim que os outros veem o teu perfil.|This is how others see your profile.|Así ven los demás tu perfil.|C'est ainsi que les autres voient ton profil.
+É assim que os teus amigos veem o teu perfil.|This is how your friends see your profile.|Así ven tus amigos tu perfil.|C'est ainsi que tes amis voient ton profil.
 A tua coleção está escondida. Só tu vês as cartas abaixo.|Your collection is hidden. Only you can see the cards below.|Tu colección está oculta. Solo tú ves las cartas de abajo.|Ta collection est masquée. Toi seul vois les cartes ci-dessous.
 Mostrar o meu QR|Show my QR|Mostrar mi QR|Afficher mon QR
 Mensagem|Message|Mensaje|Message
@@ -518,7 +518,16 @@ Alguns sets não puderam ser lidos, porque as duas apps têm versões diferentes
 Código {a}|Code {a}|Código {a}|Code {a}
 Esta pessoa não mostra a coleção.|This person doesn't show their collection.|Esta persona no muestra la colección.|Cette personne ne montre pas sa collection.
 Para trocar ({n})|To trade ({n})|Para cambiar ({n})|À échanger ({n})
-Coleções ({n})|Collections ({n})|Colecciones ({n})|Collections ({n})
+Coleção ({n} sets)|Collection ({n} sets)|Colección ({n} sets)|Collection ({n} sets)
+Coleção ({n} set)|Collection ({n} set)|Colección ({n} set)|Collection ({n} set)
+Esta pessoa não tem cartas à mostra.|This person has no cards on show.|Esta persona no tiene cartas a la vista.|Cette personne n'a pas de cartes visibles.
+Mostrar aos amigos|Show to friends|Mostrar a los amigos|Montrer aux amis
+Os amigos veem o nome da coleção, as cartas e as repetidas. Nunca veem preços, notas nem fotos.|Friends see the collection's name, cards and duplicates. They never see prices, notes or photos.|Los amigos ven el nombre de la colección, las cartas y las repetidas. Nunca ven precios, notas ni fotos.|Tes amis voient le nom de la collection, les cartes et les doubles. Ils ne voient jamais les prix, les notes ni les photos.
+Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.|You hid your collection in your profile. To show it, go to Community → your profile → Edit.|Ocultaste la colección en tu perfil. Para mostrarla, ve a Comunidad → tu perfil → Editar.|Tu as masqué ta collection dans ton profil. Pour la montrer, va dans Communauté → ton profil → Modifier.
+Os amigos já podem ver esta coleção|Friends can now see this collection|Los amigos ya pueden ver esta colección|Tes amis peuvent maintenant voir cette collection
+Só tu vês esta coleção|Only you can see this collection|Solo tú ves esta colección|Toi seul vois cette collection
+Escolher coleções|Choose collections|Elegir colecciones|Choisir les collections
+Nenhuma coleção está à mostra. Os amigos não veem as tuas cartas.|No collection is visible. Friends don't see your cards.|Ninguna colección está visible. Los amigos no ven tus cartas.|Aucune collection n'est visible. Tes amis ne voient pas tes cartes.
 Ainda sem cartas.|No cards yet.|Aún sin cartas.|Pas encore de cartes.
 Só as que me faltam ({n})|Only the ones I'm missing ({n})|Solo las que me faltan ({n})|Seulement celles qui me manquent ({n})
 Falta-te|You need it|Te falta|Il te la faut

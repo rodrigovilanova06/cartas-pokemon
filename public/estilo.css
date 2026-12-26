@@ -67,7 +67,7 @@ body.cat{background:var(--bg)}
 .pkrow.on .pkchk{background:var(--acc);color:var(--accink)}
 .fstar{color:#e8960c}
 .shero .ibtn[aria-pressed=true]{color:#ffd35c}
-.colrow.cur{outline:2px solid var(--acc);outline-offset:-2px;border-radius:22px}
+.colg{border-bottom:1px solid var(--line)}.colg:last-child{border:0}.colg .item{border:0}.colg.cur{outline:2px solid var(--acc);outline-offset:-2px;border-radius:22px}
 .eyebrow{position:relative;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .hstats{position:relative;display:flex;gap:10px;margin-top:16px}
 .hstats div{flex:1;background:rgba(255,255,255,.18);border-radius:16px;padding:10px 12px}
@@ -542,3 +542,5 @@ h2 .inf{margin:-14px -12px}
 .nvl{display:grid;gap:10px;margin-bottom:12px}.nvi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px}.nvi small{color:var(--mute);font-size:13px}.nvi small b{color:var(--accink);background:var(--acc);border-radius:99px;padding:2px 8px;font-size:11.5px;margin-left:6px}.nvi h4{margin:4px 0 4px;font-size:17px;line-height:1.3}.nvi p{margin:0;font-size:15px;line-height:1.45}.nvi.nova{border-color:var(--acc)}.nvi .cocit{margin:8px 0 0;font-size:14px}.nvi details{margin-top:8px;font-size:14px}.nvi summary{min-height:36px;display:flex;align-items:center;color:var(--acc);font-weight:600;cursor:pointer}.nvi .btns{margin:10px 0 0}
 .avc{margin:12px 0}
 #nav [data-v=more]{position:relative}.cofr>.t small{white-space:normal}
+.colam{padding:0 6px 8px 14px;font-weight:500}.colam:has(:disabled){opacity:.55}
+.cocn{margin:18px 4px 8px;font-size:17px;overflow-wrap:anywhere}

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.5';
+const VERSAO='2026-12-26.6';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -44,7 +44,10 @@ const store={cols:[{id:'col',name:'A minha coleção'}],active:'col'};
 try{const c=JSON.parse(localStorage.getItem(LSC)||'null');if(Array.isArray(c)&&c.length)store.cols=c;const a=localStorage.getItem(LSA);if(a&&store.cols.some(x=>x.id===a))store.active=a}catch(e){}
 const lsKey=()=>store.active==='col'?LS:LS+'-'+store.active;
 const colName=()=>(store.cols.find(c=>c.id===store.active)||store.cols[0]).name;
-function saveCols(){try{localStorage.setItem(LSC,JSON.stringify(store.cols));localStorage.setItem(LSA,store.active)}catch(e){}siAviso()}
+function saveCols(){try{localStorage.setItem(LSC,JSON.stringify(store.cols));localStorage.setItem(LSA,store.active)}catch(e){}siAviso();if(typeof soVitrine==='function')soVitrine()}
+/* que coleções os amigos veem (`am`). Sem escolha feita, só a primeira; as novas nascem escondidas. Antes de juntar ou tirar uma, colFixa grava o que valia, para nenhuma passar a visível sozinha */
+const colAm=c=>c.am===undefined?c===store.cols[0]&&store.cols.every(x=>x.am===undefined):!!c.am;
+function colFixa(){const v=store.cols.map(colAm);store.cols.forEach((c,i)=>{c.am=v[i]?1:0})}
 /* avisa a conta de que algo mudou (nuvem.js carrega depois) */
 function siAviso(){if(typeof siMarca==='function')siMarca()}
 const $=s=>document.querySelector(s);
@@ -141,8 +144,10 @@ function switchCol(id){
   closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());cqVer();atualizarPrecos();
 }
 function colsSheet(){
+  const eu=typeof coEu==='function'&&coEu();
   openSheet(`<h3>As minhas coleções</h3>
-  <div class="list">${store.cols.map(c=>`<button class="item colrow${c.id===store.active?' cur':''}" data-act="pickCol" data-id="${esc(c.id)}"><span class="t"><b>${esc(c.name)}</b><small>${c.id===store.active?'Em uso':'Tocar para abrir'}</small></span></button>`).join('')}</div>
+  <div class="list">${store.cols.map(c=>`<div class="colg${c.id===store.active?' cur':''}"><button class="item colrow" data-act="pickCol" data-id="${esc(c.id)}"><span class="t"><b>${esc(c.name)}</b><small>${c.id===store.active?'Em uso':'Tocar para abrir'}</small></span></button>${eu?`<label class="coch colam"><input type="checkbox" data-act="colAm" data-id="${esc(c.id)}" ${colAm(c)?'checked':''} ${eu.mostra?'':'disabled'}> <span>Mostrar aos amigos</span></label>`:''}</div>`).join('')}</div>
+  ${eu?`<p class="note">${eu.mostra?'Os amigos veem o nome da coleção, as cartas e as repetidas. Nunca veem preços, notas nem fotos.':'Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.'}</p>`:''}
   <div class="btns"><button class="btn alt" data-act="renameCol">Renomear esta</button><button class="btn" data-act="newCol">+ Nova coleção</button></div>
   ${store.cols.length>1?'<div class="btns"><button class="btn danger" data-act="delCol">Apagar esta coleção</button></div>':''}
   <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
@@ -959,9 +964,10 @@ const A={
   pkDone(){bkOpen(true)},
   pkTog(t){const num=t.dataset.num,i=BK.e.findIndex(e=>e.setId===PK.setId&&e.num===num);if(i>=0)BK.e.splice(i,1);else bkAdd(PK.setId,num);t.classList.toggle('on',i<0);t.querySelector('.pkchk').textContent=i<0?'✓':'+';$('#pk-done').textContent='Concluir ('+bkCopies()+' no bloco)'},
   pickCol(t){if(t.dataset.id===store.active)return closeSheet();switchCol(t.dataset.id)},
-  newCol(){colForm('Nova coleção','',n=>{const id=uid();store.cols.push({id,name:n});switchCol(id)})},
+  newCol(){colForm('Nova coleção','',n=>{const id=uid();colFixa();store.cols.push({id,name:n,am:0});switchCol(id)})},
+  colAm(t){const c=store.cols.find(x=>x.id===t.dataset.id);if(!c)return;colFixa();c.am=t.checked?1:0;saveCols();soVitrine(300);render();toast(t.checked?'Os amigos já podem ver esta coleção':'Só tu vês esta coleção')},
   renameCol(){colForm('Renomear coleção',colName(),n=>{store.cols.find(x=>x.id===store.active).name=n;saveCols();render();colsSheet()})},
-  delCol(){confirmSheet('Apagar esta coleção?','Apaga «'+colName()+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.'+(siOn()?' Também sai da conta e dos teus outros aparelhos.':''),'Apagar coleção',()=>{siApagou();const id=store.active;Object.values(S.cards).forEach(fotosApagar);try{localStorage.removeItem(lsKey())}catch(e){}store.cols=store.cols.filter(c=>c.id!==id);switchCol(store.cols[0].id)})},
+  delCol(){confirmSheet('Apagar esta coleção?','Apaga «'+colName()+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.'+(siOn()?' Também sai da conta e dos teus outros aparelhos.':''),'Apagar coleção',()=>{siApagou();const id=store.active;Object.values(S.cards).forEach(fotosApagar);try{localStorage.removeItem(lsKey())}catch(e){}colFixa();store.cols=store.cols.filter(c=>c.id!==id);switchCol(store.cols[0].id)})},
   wipe(){confirmSheet('Apagar tudo?','Remove todos os sets e cartas desta coleção. Exporta primeiro se quiseres guardar uma cópia.'+(siOn()?' Também saem da conta e dos teus outros aparelhos.':''),'Apagar tudo',()=>{siApagou();Object.values(S.cards).forEach(fotosApagar);S.sets={};S.cards={};persist();S.view='home';render();toast('Tudo apagado')})}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});

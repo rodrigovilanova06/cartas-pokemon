@@ -73,8 +73,8 @@ const siLimpa=c=>{const o=siF(c);SI_SO.forEach(k=>delete o[k]);o.acqs=c.acqs.map
 const siVazio=e=>Object.values(e.docs).every(d=>!Object.keys(d.sets).length&&!Object.values(d.cards).some(c=>c.acqs&&c.acqs.length));
 function siMapa(e){
   const m={},p=(k,v)=>{if(v&&SI_CH.test(k))m[k]=v};
-  e.cols.forEach(({id,name})=>{
-    p('col/'+id,{name});const t=e.T[id];if(t){const q={...t};delete q.foto10;p('conq/'+id,q)}
+  e.cols.forEach(({id,name,am})=>{
+    p('col/'+id,am===undefined?{name}:{name,am});const t=e.T[id];if(t){const q={...t};delete q.foto10;p('conq/'+id,q)}
     Object.entries(e.docs[id].sets).forEach(([k,s])=>p('set/'+id+'/'+k,s));
     Object.entries(e.docs[id].cards).forEach(([k,c])=>{if(c&&c.acqs&&c.acqs.length)p('carta/'+id+'/'+k,siLimpa(c))});
   });
@@ -89,12 +89,13 @@ function siRele(){
   store.active=store.cols.some(x=>x.id===a)?a:store.cols.some(x=>x.id===g)?g:store.cols[0].id;
   loadLocal();S.htab=h;nomesOficiais();tmAplica();if(S.view==='set'&&!getSet(S.setId))S.view=S.from='home';
   if(!(S.view==='comm'&&(CO.pag||document.getElementById('co-boas'))))keepY(render);if(CAT.ready){cqVer();precosJa()}
+  if(typeof soVitrine==='function')soVitrine(); /* o que os amigos veem pode ter mudado noutro aparelho */
 }
 /* passa para o aparelho o que mudou na conta */
 function siAplica(e,mud){
   const toca=new Set(),sai=[],W={};let T=null,cor;
   Object.keys(mud).filter(k=>k.startsWith('col/')&&mud[k]).sort((a,b)=>(b==='col/col')-(a==='col/col')||a.localeCompare(b)).forEach(k=>{
-    const id=k.slice(4),c=e.cols.find(x=>x.id===id),name=String(mud[k].name||'').slice(0,40)||'Coleção';if(c)c.name=name;else{e.cols.push({id,name});e.docs[id]=e.docs[id]||{sets:{},cards:{}}}});
+    const id=k.slice(4),c=e.cols.find(x=>x.id===id),name=String(mud[k].name||'').slice(0,40)||'Coleção',am=mud[k].am,v=am===undefined?{}:{am:am?1:0};if(c){delete c.am;Object.assign(c,{name},v)}else{e.cols.push({id,name,...v});e.docs[id]=e.docs[id]||{sets:{},cards:{}}}});
   Object.entries(mud).forEach(([k,v])=>{
     const[t,col,id]=k.split('/'),d=e.docs[col];
     if(t==='cor')cor=v;
@@ -242,7 +243,7 @@ Object.assign(A,{
     closeSheet();if(!siConta())return;
     try{
       saveLocal();const e=siLe(),m={},cols=[],T=e.T;
-      e.cols.forEach(({id,name})=>{const d=e.docs[id],n=uid();m[siKey(id)]=null;if(!Object.keys(d.cards).length&&!Object.keys(d.sets).length)return;m[siKey(n)]=JSON.stringify(d);cols.push({id:n,name:(name.slice(0,22)+' '+tx('(deste aparelho)'))});if(T[id])T[n]=T[id];delete T[id]});
+      e.cols.forEach(({id,name})=>{const d=e.docs[id],n=uid();m[siKey(id)]=null;if(!Object.keys(d.cards).length&&!Object.keys(d.sets).length)return;m[siKey(n)]=JSON.stringify(d);cols.push({id:n,name:(name.slice(0,22)+' '+tx('(deste aparelho)')),am:0});if(T[id])T[n]=T[id];delete T[id]});
       siEscreve({...m,[LSC]:JSON.stringify(cols),[LSA]:cols[0].id,[LSQ]:JSON.stringify(T)});siAdota();store.active='';siRele();siSinc();
     }catch(x){toast('Não há espaço neste aparelho para as cartas da conta.')}
   },

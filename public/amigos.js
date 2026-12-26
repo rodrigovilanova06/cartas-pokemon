@@ -145,12 +145,13 @@ async function soColecao(id){
   }catch(x){delete SO.visto[id]}
 }
 /* quando a coleção muda, os amigos passam a ver a nova */
-function soVitrine(){
+function soVitrine(ms=6000){
+  const q=Date.now()+ms;if(SO.vit&&SO.vitQ<=q)return;SO.vitQ=q; /* nunca adia um envio já marcado */
   clearTimeout(SO.vit);SO.vit=setTimeout(async()=>{
-    SO.vit=0;    const e=coEu();if(!e||!e.reg||!e.mostra||!CAT.ready||!soLigado()||store.active!==store.cols[0].id)return;
+    SO.vit=0;const e=coEu();if(!e||!e.reg||!e.mostra||!CAT.ready||!soLigado())return;
     const c=coVitrine();if(c.length>100000||e.vitH===coHash(c)+'.'+c.length)return;
     try{await soRpc('co_vitrine',{p_col:c});const x=coEu();if(x){x.vitH=coHash(c)+'.'+c.length;coGrava()}}catch(x){}
-  },6000);
+  },ms);
 }
 
 /* ---------- pedidos ---------- */

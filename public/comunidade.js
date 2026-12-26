@@ -19,21 +19,42 @@ const coHash=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.im
 
 
 /* ---------- pessoas: {id,nome,cor,bio,esconde,col:[{s,q:[cópias por posição]}]} ---------- */
-function coMinha(){return mySets().filter(s=>s.catalog).sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(s=>({s,q:trEstado(s).map(x=>x.falta?0:1+x.extra)}))}
+const coCartas=()=>mySets().filter(s=>s.catalog).sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(s=>({s,q:trEstado(s).map(x=>x.falta?0:1+x.extra)}));
+/* as coleções que os amigos veem: a que está em uso lê-se da memória, as outras do que está gravado (troca-se S por um instante) */
+function coMinhas(){
+  return store.cols.filter(colAm).map(c=>{
+    if(c.id===store.active)return{nome:c.name,col:coCartas()};
+    const a=[S.sets,S.cards];
+    try{const j=JSON.parse(localStorage.getItem(siKey(c.id))||'null')||{};S.sets=j.sets||{};S.cards=j.cards||{};_cb=null;return{nome:c.name,col:coCartas()}}
+    catch(e){return{nome:c.name,col:[]}}
+    finally{[S.sets,S.cards]=a;_cb=null}
+  }).filter(c=>c.col.length);
+}
+/* várias coleções somadas por set. Repetida é a que está a mais dentro de uma coleção, como no resto da app: uma em cada não conta como repetida */
+function coJunta(cols){
+  if(cols.length===1)return cols[0].col;const m=new Map();
+  cols.forEach(c=>c.col.forEach(({s,q})=>{const o=m.get(s.id);if(!o)m.set(s.id,{s,q:[...q]});else q.forEach((n,i)=>{if(n)o.q[i]=o.q[i]?o.q[i]+n-1:n})}));
+  return[...m.values()].sort((a,b)=>String(b.s.date).localeCompare(String(a.s.date)));
+}
 function coPessoa(id){
-  const eu=coEu();if(eu&&id===eu.id)return{id,nome:eu.nome,cor:eu.cor,bio:eu.bio||'',eu:true,esconde:!eu.mostra,col:coMinha()};
+  const eu=coEu();if(eu&&id===eu.id){const cols=coMinhas();return{id,nome:eu.nome,cor:eu.cor,bio:eu.bio||'',eu:true,esconde:!eu.mostra,cols,col:coJunta(cols)}}
   if(CO.P[id])return CO.P[id];
   const a=eu&&eu.amigos.find(p=>p.id===id),q=a&&a.sv?a:soAcha(id)||(CO.achado&&CO.achado.id===id?CO.achado:null)||(eu&&eu.gente&&Object.hasOwn(eu.gente,id)?eu.gente[id]:null);
   const o=a&&a.dados?coLer('#amigo='+a.dados):null;
   /* do servidor: nome, cor e texto vêm de lá; as cartas só se forem amigos e a pessoa as mostrar */
-  if(q)return CO.P[id]={id,nome:q.nome,cor:q.cor,bio:q.bio||'',col:o?o.col:[],outra:o?o.outra:0,esconde:!o||!q.mostra,porVir:!!(a&&a.sv&&a.mostra&&!o)};
+  if(q)return CO.P[id]={id,nome:q.nome,cor:q.cor,bio:q.bio||'',col:o?o.col:[],cols:o?o.cols:[],outra:o?o.outra:0,esconde:!o||!q.mostra,porVir:!!(a&&a.sv&&a.mostra&&!o)};
   return o?CO.P[id]={...o,visto:a.visto}:null;
 }
-/* que cartas tenho e quantas, em pouco espaço: sem preços, notas nem fotos */
-const coVitrine=()=>coMinha().map(({s,q})=>{
-  let b='';for(let i=0;i<q.length;i+=6){let v=0;for(let j=0;j<6;j++)v=v*2+(q[i+j]?1:0);b+=B64[v]}
-  return[s.id,s.trm,b,q.map((n,i)=>n>1?i.toString(36)+'-'+(n-1).toString(36):'').filter(Boolean).join('_')].join('.');
-}).join('~');
+/* que cartas tenho e quantas, em pouco espaço: sem preços, notas nem fotos. Com mais de uma coleção, cada uma começa por «-c.nome» (nome em base64url) */
+const co64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const coDe64=t=>{try{return new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch(e){return''}};
+function coVitrine(){
+  const l=coMinhas();
+  return l.map(c=>(l.length>1?'-c.'+co64(filtrar(c.nome))+'~':'')+c.col.map(({s,q})=>{
+    let b='';for(let i=0;i<q.length;i+=6){let v=0;for(let j=0;j<6;j++)v=v*2+(q[i+j]?1:0);b+=B64[v]}
+    return[s.id,s.trm,b,q.map((n,i)=>n>1?i.toString(36)+'-'+(n-1).toString(36):'').filter(Boolean).join('_')].join('.');
+  }).join('~')).join('~');
+}
 /* perfil dentro do link: 2~código~nome~cor~set.marca.têm.repetidas */
 function coLink(so){
   const eu=coEu(),o=['2',eu.id,encodeURIComponent(eu.nome).replace(/[.~]/g,''),COCORES.indexOf(eu.cor)];
@@ -45,15 +66,18 @@ function coLer(txt){
   const m=String(txt||'').match(/#amigo=([^\s#]+)/);if(!m||m[1].length>110000)return null;
   const p=m[1].split('~');if(p[0]!=='2'||!/^[A-HJ-NP-Z2-9]{8}$/.test(p[1]||''))return null;
   let nome='';try{nome=filtrar(decodeURIComponent(p[2]||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,20))}catch(e){}
-  if(!nome)return null;const col=[];let outra=0;
-  p.slice(4,300).forEach(g=>{
-    const[id,marca,bits,d]=g.split('.'),s=Object.hasOwn(CAT.byId,id)?CAT.byId[id]:null;if(!s)return outra++;
+  if(!nome)return null;const cols=[];let outra=0;
+  p.slice(4,2000).forEach(g=>{
+    const[id,marca,bits,d]=g.split('.');
+    if(id==='-c'){if(cols.length<30)cols.push({nome:filtrar(coDe64(marca||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,40)),col:[]});return}
+    if(!cols.length)cols.push({nome:'',col:[]});const col=cols[cols.length-1].col,s=Object.hasOwn(CAT.byId,id)?CAT.byId[id]:null;if(!s||col.some(x=>x.s===s))return outra++;
     const pos=trPos(s);if(marca!==s.trm)return outra++;
     const q=pos.map((x,i)=>{const v=B64.indexOf((bits||'')[Math.floor(i/6)]||'A');return v>0&&(v>>(5-i%6))&1?1:0});
     (d||'').split('_').forEach(t=>{const[a,b]=t.split('-'),i=parseInt(a,36),n=parseInt(b||'',36);if(i>=0&&i<q.length&&n>0)q[i]=1+Math.min(99,n)});
     col.push({s,q});
   });
-  return{id:p[1],nome,cor:COCORES[+p[3]]||COCORES[0],bio:'',col,outra,esconde:!col.length,dados:m[1]};
+  const ch=cols.filter(c=>c.col.length),col=ch.length?coJunta(ch):[];
+  return{id:p[1],nome,cor:COCORES[+p[3]]||COCORES[0],bio:'',col,cols:ch,outra,esconde:!col.length,dados:m[1]};
 }
 /* repetidas da pessoa, com indicação das que me faltam; e as minhas que lhe faltam */
 function coTrocas(p){
@@ -149,16 +173,16 @@ function coDmHtml(){
 }
 function coPerfilHtml(){
   const eu=coEu(),p=coPessoa(CO.id);if(!p)return coTopo(null,'<h1>Perfil</h1>')+'<div class="empty">Não foi possível abrir este perfil.</div>';
-  const am=soAmigo(p.id),bl=soTem('bloqs',p.id),ped=soTem('pedidos',p.id),env=soTem('enviados',p.id),esc2=p.esconde&&!p.eu;
-  let dif=0,tot=0;p.col.forEach(({q})=>q.forEach(n=>{if(n)dif++;tot+=n}));const{rep,dou}=esc2?{rep:[],dou:[]}:coTrocas(p),nr=rep.reduce((t,r)=>t+r.n,0),fa=rep.filter(r=>r.falta).length;
+  const am=soAmigo(p.id),bl=soTem('bloqs',p.id),ped=soTem('pedidos',p.id),env=soTem('enviados',p.id),vaz=!p.eu&&!p.esconde&&!p.col.length&&!p.outra,esc2=vaz||p.esconde&&!p.eu;
+  let dif=0,tot=0;p.col.forEach(({q})=>q.forEach(n=>{if(n)dif++}));p.cols.forEach(c=>c.col.forEach(({q})=>q.forEach(n=>tot+=n)));const sv=store.cols.filter(colAm).length;const{rep,dou}=esc2?{rep:[],dou:[]}:coTrocas(p),nr=rep.reduce((t,r)=>t+r.n,0),fa=rep.filter(r=>r.falta).length;
   const cab=`${coTopo(p,`<h1>${p.eu?'O meu perfil':'Perfil'}</h1>${p.eu?'<button class="ibtn" data-act="coEdita">Editar</button>':'<button class="ibtn" data-act="coMais" aria-label="Mais opções">⋯</button>'}`)}
   <div class="cocab" style="--c:${p.cor}">${coAv(p,1)}<h2 data-cru>${esc(p.nome)}</h2><p data-cru>${esc(p.bio||'')}</p><p class="cocod">Código ${coFmt(p.id)}</p><div class="hstats"><div><b>${esc2?'–':dif}</b><span>diferentes</span></div><div><b>${esc2?'–':tot}</b><span>no total</span></div><div><b>${esc2?'–':nr}</b><span>repetidas</span></div></div></div>
-  ${p.eu?`<div class="btns"><button class="btn" data-act="coQr">Mostrar o meu QR</button></div><p class="note">${eu.mostra?'É assim que os outros veem o teu perfil.':'A tua coleção está escondida. Só tu vês as cartas abaixo.'}</p>`:bl?`<div class="btns"><button class="btn alt" data-act="coDesbloq" data-id="${esc(p.id)}">Desbloquear</button></div>`:`<div class="btns">${am?`<button class="btn" data-act="coDm" data-id="${esc(p.id)}">Mensagem</button>`:ped?`<button class="btn alt" data-act="soRecusa" data-id="${esc(p.id)}">Recusar</button><button class="btn" data-act="soAceita" data-id="${esc(p.id)}">Aceitar</button>`:env?`<button class="btn alt" data-act="soRetira" data-id="${esc(p.id)}">Retirar pedido</button>`:`<button class="btn" data-act="soPede" data-id="${esc(p.id)}">Pedir amizade</button>`}${am&&(rep.length||dou.length)?`<button class="btn alt" data-act="coTroca" data-id="${esc(p.id)}">Propor troca</button>`:''}</div>`}
+  ${p.eu?`<div class="btns"><button class="btn" data-act="coQr">Mostrar o meu QR</button>${eu.mostra?'<button class="btn alt" data-act="colsSheet">Escolher coleções</button>':''}</div><p class="note">${eu.mostra?sv?'É assim que os teus amigos veem o teu perfil.':'Nenhuma coleção está à mostra. Os amigos não veem as tuas cartas.':'A tua coleção está escondida. Só tu vês as cartas abaixo.'}</p>`:bl?`<div class="btns"><button class="btn alt" data-act="coDesbloq" data-id="${esc(p.id)}">Desbloquear</button></div>`:`<div class="btns">${am?`<button class="btn" data-act="coDm" data-id="${esc(p.id)}">Mensagem</button>`:ped?`<button class="btn alt" data-act="soRecusa" data-id="${esc(p.id)}">Recusar</button><button class="btn" data-act="soAceita" data-id="${esc(p.id)}">Aceitar</button>`:env?`<button class="btn alt" data-act="soRetira" data-id="${esc(p.id)}">Retirar pedido</button>`:`<button class="btn" data-act="soPede" data-id="${esc(p.id)}">Pedir amizade</button>`}${am&&(rep.length||dou.length)?`<button class="btn alt" data-act="coTroca" data-id="${esc(p.id)}">Propor troca</button>`:''}</div>`}
   ${p.visto?`<p class="note">Cartas vistas em ${fmtDate(p.visto)}. Para atualizar, lê o QR outra vez.</p>`:''}${p.outra?'<p class="note">Alguns sets não puderam ser lidos, porque as duas apps têm versões diferentes.</p>':''}`;
   if(am)soColecao(p.id);
-  if(esc2)return cab+`<div class="empty"><p>${bl?'Bloqueaste esta pessoa.':!am?'Vês a coleção quando forem amigos.':p.porVir?'A carregar…':'Esta pessoa não mostra a coleção.'}</p></div>`;
-  const tabs=`<div class="seg stabs coptabs" role="tablist">${[['rep','Para trocar ('+nr+')'],['col','Coleções ('+p.col.length+')']].map(([k,l])=>`<button role="tab" data-act="coPtab" data-t="${k}" aria-pressed="${CO.ptab===k}">${l}</button>`).join('')}</div>`;
-  if(CO.ptab==='col')return cab+tabs+(p.col.length?`<div class="list" id="catlist">${p.col.map(({s,q},i)=>{const n=q.filter(Boolean).length;return`<button class="item" data-act="coSet" data-i="${i}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${q.length} cartas</small><span class="sbar sm" aria-hidden="true"><i style="width:${(n/q.length*100).toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`}).join('')}</div>`:'<div class="empty">Ainda sem cartas.</div>');
+  if(esc2)return cab+`<div class="empty"><p>${bl?'Bloqueaste esta pessoa.':!am?'Vês a coleção quando forem amigos.':p.porVir?'A carregar…':vaz?'Esta pessoa não tem cartas à mostra.':'Esta pessoa não mostra a coleção.'}</p></div>`;
+  const tabs=`<div class="seg stabs coptabs" role="tablist">${[['rep','Para trocar ('+nr+')'],['col','Coleção ('+p.col.length+(p.col.length===1?' set)':' sets)')]].map(([k,l])=>`<button role="tab" data-act="coPtab" data-t="${k}" aria-pressed="${CO.ptab===k}">${l}</button>`).join('')}</div>`;
+  if(CO.ptab==='col')return cab+tabs+(p.cols.length?'<div id="catlist">'+p.cols.map((c,j)=>(p.cols.length>1?`<h3 class="cocn" data-cru>${esc(c.nome||tx('Coleção'))}</h3>`:'')+`<div class="list">${c.col.map(({s,q},i)=>{const n=q.filter(Boolean).length;return`<button class="item" data-act="coSet" data-c="${j}" data-i="${i}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${n}/${q.length} cartas</small><span class="sbar sm" aria-hidden="true"><i style="width:${(n/q.length*100).toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`}).join('')}</div>`).join('')+'</div>':'<div class="empty">Ainda sem cartas.</div>');
   const l=CO.soFalta&&!p.eu?rep.filter(r=>r.falta):rep;
   return cab+tabs+(!p.eu&&fa?`<div class="seg"><button data-act="coFalta" aria-pressed="${CO.soFalta}">Só as que me faltam (${fa})</button></div>`:'')+(l.length?`<div class="list">${l.slice(0,CO.mais).map(r=>`<div class="item">${cardMini(r.s,r.k.num,true,r.k.rarity)}<span class="t"><b>${esc(r.k.name)}</b><small>#${esc(r.k.num)} · ${esc(r.s.name)}</small><span class="vers"><i class="vc">${esc(FIN_SHORT[r.f]||r.f)}</i>${r.n>1?`<i class="vc">×${r.n}</i>`:''}${!p.eu&&r.falta?'<i class="vc cofalta">Falta-te</i>':''}</span></span>${p.eu||bl||!am?'':`<button class="btn alt cosm" data-act="coPedir" data-s="${esc(r.s.id)}" data-i="${r.i}" aria-label="Pedir ${esc(r.k.name)}">Pedir</button>`}</div>`).join('')}</div>${l.length>CO.mais?`<button class="btn alt wide" data-act="coMaisR">Ver mais ${Math.min(60,l.length-CO.mais)}</button>`:''}`:'<div class="empty"><p>Sem cartas repetidas para trocar.</p></div>');
 }
@@ -218,7 +242,7 @@ Object.assign(A,{
   coTroca(t){const p=coPessoa(t.dataset.id);trReceber(coComoTroca(p));TR.com=p.id},
   coPedir(t){const s=CAT.byId[t.dataset.s],x=trPos(s)[+t.dataset.i],id=CO.id,m=tx(`Olá! Tens repetida a carta ${x.k.name} #${x.k.num} (${s.name}, ${x.f}). Queres trocar?`);if(!soAmigo(id))return;CO.rasc[id]=m;coVai('dm',id);setTimeout(()=>{const i=document.getElementById('co-txt');if(i)i.focus()},50)},
   coSet(t){
-    const p=coPessoa(CO.id),{s,q}=p.col[+t.dataset.i],pos=trPos(s),by=new Map();q.forEach((n,i)=>{if(n)by.set(pos[i].k,(by.get(pos[i].k)||0)+n)});
+    const p=coPessoa(CO.id),{s,q}=p.cols[+t.dataset.c].col[+t.dataset.i],pos=trPos(s),by=new Map();q.forEach((n,i)=>{if(n)by.set(pos[i].k,(by.get(pos[i].k)||0)+n)});
     openSheet(`<h3>${esc(s.name)}</h3><p class="note">${by.size} cartas de ${esc(p.nome)}</p><div class="cogrid">${[...by].map(([k,n])=>`<span class="cog">${cardMini(s,k.num,true,k.rarity)}${n>1?`<i>×${n}</i>`:''}<small>#${esc(k.num)}</small></span>`).join('')}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
   },
   coMais(){const id=CO.id,am=soAmigo(id),p=coPessoa(id);openSheet(`<h3 data-cru>${esc(p.nome)}</h3><div class="list">${am?`<button class="item" data-act="coTira" data-id="${esc(id)}"><span class="t">Remover dos amigos</span></button>`:''}<button class="item" data-act="coBloq" data-id="${esc(id)}"><span class="t">Bloquear</span></button><button class="item" data-act="coDenP" data-id="${esc(id)}"><span class="t">Denunciar</span></button></div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`)},
