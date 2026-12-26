@@ -127,7 +127,7 @@ function rComm(){
   setTimeout(()=>{if(S.view!=='comm')return;coPonto();if(conv){const i=document.getElementById('co-txt');if(i){coAltura(i);if(foco){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}coFim()}},0);
   if(eu&&Date.now()-(SO.hora||0)>5000)soPuxa();
   const cab=t=>`<div class="stk cotop"><h1>Comunidade</h1>${coAbas()}${t||''}</div>`;
-  if(CO.aba==='trocas'&&!CO.pag)return cab()+rDupes().replace(/<h1>.*?<\/h1>/,'');
+  if(CO.aba==='trocas'&&!CO.pag)return cab()+tfHtml()+rDupes().replace(/<h1>.*?<\/h1>/,'');
   if(!coEmail())return cab()+`<div class="empty">${COGENTE}<h2>Fala com outros colecionadores</h2><p>Cria uma conta para entrares no chat, adicionares amigos e combinares trocas.</p></div><button class="btn wide" data-act="coConta">Criar conta ou entrar</button>`;
   if(!eu){
     if(SO.sabe===coEmail())return cab()+coBoas();
@@ -159,7 +159,7 @@ function coAmigosHtml(){
   const lin=(p,sub,bot)=>`<div class="item cofr"><button class="coavb" data-act="coPerfil" data-id="${esc(p.id)}" aria-label="Ver perfil de ${esc(p.nome)}">${coAv(p)}</button><span class="t"><b data-cru>${esc(p.nome)}</b><small>${sub}</small></span>${bot}</div>`,bt=(a,p,l,alt)=>`<button class="btn ${alt?'alt ':''}cosm" data-act="${a}" data-id="${esc(p.id)}">${l}</button>`;
   return`${SO.est==='rede'?'<p class="codemo">Sem ligação. As mensagens seguem quando a internet voltar.</p>':SO.est==='erro'?'<p class="codemo">Não consegui ir buscar as novidades. Volto a tentar daqui a pouco.</p>':SO.est==='suspenso'?'<p class="codemo">A tua conta está suspensa na Comunidade.</p>':''}<button class="coeu" data-act="coPerfil" data-id="${eu.id}">${coAv(eu)}<span class="t"><b data-cru>${esc(eu.nome)}</b><small>O meu código: ${coFmt(eu.id)}</small></span><span class="r">Ver perfil</span></button>
   <div class="btns"><button class="btn" data-act="coAdd">+ Adicionar</button><button class="btn alt" data-act="coQr">O meu QR</button></div>
-  ${avConvite()}${ped.length?`<h2>Pedidos de amizade (${ped.length})</h2><div class="list">${ped.map(p=>lin(p,'Pediu-te amizade',bt('soRecusa',p,'Recusar',1)+bt('soAceita',p,'Aceitar'))).join('')}</div>`:''}
+  ${avConvite()}${ped.length?`<h2>Pedidos de amizade (${ped.length})</h2><div class="list">${ped.map(p=>lin(p,'Pediu-te amizade',bt('soRecusa',p,'Recusar',1)+bt('soAceita',p,'Aceitar'))+tfLinha(p)).join('')}</div>`:''}
   <h2>Mensagens (${am.length})</h2>${am.length?`<div class="list">${am.map(({a,p,u,n})=>`<div class="item cofr"><button class="coavb" data-act="coPerfil" data-id="${esc(p.id)}" aria-label="Ver perfil de ${esc(p.nome)}">${coAv(p)}</button><button class="cofm" data-act="coDm" data-id="${esc(p.id)}"><span class="t"><b data-cru>${esc(p.nome)}</b><small>${u?u.x?'Mensagem apagada':(u.de===eu.id?'<i class="cotu">Tu:</i> ':'')+`<span data-cru>${esc(u.t.slice(0,80))}</span>`:a.sv?'Diz olá':'Já não são amigos'}</small></span><span class="r">${u?(coDia(u.h)==='Hoje'?coHora(u.h):coDia(u.h)):''}${n?`<i class="conv">${n}</i>`:''}</span></button></div>`).join('')}</div>`:`<div class="empty">${COGENTE}<h2>Ainda sem amigos</h2><p>Lê o QR de alguém ou escreve o código dele. Ficam amigos quando a pessoa aceitar.</p></div>`}
   ${env.length?`<h2>Pedidos enviados</h2><div class="list">${env.map(p=>lin(p,'À espera de resposta',bt('soRetira',p,'Retirar',1))).join('')}</div>`:''}
   ${so.length?`<h2>Só neste aparelho</h2><p class="note">Juntaste estas pessoas antes de os amigos serem a sério. Pede-lhes amizade para trocarem mensagens.</p><div class="list">${so.map(a=>lin(coPessoa(a.id),'Código '+coFmt(a.id),bt('soPede',a,'Pedir amizade'))).join('')}</div>`:''}
@@ -267,6 +267,7 @@ Object.assign(A,{
     coGrava();coLista();
   },
   trProposta(){
+    if(TR.o.tf)return void tfPropoe();
     const id=TR.com;if(!id||!soAmigo(id))return trPartilhar({text:trTexto()},'Proposta copiada');
     const t=trTexto();coVai('dm',id);soManda(id,filtrar(t).slice(0,1000));
   }

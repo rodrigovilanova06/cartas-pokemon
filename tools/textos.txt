@@ -970,3 +970,45 @@ As fotos também. No outro aparelho, cada uma aparece quando abres a carta.|Phot
 Guardamos o teu email, o idioma, a palavra-passe cifrada, as tuas cartas com as fotos delas e, se usares a Comunidade, o perfil, os amigos e as mensagens, num servidor na União Europeia.|We store your email, language, encrypted password, your cards with their photos and, if you use the Community, your profile, friends and messages, on a server in the European Union.|Guardamos tu email, el idioma, la contraseña cifrada, tus cartas con sus fotos y, si usas la Comunidad, el perfil, los amigos y los mensajes, en un servidor en la Unión Europea.|Nous gardons ton email, la langue, le mot de passe chiffré, tes cartes avec leurs photos et, si tu utilises la Communauté, ton profil, tes amis et tes messages, sur un serveur dans l'Union européenne.
 O teu email, o perfil, os amigos, as mensagens e as cartas e fotos guardadas na conta são apagados do servidor, sem volta.|Your email, profile, friends, messages and the cards and photos saved to your account are deleted from the server for good.|Tu email, el perfil, los amigos, los mensajes y las cartas y fotos guardadas en la cuenta se borran del servidor para siempre.|Ton email, ton profil, tes amis, tes messages et les cartes et photos enregistrées sur le compte sont supprimés du serveur définitivement.
 Mostrar mais|Show more|Mostrar más|Afficher plus
+Encontrar trocas|Find trades|Encontrar intercambios|Trouver des échanges
+A app procura pessoas com repetidas que te faltam e a quem faltam as tuas.|The app looks for people with duplicates you need and who need yours.|La app busca personas con repetidas que te faltan y a quienes les faltan las tuyas.|L'app cherche des personnes qui ont en double ce qui te manque et à qui il manque les tiennes.
+A app procura pessoas com repetidas que te faltam e a quem faltam as tuas. Está desligado: ninguém te encontra.|The app looks for people with duplicates you need and who need yours. It's off: no one can find you.|La app busca personas con repetidas que te faltan y a quienes les faltan las tuyas. Está desactivado: nadie te encuentra.|L'app cherche des personnes qui ont en double ce qui te manque et à qui il manque les tiennes. C'est désactivé : personne ne te trouve.
+Ligar|Turn on|Activar|Activer
+Desligar|Turn off|Desactivar|Désactiver
+Opções|Options|Opciones|Options
+Set ou carta (DLR 1)|Set or card (DLR 1)|Set o carta (DLR 1)|Set ou carte (DLR 1)
+Procurar trocas por set ou carta|Search trades by set or card|Buscar intercambios por set o carta|Chercher des échanges par set ou carte
+As tuas repetidas|Your duplicates|Tus repetidas|Tes doubles
+A procurar…|Searching…|Buscando…|Recherche…
+Ninguém tem repetidas as cartas que procuras.|No one has duplicates of the cards you're looking for.|Nadie tiene repetidas las cartas que buscas.|Personne n'a en double les cartes que tu cherches.
+Ainda não há ninguém com trocas para ti. À medida que mais pessoas ligarem, aparecem aqui.|There's no one with trades for you yet. As more people turn this on, they'll show up here.|Todavía no hay nadie con intercambios para ti. A medida que más personas lo activen, aparecerán aquí.|Il n'y a encore personne avec des échanges pour toi. Quand plus de personnes l'activeront, elles apparaîtront ici.
+Tem 1 que te falta|Has 1 you need|Tiene 1 que te falta|En a 1 qui te manque
+Tem {n} que te faltam|Has {n} you need|Tiene {n} que te faltan|En a {n} qui te manquent
+Tem 1 das que procuras|Has 1 you're looking for|Tiene 1 de las que buscas|En a 1 que tu cherches
+Tem {n} das que procuras|Has {n} you're looking for|Tiene {n} de las que buscas|En a {n} que tu cherches
+Falta-lhe 1 das tuas repetidas|Needs 1 of your duplicates|Le falta 1 de tus repetidas|Il lui manque 1 de tes doubles
+Faltam-lhe {n} das tuas repetidas|Needs {n} of your duplicates|Le faltan {n} de tus repetidas|Il lui manque {n} de tes doubles
+Dá para os dois|Works for both|Va bien a los dos|Bon pour les deux
+Isto ainda não está disponível. Tenta mais tarde.|This isn't available yet. Try again later.|Esto todavía no está disponible. Inténtalo más tarde.|Ce n'est pas encore disponible. Réessaie plus tard.
+As cartas desta pessoa mudaram. Procura outra vez.|This person's cards have changed. Search again.|Las cartas de esta persona han cambiado. Busca otra vez.|Les cartes de cette personne ont changé. Cherche à nouveau.
+Esta pessoa já não está nas trocas.|This person is no longer in trades.|Esta persona ya no está en los intercambios.|Cette personne n'est plus dans les échanges.
+Os outros veem|Others see|Los demás ven|Les autres voient
+o teu nome na Comunidade e só as cartas que encaixam com as deles: repetidas tuas que lhes faltam, e cartas que te faltam e que eles têm repetidas.|your Community name and only the cards that match theirs: your duplicates they need, and cards you need that they have as duplicates.|tu nombre en la Comunidad y solo las cartas que encajan con las suyas: repetidas tuyas que les faltan, y cartas que te faltan y que ellos tienen repetidas.|ton nom dans la Communauté et seulement les cartes qui correspondent aux leurs : tes doubles qui leur manquent, et les cartes qui te manquent et qu'ils ont en double.
+Nunca veem|They never see|Nunca ven|Ils ne voient jamais
+o teu email, preços, notas ou fotos. Só te encontra quem também ligar. Podes desligar quando quiseres.|your email, prices, notes or photos. Only people who also turn this on can find you. You can turn it off any time.|tu email, precios, notas ni fotos. Solo te encuentra quien también lo active. Puedes desactivarlo cuando quieras.|ton email, tes prix, notes ou photos. Seuls ceux qui l'activent aussi peuvent te trouver. Tu peux le désactiver quand tu veux.
+Regista primeiro as tuas cartas ou marca um set como favorito.|Add your cards first or mark a set as a favourite.|Registra primero tus cartas o marca un set como favorito.|Ajoute d'abord tes cartes ou marque un set comme favori.
+Opções guardadas|Options saved|Opciones guardadas|Options enregistrées
+Já podes encontrar trocas|You can now find trades|Ya puedes encontrar intercambios|Tu peux maintenant trouver des échanges
+Desligado. Já ninguém te encontra.|Turned off. No one can find you now.|Desactivado. Ya nadie te encuentra.|Désactivé. Plus personne ne te trouve.
+Escolhe até 40 cartas de cada lado|Choose up to 40 cards on each side|Elige hasta 40 cartas de cada lado|Choisis jusqu'à 40 cartes de chaque côté
+Pedido enviado com a proposta|Request sent with your offer|Solicitud enviada con la propuesta|Demande envoyée avec la proposition
+Pedir amizade com esta proposta|Send friend request with this offer|Pedir amistad con esta propuesta|Demander en ami avec cette proposition
+Ver a proposta de troca|View the trade offer|Ver la propuesta de intercambio|Voir la proposition d'échange
+Recebes {n}|You get {n}|Recibes {n}|Tu reçois {n}
+Dás {n}|You give {n}|Das {n}|Tu donnes {n}
+Recebes ({n})|You get ({n})|Recibes ({n})|Tu reçois ({n})
+Dás ({n})|You give ({n})|Das ({n})|Tu donnes ({n})
+Proposta de {a}|Offer from {a}|Propuesta de {a}|Proposition de {a}
+Nenhuma carta.|No cards.|Ninguna carta.|Aucune carte.
+Se aceitares, ficam amigos e podem combinar por mensagem. Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.|If you accept, you become friends and can arrange it by message. To trade in person, choose a public place. If you're a minor, go with an adult.|Si aceptas, seréis amigos y podréis acordarlo por mensaje. Para intercambiar en persona, elige un sitio público. Si eres menor, ve con un adulto.|Si tu acceptes, vous devenez amis et pouvez vous organiser par message. Pour échanger en personne, choisis un lieu public. Si tu es mineur, viens avec un adulte.
+Decidir depois|Decide later|Decidir después|Décider plus tard

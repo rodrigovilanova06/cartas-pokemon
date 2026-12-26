@@ -105,16 +105,21 @@ function trReceber(txt){
   TR.recebo=o.tem.filter(x=>est(x.s)[x.i].falta).map(x=>({...x,novo:!meus.has(x.s.id)})).sort(ord);
   TR.dou=o.faltam.filter(x=>est(x.s)[x.i].extra).map(x=>({...x,cent:est(x.s)[x.i].cent})).sort(ord);
   TR.recebo.concat(TR.dou).forEach(x=>x.on=false);
-  const quem=o.nome||'a outra pessoa',vazio=!owned().length;
-  const lista=(l,k)=>l.map((x,i)=>{const p=trPos(x.s)[x.i];return`<label class="trrow"><input type="checkbox" data-trk="${k}" data-i="${i}">${cardMini(x.s,p.k.num,true,p.k.rarity)}<span class="t"><b>${esc(p.k.name)}</b><small>#${esc(p.k.num)} · ${esc(x.s.name)}${x.novo?' · set novo para ti':''}</small><small>${esc(p.f)}</small></span><span class="r">${x.cent?'≈ '+eur(x.cent/100):'Sem valor'}</span></label>`}).join('');
+  trMostra(o,TR.recebo,TR.dou);
+}
+/* o ecrã da troca; o.tf é a pessoa quando vem de «Encontrar trocas» */
+function trMostra(o,recebo,dou){
+  Object.assign(TR,{o,recebo,dou});if(o.tf)TR.com=o.tf.id;
+  const quem=o.nome||'a outra pessoa',vazio=!o.tf&&!owned().length;
+  const lista=(l,k)=>l.map((x,i)=>{const p=trPos(x.s)[x.i];return`<label class="trrow"><input type="checkbox" data-trk="${k}" data-i="${i}">${cardMini(x.s,p.k.num,true,p.k.rarity)}<span class="t"><b>${esc(p.k.name)}</b><small>#${esc(p.k.num)} · ${esc(x.s.name)}${x.novo?' · set novo para ti':''}</small><small>${esc(p.f)}</small></span><span class="r">${x.cent?'≈ '+eur(x.cent/100):x.cent===undefined?'':'Sem valor'}</span></label>`}).join('');
   openSheet(`<h3>Troca com ${esc(quem)}</h3>
   ${vazio?`<div class="card2"><p><b>Ainda não há cartas neste navegador</b></p><p class="note">Se tens a app no ecrã principal do telemóvel, as tuas cartas estão lá. Copia o link, abre a app e escolhe Comunidade → Trocas → Trocar com alguém → Colar link.</p><button class="btn wide" data-act="trCopiarRec">Copiar este link</button></div>`:''}
   ${o.outra?'<p class="note">Alguns sets não puderam ser comparados, porque as duas apps têm versões diferentes.</p>':''}
   <h2>Podes receber (${TR.recebo.length})</h2>${TR.recebo.length?`<div class="list">${lista(TR.recebo,'recebo')}</div>`:'<p class="note">Não tem repetida nenhuma carta que te falte.</p>'}
   <h2>Podes dar (${TR.dou.length})</h2>${TR.dou.length?`<div class="list">${lista(TR.dou,'dou')}</div>`:'<p class="note">Não tens repetida nenhuma carta das que procura.</p>'}
   <div class="trsoma" id="tr-soma"></div>
-  ${TR.recebo.length+TR.dou.length?'<div class="btns"><button class="btn" id="tr-prop" data-act="trProposta">Enviar proposta</button></div>':''}
-  <div class="btns">${vazio?'':'<button class="btn alt" data-act="trVolta">Enviar a minha lista</button>'}<button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  ${TR.recebo.length+TR.dou.length?'<div class="btns"><button class="btn" id="tr-prop" data-act="trProposta">'+(o.tf&&!soAmigo(o.tf.id)?'Pedir amizade com esta proposta':'Enviar proposta')+'</button></div>':''}${o.tf?'<p class="note">Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.</p>':''}
+  <div class="btns">${o.tf?'<button class="btn alt" data-act="tfPerfil">Ver perfil</button>':vazio?'':'<button class="btn alt" data-act="trVolta">Enviar a minha lista</button>'}<button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
   trSoma();
 }
 function trSoma(){
@@ -177,7 +182,7 @@ Object.assign(A,{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.trset){TR.sets[t.checked?'add':'delete'](t.dataset.trset);trQr()}
-  else if(t.dataset.trk){TR[t.dataset.trk][+t.dataset.i].on=t.checked;trSoma()}
+  else if(t.dataset.trk){const x=TR[t.dataset.trk][+t.dataset.i];x.on=t.checked;if(TR.o.tf&&t.checked)tfPreco(x,t);trSoma()}
 });
 let trT;document.addEventListener('input',e=>{if(e.target.id==='tr-nome'){try{localStorage.setItem(LSN,e.target.value.trim())}catch(x){}clearTimeout(trT);trT=setTimeout(trQr,250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')trCamFechar()});

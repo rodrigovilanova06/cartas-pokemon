@@ -37,7 +37,7 @@ async function soCiclo(){
     if(!r.s&&!r.v){if(e&&e.reg){e.reg=false;await soRegista();continue}if(S.view==='comm'&&!e&&soLivre())render();return}
     soAplica(r);if(!r.mais)break;
   }
-  if(chVisto())await chPuxa();await chEnviaPend();
+  tfAceites();tfPropostas();if(chVisto())await chPuxa();await chEnviaPend();
   await soEnviaPend();e=coEu();if(e&&!e.vitH&&!SO.vit)soVitrine();
 }
 /* depois de uma ação: novidades pedidas já a seguir a ela */
@@ -146,6 +146,7 @@ async function soColecao(id){
 }
 /* quando a coleção muda, os amigos passam a ver a nova */
 function soVitrine(ms=6000){
+  tfMarca();
   const q=Date.now()+ms;if(SO.vit&&SO.vitQ<=q)return;SO.vitQ=q; /* nunca adia um envio já marcado */
   clearTimeout(SO.vit);SO.vit=setTimeout(async()=>{
     SO.vit=0;const e=coEu();if(!e||!e.reg||!e.mostra||!CAT.ready||!soLigado())return;

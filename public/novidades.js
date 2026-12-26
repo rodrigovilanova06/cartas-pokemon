@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.1',d:'2026-12-27',
+   pt:['Encontra com quem trocar','Em Comunidade → Trocas, a app mostra-te pessoas com repetidas que te faltam e a quem faltam as tuas. Escolhes as cartas e envias o pedido com a proposta. Começa desligado: só entra quem quiser.'],
+   en:['Find people to trade with','In Community → Trades, the app shows you people with duplicates you need and who need yours. Pick the cards and send a request with your offer. It starts off: only those who want to take part do.'],
+   es:['Encuentra con quién intercambiar','En Comunidad → Cambios, la app te muestra personas con repetidas que te faltan y a quienes les faltan las tuyas. Eliges las cartas y envías la solicitud con la propuesta. Empieza desactivado: solo entra quien quiera.'],
+   fr:['Trouve avec qui échanger','Dans Communauté → Échanges, l’app te montre des personnes qui ont en double ce qui te manque et à qui il manque les tiennes. Tu choisis les cartes et tu envoies la demande avec la proposition. C’est désactivé au départ : seuls ceux qui le veulent participent.']},
   {v:'2026-12-26.8',d:'2026-12-26',
    pt:['Procura cartas em Eras & Sets','A pesquisa também encontra cartas. Escreve o código do set e o número, por exemplo DLR 1, ou o nome da carta. Dentro de um set também funciona.'],
    en:['Find cards in Eras & Sets','Search now finds cards too. Type the set code and number, for example DLR 1, or the card name. It works inside a set as well.'],

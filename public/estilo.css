@@ -546,3 +546,7 @@ h2 .inf{margin:-14px -12px}
 .cocn{margin:18px 4px 8px;font-size:17px;overflow-wrap:anywhere}
 /* deslizar para o lado muda de separador (deslizar.js), não volta à página anterior do navegador */
 html,body{overscroll-behavior-x:none}
+/* encontrar trocas */
+.tfcx h2,.tfcab h2{margin:0}.tfcx p{margin:6px 0 14px}.tfcab{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+#tf-q{margin:0 0 10px}#app .tfp .t small{display:block;white-space:normal;overflow:visible}.tfn{display:flex;align-items:center;gap:8px;min-width:0}.tfn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tfn .cofalta{flex:none}.tfvai{opacity:.55}.tfprop{background:var(--accsoft)}
+.tfp>.chev,.tfprop>.chev{flex:none;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

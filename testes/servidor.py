@@ -30,8 +30,9 @@ class Base:
         except s.pg.Error as e:return False,(e.sqlstate,e.diag.message_primary)
     def rpc(s,uid,f,args):
         assert f.replace('_','').isalnum() and all(k.replace('_','').isalnum() for k in args)
-        t=lambda v:json.dumps(v) if isinstance(v,(dict,list)) else v
-        ok,r=s.como(uid,f"select to_jsonb(public.{f}({','.join(k+' => %s'+('::jsonb' if isinstance(v,(dict,list)) else '') for k,v in args.items())}))",[t(v) for v in args.values()])
+        tr=f.startswith('co_trocas') # aqui as listas são text[]; nas outras funções são jsonb
+        t=lambda v:json.dumps(v) if isinstance(v,(dict,list)) and not tr else v
+        ok,r=s.como(uid,f"select to_jsonb(public.{f}({','.join(k+' => %s'+('::text[]' if tr and (v is None or isinstance(v,list)) else '::jsonb' if isinstance(v,(dict,list)) else '') for k,v in args.items())}))",[t(v) for v in args.values()])
         return ok,(r[0][0] if ok else r)
     def pessoa(s,email):return str(s.sql('insert into auth.users(email) values(%s) returning id',[email])[0][0])
 
