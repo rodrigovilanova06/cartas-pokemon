@@ -16,8 +16,8 @@ class Base:
         r(BIN+'/initdb','-D',s.d+'/d','-U','postgres','-A','trust','-E','UTF8','--locale=C.UTF-8')
         r(BIN+'/pg_ctl','-D',s.d+'/d','-w','-l',s.d+'/log','-o',f'-p {porta} -k {s.d} -c fsync=off','start');atexit.register(s.fim)
         s.dsn=f'host=127.0.0.1 port={porta} user=postgres dbname=postgres'
-        s.sql("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key default gen_random_uuid(),email text);create function auth.uid() returns uuid language sql stable as $$select (nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid$$;grant usage on schema auth,public to anon,authenticated")
-        for f in sorted(glob.glob(RAIZ+'/supabase/migrations/*.sql'),key=lambda f:('amigos' in f,f)):s.sql(open(f).read())
+        s.sql("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key default gen_random_uuid(),email text);create function auth.uid() returns uuid language sql stable as $$select (nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid$$;grant usage on schema auth,public to anon,authenticated;create role service_role;grant usage on schema public to service_role;create schema net;create table net.pedidos(id serial,url text,headers jsonb);create function net.http_post(url text,body jsonb default '{}',params jsonb default '{}',headers jsonb default '{}',timeout_milliseconds int default 5000) returns bigint language sql as $$insert into net.pedidos(url,headers) values(url,headers) returning id::bigint$$")
+        for f in sorted(glob.glob(RAIZ+'/supabase/migrations/*.sql'),key=lambda f:(f.split('/')[-1][:8],'amigos' in f,f)):s.sql(open(f).read().replace('create extension if not exists pg_net;',''))
     def fim(s):subprocess.run(s.c(BIN+'/pg_ctl','-D',s.d+'/d','-m','immediate','stop'),stdout=subprocess.DEVNULL,cwd='/');shutil.rmtree(s.d,ignore_errors=True)
     def sql(s,q,a=None):
         with s.pg.connect(s.dsn,autocommit=True) as c:

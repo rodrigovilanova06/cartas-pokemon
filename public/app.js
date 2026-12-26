@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.3';
+const VERSAO='2026-12-26.4';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -469,9 +469,10 @@ function rHistory(){
   <div class="list">${rows.map(({c,a})=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc((getSet(c.setId)||{}).name||'')} · ${esc(a.method)}${a.from?' · '+esc(a.from):''}</small></span><span class="r">${fmtDate(a.date)}${a.price?'<br>'+eur(a.price):''}</span></button>`).join('')||'<div class="empty">Sem registos com este método.</div>'}</div>`;
 }
 function rMore(){
-  const tabs=`<h1>Mais</h1><div class="seg stabs" role="tablist" style="margin-top:10px">${[['def','Definições'],['conq','Conquistas']].map(([k,l])=>`<button role="tab" data-act="mtab" data-t="${k}" aria-pressed="${(S.mtab||'def')===k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="nvt"><h1>Mais</h1>${nvSino()}</div><div class="seg stabs" role="tablist" style="margin-top:10px">${[['def','Definições'],['conq','Conquistas']].map(([k,l])=>`<button role="tab" data-act="mtab" data-t="${k}" aria-pressed="${(S.mtab||'def')===k}">${l}</button>`).join('')}</div>`;
   if(S.mtab==='conq')return tabs+rConquistas();
   return tabs+`${ctCartao()}
+  ${avCartao()}${goCartao()}
   ${tmCartao()}
   ${idCartao()}
   <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>

@@ -127,11 +127,11 @@ document.addEventListener('click',async e=>{
   }
   else if(a==='mudar'){CT.email=ctLer().email;CT.modo='recuperar';ctMostrar()}
   else if(a==='ver'){const p=document.getElementById('en-pass'),v=p.type==='password';p.type=v?'text':'password';b.setAttribute('aria-pressed',String(v));b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe')}
-  else if(a==='sair')confirmSheet('Sair da conta?','As cartas continuam neste aparelho.','Sair',async()=>{const y=document.getElementById('cf-yes');if(y)y.disabled=true;closeSheet();await siDespede();CT.sair=true;try{await(await ctSb()).auth.signOut({scope:'local'})}catch(x){}CT.sair=false;ctFora()});
+  else if(a==='sair')confirmSheet('Sair da conta?','As cartas continuam neste aparelho.','Sair',async()=>{const y=document.getElementById('cf-yes');if(y)y.disabled=true;closeSheet();await Promise.all([siDespede(),Promise.race([avDesliga(),new Promise(r=>setTimeout(r,4000))])]);CT.sair=true;try{await(await ctSb()).auth.signOut({scope:'local'})}catch(x){}CT.sair=false;ctFora()});
   else if(a==='apagar')confirmSheet('Apagar a conta?','O teu email, o perfil, os amigos, as mensagens e as cartas guardadas na conta são apagados do servidor, sem volta. As cartas continuam neste aparelho.','Apagar conta',async()=>{
     const y=document.getElementById('cf-yes');if(y)y.disabled=true;
     try{
-      const s=await ctSb(),r=await s.rpc('apagar_conta');if(r.error)throw r.error;const m=ctLer().email.toLowerCase();await siEsquece(ctLer().uid);
+      const s=await ctSb(),r=await s.rpc('apagar_conta');if(r.error)throw r.error;const m=ctLer().email.toLowerCase();await siEsquece(ctLer().uid);avPoe({end:'',uid:''});
       try{const t=JSON.parse(localStorage.getItem('cartas-pokemon-com')||'{}');delete t[m];localStorage.setItem('cartas-pokemon-com',JSON.stringify(t))}catch(x){}soEsquece();
       CT.sair=true;try{await s.auth.signOut({scope:'local'})}catch(x){}CT.sair=false;closeSheet();ctFora('A tua conta foi apagada.');
     }catch(x){if(y)y.disabled=false;toast(ctErro(x))}

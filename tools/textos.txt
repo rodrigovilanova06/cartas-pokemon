@@ -459,33 +459,9 @@ média de 7 dias|7-day average|media de 7 días|moyenne sur 7 jours
 preço médio|average price|precio medio|prix moyen
 preço de mercado|market price|precio de mercado|prix du marché
 Sem espaço para guardar as mensagens|No space to save the messages|Sin espacio para guardar los mensajes|Plus d'espace pour enregistrer les messages
-Só me falta metade do 151. Troco em mão ou por correio.|I'm only missing half of 151. I trade in person or by post.|Solo me falta la mitad de 151. Cambio en mano o por correo.|Il ne me manque que la moitié de 151. J'échange en main propre ou par courrier.
-Coleciono tipo Planta e tudo o que brilhe.|I collect Grass types and anything shiny.|Colecciono tipo Planta y todo lo que brille.|Je collectionne le type Plante et tout ce qui brille.
-Regressei às cartas este ano. Procuro as antigas.|I came back to cards this year. Looking for old ones.|He vuelto a las cartas este año. Busco las antiguas.|Je suis revenu aux cartes cette année. Je cherche les anciennes.
-Mestra das ilustrações raras.|Master of illustration rares.|Maestra de las ilustraciones raras.|Reine des illustrations rares.
-Eu e a minha irmã partilhamos a coleção.|My sister and I share the collection.|Mi hermana y yo compartimos la colección.|Ma sœur et moi partageons la collection.
-Boa tarde a todos! Alguém tem repetidas do 151?|Good afternoon everyone! Does anyone have duplicates from 151?|¡Buenas tardes a todos! ¿Alguien tiene repetidas de 151?|Bonjour à tous ! Quelqu'un a des doubles de 151 ?
-Tenho algumas, vê o meu perfil 👀|I have some, check my profile 👀|Tengo algunas, mira mi perfil 👀|J'en ai quelques-unes, regarde mon profil 👀
-Hoje saiu-me uma ilustração rara do Ascended Heroes, nem acreditei|I pulled an illustration rare from Ascended Heroes today, I couldn't believe it|Hoy me ha salido una ilustración rara de Ascended Heroes, no me lo creía|J'ai eu une illustration rare d'Ascended Heroes aujourd'hui, je n'y croyais pas
-Que sorte! Eu só apanho energias 😂|Lucky you! I only get energies 😂|¡Qué suerte! A mí solo me salen energías 😂|Quelle chance ! Moi je n'ai que des énergies 😂
-Alguém vai a algum torneio nas férias?|Is anyone going to a tournament over the holidays?|¿Alguien va a algún torneo en vacaciones?|Quelqu'un va à un tournoi pendant les vacances ?
-Eu gostava! Levo o álbum das trocas|I'd love to! I'll bring my trade binder|¡Me gustaría! Llevo el álbum de cambios|J'aimerais bien ! J'apporte mon classeur d'échanges
-Boa! Vê as minhas repetidas, pode haver alguma que te falte.|Nice! Check my duplicates, there may be one you're missing.|¡Bien! Mira mis repetidas, puede que haya alguna que te falte.|Super ! Regarde mes doubles, il y en a peut-être une qui te manque.
-Também ando à procura dessa 😄|I'm looking for that one too 😄|Yo también busco esa 😄|Je cherche celle-là aussi 😄
-Olá! De que sets andas à procura?|Hi! Which sets are you looking for?|¡Hola! ¿Qué sets buscas?|Salut ! Quels sets cherches-tu ?
-Se quiseres trocar, adiciona-me como amigo.|If you want to trade, add me as a friend.|Si quieres cambiar, añádeme como amigo.|Si tu veux échanger, ajoute-moi en ami.
-Que fixe! Eu acabei de abrir duas saquetas e nada…|Cool! I just opened two packs and got nothing…|¡Qué guay! Yo acabo de abrir dos sobres y nada…|Trop bien ! Je viens d'ouvrir deux boosters et rien…
-Olá! Sim, ainda tenho. O que tens para trocar?|Hi! Yes, I still have it. What do you have to trade?|¡Hola! Sí, aún la tengo. ¿Qué tienes para cambiar?|Salut ! Oui, je l'ai encore. Qu'as-tu à échanger ?
-Boa, deixa-me ver as tuas repetidas.|Great, let me see your duplicates.|Bien, déjame ver tus repetidas.|Super, montre-moi tes doubles.
-Parece-me justo 👍|Sounds fair 👍|Me parece justo 👍|Ça me paraît juste 👍
-Combinado! Põe-na numa capa rija, por favor.|Deal! Put it in a toploader, please.|¡Hecho! Ponla en una funda rígida, por favor.|Marché conclu ! Mets-la dans une pochette rigide, s'il te plaît.
-Agora não consigo ver, mas respondo-te logo.|I can't look right now, but I'll reply later.|Ahora no puedo mirar, pero te respondo luego.|Je ne peux pas regarder maintenant, mais je te réponds plus tard.
 Os palavrões são trocados por asteriscos|Swear words are replaced with asterisks|Las palabrotas se cambian por asteriscos|Les gros mots sont remplacés par des astérisques
-Exemplo|Example|Ejemplo|Exemple
 Hoje|Today|Hoy|Aujourd'hui
 Ontem|Yesterday|Ayer|Hier
-Demonstração.|Demo.|Demostración.|Démonstration.
-As pessoas marcadas “Exemplo” são inventadas e as tuas mensagens não saem deste aparelho.|People marked “Example” are made up and your messages don't leave this device.|Las personas marcadas «Ejemplo» son inventadas y tus mensajes no salen de este dispositivo.|Les personnes marquées « Exemple » sont inventées et tes messages ne quittent pas cet appareil.
 Chat|Chat|Chat|Chat
 Amigos|Friends|Amigos|Amis
 Trocas|Trades|Cambios|Échanges
@@ -494,7 +470,6 @@ Alguém|Someone|Alguien|Quelqu'un
 Ver perfil de {a}|View {a}'s profile|Ver perfil de {a}|Voir le profil de {a}
 {a}. Opções|{a}. Options|{a}. Opciones|{a}. Options
 Eu: {a}. Opções|Me: {a}. Options|Yo: {a}. Opciones|Moi : {a}. Options
-{a} está a escrever|{a} is typing|{a} está escribiendo|{a} est en train d'écrire
 Fala com outros colecionadores|Talk to other collectors|Habla con otros coleccionistas|Parle avec d'autres collectionneurs
 Cria uma conta para entrares no chat, adicionares amigos e combinares trocas.|Create an account to join the chat, add friends and arrange trades.|Crea una cuenta para entrar en el chat, añadir amigos y acordar cambios.|Crée un compte pour rejoindre le chat, ajouter des amis et organiser des échanges.
 Criar conta ou entrar|Create account or log in|Crear cuenta o entrar|Créer un compte ou se connecter
@@ -598,7 +573,6 @@ Remover dos amigos|Remove from friends|Quitar de los amigos|Retirer des amis
 Remover {a}?|Remove {a}?|¿Quitar a {a}?|Retirer {a} ?
 Denunciar|Report|Denunciar|Signaler
 A conversa com esta pessoa também é apagada deste aparelho.|The conversation with this person is also deleted from this device.|La conversación con esta persona también se borra de este dispositivo.|La conversation avec cette personne est aussi supprimée de cet appareil.
-Mensagem escondida|Message hidden|Mensaje oculto|Message masqué
 A tua mensagem|Your message|Tu mensaje|Ton message
 Copiar texto|Copy text|Copiar texto|Copier le texte
 Enviar por outra app|Send with another app|Enviar por otra app|Envoyer par une autre app
@@ -900,8 +874,6 @@ Não enviada.|Not sent.|No enviado.|Non envoyé.
 Não enviada|Not sent|No enviado|Non envoyé
 Tentar outra vez|Try again|Volver a intentar|Réessayer
 Apagar para os dois|Delete for both|Borrar para los dos|Supprimer pour les deux
-O chat ainda é uma demonstração.|The chat is still a demo.|El chat aún es una demostración.|Le chat est encore une démonstration.
-As pessoas marcadas “Exemplo” são inventadas e o que escreveres aqui não sai deste aparelho.|People marked “Example” are made up and what you write here doesn't leave this device.|Las personas marcadas «Ejemplo» son inventadas y lo que escribas aquí no sale de este dispositivo.|Les personnes marquées « Exemple » sont inventées et ce que tu écris ici ne quitte pas cet appareil.
 A Comunidade precisa de internet na primeira vez.|The Community needs internet the first time.|La Comunidad necesita internet la primera vez.|La Communauté a besoin d'internet la première fois.
 Sem ligação|You're offline|Sin conexión|Pas de connexion
 Sem ligação. As mensagens seguem quando a internet voltar.|You're offline. Messages will go out when you're back online.|Sin conexión. Los mensajes saldrán cuando vuelva internet.|Pas de connexion. Les messages partiront au retour d'internet.
@@ -910,7 +882,6 @@ O nome, os amigos e as mensagens privadas ficam guardados no servidor da app, na
 Lê o QR de alguém ou escreve o código dele. Ficam amigos quando a pessoa aceitar.|Scan someone's QR or type their code. You become friends once the person accepts.|Lee el QR de alguien o escribe su código. Seréis amigos cuando la persona acepte.|Lis le QR de quelqu'un ou écris son code. Vous serez amis quand la personne acceptera.
 Só neste aparelho|Only on this device|Solo en este dispositivo|Seulement sur cet appareil
 Juntaste estas pessoas antes de os amigos serem a sério. Pede-lhes amizade para trocarem mensagens.|You added these people before friends were real. Send them a request to exchange messages.|Añadiste a estas personas antes de que los amigos fueran de verdad. Pídeles amistad para intercambiar mensajes.|Tu as ajouté ces personnes avant que les amis soient réels. Demande-les en ami pour échanger des messages.
-Pessoa inventada, para veres como fica um perfil.|Made-up person, to show you what a profile looks like.|Persona inventada, para que veas cómo queda un perfil.|Personne inventée, pour te montrer à quoi ressemble un profil.
 Vês a coleção quando forem amigos.|You'll see the collection once you're friends.|Verás la colección cuando seáis amigos.|Tu verras la collection quand vous serez amis.
 Bloqueaste esta pessoa.|You blocked this person.|Has bloqueado a esta persona.|Tu as bloqué cette personne.
 A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR ou escreve o código. Depois tens de aceitar o pedido dela.|The other person opens the app, goes to Community → Friends → Add and scans this QR or types the code. Then you have to accept their request.|La otra persona abre la app, va a Comunidad → Amigos → Añadir y lee este QR o escribe el código. Después tienes que aceptar su solicitud.|L'autre personne ouvre l'app, va dans Communauté → Amis → Ajouter et lit ce QR ou écrit le code. Ensuite, tu dois accepter sa demande.
@@ -918,8 +889,6 @@ Leva só o teu nome e o código. Não leva o email.|It only carries your name an
 Mostrar aos amigos a minha coleção e as repetidas|Show friends my collection and duplicates|Mostrar a los amigos mi colección y las repetidas|Montrer à mes amis ma collection et mes doubles
 Deixam de ser amigos, a conversa sai do teu lado e esta pessoa não te volta a encontrar. Podes desbloquear em Amigos.|You stop being friends, the conversation is removed on your side and this person can't find you again. You can unblock them in Friends.|Dejáis de ser amigos, la conversación desaparece de tu lado y esta persona no vuelve a encontrarte. Puedes desbloquearla en Amigos.|Vous n'êtes plus amis, la conversation disparaît de ton côté et cette personne ne peut plus te trouver. Tu peux la débloquer dans Amis.
 Deixam de ser amigos e a conversa sai do teu lado.|You stop being friends and the conversation is removed on your side.|Dejáis de ser amigos y la conversación desaparece de tu lado.|Vous n'êtes plus amis et la conversation disparaît de ton côté.
-O chat é uma demonstração: a mensagem fica só escondida para ti.|The chat is a demo: the message is only hidden for you.|El chat es una demostración: el mensaje solo se oculta para ti.|Le chat est une démonstration : le message est seulement masqué pour toi.
-O chat é uma demonstração: não foi enviada|The chat is a demo: it wasn't sent|El chat es una demostración: no se ha enviado|Le chat est une démonstration : non envoyé
 A denúncia vai para quem gere a app, com as últimas mensagens que esta pessoa te enviou. Ela não fica a saber.|The report goes to whoever runs the app, with the latest messages this person sent you. They won't be told.|La denuncia va a quien gestiona la app, con los últimos mensajes que esta persona te envió. No se le avisa.|Le signalement va à la personne qui gère l'app, avec les derniers messages que cette personne t'a envoyés. Elle n'est pas prévenue.
 Denúncia enviada|Report sent|Denuncia enviada|Signalement envoyé
 Queres também bloquear?|Do you want to block them too?|¿Quieres bloquear también?|Veux-tu aussi bloquer ?
@@ -928,3 +897,48 @@ Pessoa bloqueada|Person blocked|Persona bloqueada|Personne bloquée
 Guardamos o teu email, o idioma, a palavra-passe cifrada, as tuas cartas e, se usares a Comunidade, o perfil, os amigos e as mensagens, num servidor na União Europeia.|We store your email, language, encrypted password, cards and, if you use the Community, your profile, friends and messages, on a server in the European Union.|Guardamos tu email, el idioma, la contraseña cifrada, tus cartas y, si usas la Comunidad, el perfil, los amigos y los mensajes, en un servidor en la Unión Europea.|Nous gardons ton email, la langue, le mot de passe chiffré, tes cartes et, si tu utilises la Communauté, ton profil, tes amis et tes messages, sur un serveur dans l'Union européenne.
 O teu email, o perfil, os amigos, as mensagens e as cartas guardadas na conta são apagados do servidor, sem volta.|Your email, profile, friends, messages and the cards saved to your account are deleted from the server for good.|Tu email, el perfil, los amigos, los mensajes y las cartas guardadas en la cuenta se borran del servidor para siempre.|Ton email, ton profil, tes amis, tes messages et les cartes enregistrées sur le compte sont supprimés du serveur définitivement.
 Tu:|You:|Tú:|Toi :
+Novidades da app|What's new|Novedades de la app|Nouveautés de l'app
+Novidades da app, há novas|What's new, there are updates|Novedades de la app, hay nuevas|Nouveautés de l'app, il y en a de nouvelles
+Novo|New|Nuevo|Nouveau
+Notificações|Notifications|Notificaciones|Notifications
+Avisam-te de pedidos de amizade, pedidos aceites e mensagens privadas, mesmo com a app fechada. O texto das mensagens não aparece na notificação.|They tell you about friend requests, accepted requests and private messages, even when the app is closed. The message text isn't shown in the notification.|Te avisan de solicitudes de amistad, solicitudes aceptadas y mensajes privados, incluso con la app cerrada. El texto de los mensajes no aparece en la notificación.|Elles te préviennent des demandes d'ami, des demandes acceptées et des messages privés, même quand l'app est fermée. Le texte des messages n'apparaît pas dans la notification.
+Ligadas neste aparelho.|On for this device.|Activadas en este dispositivo.|Activées sur cet appareil.
+Desligadas neste aparelho.|Off on this device.|Desactivadas en este dispositivo.|Désactivées sur cet appareil.
+Estão bloqueadas. Permite-as nas definições do telemóvel ou do navegador, para este site.|They're blocked. Allow them in your phone or browser settings, for this site.|Están bloqueadas. Permítelas en los ajustes del móvil o del navegador, para este sitio.|Elles sont bloquées. Autorise-les dans les réglages du téléphone ou du navigateur, pour ce site.
+No iPhone, primeiro tens de pôr a app no ecrã principal: Partilhar → Adicionar ao ecrã principal. Depois abre-a por lá.|On iPhone, first add the app to your home screen: Share → Add to Home Screen. Then open it from there.|En el iPhone, primero tienes que poner la app en la pantalla de inicio: Compartir → Añadir a pantalla de inicio. Después ábrela desde ahí.|Sur iPhone, mets d'abord l'app sur l'écran d'accueil : Partager → Sur l'écran d'accueil. Ensuite, ouvre-la de là.
+Este navegador não tem notificações.|This browser doesn't support notifications.|Este navegador no tiene notificaciones.|Ce navigateur n'a pas de notifications.
+Ativar notificações|Turn on notifications|Activar notificaciones|Activer les notifications
+Desligar neste aparelho|Turn off on this device|Desactivar en este dispositivo|Désactiver sur cet appareil
+Queres saber quando te pedem amizade ou te escrevem?|Want to know when someone adds you or writes to you?|¿Quieres saber cuándo te piden amistad o te escriben?|Veux-tu savoir quand on te demande en ami ou qu'on t'écrit ?
+Notificações ligadas|Notifications on|Notificaciones activadas|Notifications activées
+Notificações desligadas|Notifications off|Notificaciones desactivadas|Notifications désactivées
+As notificações não foram permitidas|Notifications weren't allowed|No se han permitido las notificaciones|Les notifications n'ont pas été autorisées
+Não consegui ligar as notificações. Tenta de novo.|I couldn't turn on notifications. Try again.|No he podido activar las notificaciones. Inténtalo de nuevo.|Impossible d'activer les notifications. Réessaie.
+{a} pediu-te amizade|{a} sent you a friend request|{a} te ha pedido amistad|{a} t'a demandé en ami
+{a} enviou-te uma mensagem|{a} sent you a message|{a} te ha enviado un mensaje|{a} t'a envoyé un message
+Todos os que têm conta veem o que escreves aqui. Não partilhes contactos, morada nem escola.|Everyone with an account sees what you write here. Don't share contacts, your address or your school.|Todos los que tienen cuenta ven lo que escribes aquí. No compartas contactos, dirección ni escuela.|Tous ceux qui ont un compte voient ce que tu écris ici. Ne partage pas tes contacts, ton adresse ni ton école.
+Ainda ninguém escreveu|No one has written yet|Aún no ha escrito nadie|Personne n'a encore écrit
+Diz olá aos outros colecionadores.|Say hello to the other collectors.|Saluda a los otros coleccionistas.|Dis bonjour aux autres collectionneurs.
+No chat não dá para enviar links, emails nem números de telefone.|You can't send links, emails or phone numbers in the chat.|En el chat no se pueden enviar enlaces, emails ni números de teléfono.|Dans le chat, on ne peut pas envoyer de liens, d'emails ni de numéros de téléphone.
+Já enviaste isso há pouco.|You just sent that.|Ya lo has enviado hace poco.|Tu viens de l'envoyer.
+Passou muito tempo.|Too much time has passed.|Ha pasado mucho tiempo.|Trop de temps a passé.
+Apagar para todos|Delete for everyone|Borrar para todos|Supprimer pour tous
+Deixam de ver as mensagens um do outro e esta pessoa não te volta a encontrar.|You stop seeing each other's messages and this person can't find you again.|Dejáis de ver los mensajes el uno del otro y esta persona no vuelve a encontrarte.|Vous ne voyez plus les messages l'un de l'autre et cette personne ne peut plus te trouver.
+Deixam de ser amigos e a conversa sai do teu lado. Deixam de ver as mensagens um do outro e esta pessoa não te volta a encontrar.|You stop being friends and the conversation is removed on your side. You stop seeing each other's messages and this person can't find you again.|Dejáis de ser amigos y la conversación desaparece de tu lado. Dejáis de ver los mensajes el uno del otro y esta persona no vuelve a encontrarte.|Vous n'êtes plus amis et la conversation disparaît de ton côté. Vous ne voyez plus les messages l'un de l'autre et cette personne ne peut plus te trouver.
+Podes desbloquear em Amigos.|You can unblock them in Friends.|Puedes desbloquearla en Amigos.|Tu peux la débloquer dans Amis.
+A denúncia vai para quem gere a app, com as últimas mensagens desta pessoa no chat. Ela não fica a saber.|The report goes to whoever runs the app, with this person's latest chat messages. They won't be told.|La denuncia va a quien gestiona la app, con los últimos mensajes de esta persona en el chat. No se le avisa.|Le signalement va à la personne qui gère l'app, avec les derniers messages de cette personne dans le chat. Elle n'est pas prévenue.
+Denúncias|Reports|Denuncias|Signalements
+Por ver: {n}|To review: {n}|Por ver: {n}|À voir : {n}
+Não há denúncias por ver.|No reports to review.|No hay denuncias por ver.|Aucun signalement à voir.
+Ver denúncias|View reports|Ver denuncias|Voir les signalements
+Privado|Private|Privado|Privé
+Últimas mensagens desta pessoa|This person's latest messages|Últimos mensajes de esta persona|Derniers messages de cette personne
+Marcar como vista|Mark as reviewed|Marcar como vista|Marquer comme vu
+Suspender|Suspend|Suspender|Suspendre
+Readmitir|Reinstate|Readmitir|Réintégrer
+Suspender {a}?|Suspend {a}?|¿Suspender a {a}?|Suspendre {a} ?
+Readmitir {a}?|Reinstate {a}?|¿Readmitir a {a}?|Réintégrer {a} ?
+Deixa de poder escrever e as mensagens dela no chat são apagadas para todos.|They can no longer write and their chat messages are deleted for everyone.|Ya no podrá escribir y sus mensajes en el chat se borran para todos.|Elle ne pourra plus écrire et ses messages dans le chat sont supprimés pour tous.
+Volta a poder usar a Comunidade.|They can use the Community again.|Vuelve a poder usar la Comunidad.|Elle peut de nouveau utiliser la Communauté.
+Pessoa suspensa|Person suspended|Persona suspendida|Personne suspendue
+Pessoa readmitida|Person reinstated|Persona readmitida|Personne réintégrée

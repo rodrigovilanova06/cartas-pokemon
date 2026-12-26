@@ -55,10 +55,9 @@ with P() as p:
         g.evaluate("scEscolher(SC.q[0])");ve('escolher');g.evaluate("SC.q=[];scSair()")
         # comunidade
         g.click('#nav [data-v=comm]');ve('boas');g.fill('#co-nome','Carta');g.check('#co-id');g.click('#co-boas .btn');g.wait_for_selector('.coeu');ve('sem amigos');g.click('[data-act=coAba][data-t=chat]');g.wait_for_selector('#co-lista .com');ve('chat')
-        g.fill('#co-txt','Hoje');g.click('.cocomp button');assert g.locator('.com.meu .cobal span').last.inner_text()=='Hoje';g.wait_for_timeout(2700);ve('chat2')
-        assert not PT.search(g.locator('.com:not(.meu) .cobal span').last.inner_text())
+        g.fill('#co-txt','Hoje');g.click('.cocomp button');assert g.locator('.com.meu .cobal span').last.inner_text()=='Hoje';ve('chat2');assert g.locator('.com:not(.meu) .cobal span').first.inner_text()=='Olá a todos'
         g.locator('.com:not(.meu) .cobal').first.click();ve('msg');g.click('[data-act=coDenM]');ve('den');g.evaluate('closeSheet()')
-        g.locator('.conome').first.click();ve('perfil');g.click('[data-act=coPtab][data-t=col]');ve('perfil2')
+        g.locator('.conome').first.click();ve('perfil')
         # amigos: pedidos, conversas, antigos, bloqueados, erros
         P_=lambda c,n,**k:{'c':c,'n':n,'k':1,'b':'','m':True,**k};cs['col']=g.evaluate("(()=>{const s=CAT.byId.sv3pt5,n=trPos(s).length;return s.id+'.'+s.trm+'.'+'_'.repeat(Math.floor(n/6))+'.0-1_1-1'})()")
         cs.update(amigos=[P_('AAAA2222','Zed',e=1,d=1),P_('BBBB2222','Yan',e=1,d=1,m=False)],pedidos=[P_('CCCC2222','Xis')],enviados=[P_('DDDD2222','Vik')],antigos=[P_('EEEE2222','Uli')],bloqueados=[P_('FFFF2222','Tom')],msgs=[{'i':1,'c':'aaaaaa1','p':'AAAA2222','m':False,'t':'Olá','h':1766700000000,'x':False},{'i':2,'c':'aaaaaa2','p':'EEEE2222','m':False,'t':'Boa tarde a todos','h':1766700000000,'x':False},{'i':3,'c':'aaaaaa3','p':'AAAA2222','m':True,'t':'','h':1766700000000,'x':True}],n=99)
@@ -68,9 +67,16 @@ with P() as p:
         for c in'CDH':g.evaluate("i=>soConfirma(soAcha(i)||{id:i,nome:'Novo',cor:'#888',bio:''},'3 sets · 4 repetidas para trocar')",c*4+'2222');ve('confirma '+c)
         g.evaluate("closeSheet()")
         for t in('rede','erro','suspenso'):g.evaluate("t=>{SO.hora=Date.now()+1e6;SO.est=t;CO.pag='';CO.aba='amigos';render()}",t);ve('estado '+t);g.evaluate("()=>{const e=_eu;_eu=null;const l=localStorage[LSCO];localStorage[LSCO]='{}';const z=soPuxa;SO.sabe='';render();localStorage[LSCO]=l;_eu=e}");ve('entrada '+t)
-        for c in('nao_ha','proprio','limite','suspenso','nao_amigos','nome','sem_perfil'):assert g.evaluate("c=>{const p=soErro({message:c});return tx(p)!==p}",c),c
+        for c in('nao_ha','proprio','limite','suspenso','nao_amigos','contactos','repetida','nome','sem_perfil'):assert g.evaluate("c=>{const p=soErro({message:c});return tx(p)!==p}",c),c
         for t in('Pedido recusado','Pedido retirado','Pedido enviado','Denúncia enviada','Pessoa bloqueada','Só podes escrever a amigos','Tu e Zed já são amigos','Queres também bloquear?','A pessoa deixa de te poder escrever e de te encontrar.','A Comunidade precisa de internet na primeira vez.'):assert g.evaluate("t=>tx(t)!==t",t),t
-        g.evaluate("SO.est='ok';coVai('perfil','AAAA2222')");g.wait_for_selector('[data-act=coTroca]');ve('perfil amigo');g.click('[data-act=coTroca]');ve('troca')
+        # avisos, sininho e denúncias
+        cs['denuncias']=[{'i':1,'h':1766700000000,'n':'Zed','c':'AAAA2222','mot':'Tentativa de burla','t':'x','ctx':['x'],'chat':1,'s':False},{'i':2,'h':1766700000000,'n':'Zed','c':'AAAA2222','mot':'Outro motivo','t':'','ctx':[],'chat':None,'s':True}]
+        g.evaluate("closeSheet();coEu().gere=true;coEu().den=2;S.view='more';S.mtab='def';render()");ve('mais avisos')
+        for e_ in('on','off','negada','instalar','nao'):assert g.evaluate("e=>{const t={on:'Ligadas neste aparelho.',off:'Desligadas neste aparelho.',negada:'Estão bloqueadas. Permite-as nas definições do telemóvel ou do navegador, para este site.',instalar:'No iPhone, primeiro tens de pôr a app no ecrã principal: Partilhar → Adicionar ao ecrã principal. Depois abre-a por lá.',nao:'Este navegador não tem notificações.'}[e];return tx(t)!==t}",e_),e_
+        g.evaluate('A.nvAbre()');ve('novidades');assert not PT.search(re.sub('Charmander|Squirtle|Bulbasaur','',g.inner_text('.nvl'))) or i=='es',g.inner_text('.nvl');g.evaluate('A.goDenuncias()');g.wait_for_selector('.nvi details');ve('denuncias');g.locator('[data-act=goSuspende]').first.click();ve('suspender');g.evaluate('A.goDenuncias()');g.wait_for_selector('.nvi details');g.locator('[data-act=goSuspende]').last.click();ve('readmitir');g.evaluate('closeSheet()')
+        g.evaluate("S.view='comm';CO.aba='chat';CO.pag='';coEu().chat=[];render()");ve('chat vazio')
+        for t in('Zed pediu-te amizade','Zed enviou-te uma mensagem','Notificações ligadas','Notificações desligadas','As notificações não foram permitidas','Não consegui ligar as notificações. Tenta de novo.','Queres saber quando te pedem amizade ou te escrevem?','Ativar notificações','Desligar neste aparelho','Pessoa suspensa','Pessoa readmitida','Já enviaste isso há pouco.','Passou muito tempo.'):assert g.evaluate("t=>tx(t)!==t",t),t
+        g.evaluate("CO.aba='amigos';SO.est='ok';coVai('perfil','AAAA2222')");g.wait_for_selector('[data-act=coTroca]');ve('perfil amigo');g.click('[data-act=coPtab][data-t=col]');ve('perfil colecoes');g.click('[data-act=coPtab][data-t=rep]');g.click('[data-act=coTroca]');ve('troca')
         g.locator('[data-trk=recebo]').first.check();ve('troca2');t=g.evaluate('trTexto()');assert 'Proposta' not in t and 'dás' not in t,t
         g.evaluate("closeSheet();CO.pag='';CO.aba='amigos';render()");g.evaluate('coEditaSheet()');ve('edita');g.evaluate('coQrSheet()');ve('qr');g.evaluate("closeSheet();CO.aba='trocas';render()");ve('trocas');g.evaluate('A.trAbrir()');ve('trabrir');g.evaluate('trColar()');ve('colar')
         g.evaluate("closeSheet();window.COP='';navigator.clipboard.writeText=async t=>{COP=t};copy('Faltam-me (2): 4, 25','Lista copiada')");g.wait_for_timeout(150);assert 'Faltam' not in g.evaluate('COP');ve('copiar')

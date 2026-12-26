@@ -4,7 +4,7 @@
    Não há ligação sempre aberta: pergunta-se pelas novidades de poucos em poucos segundos, e só com a app à vista. */
 const SO={est:'',corre:null,outra:false,envia:false,t:0,vit:0,visto:{}};
 const soLigado=()=>!!coEmail()&&!!siConta();
-const soErro=e=>({nao_ha:'Não encontrei ninguém com esse código.',proprio:'Esse é o teu próprio código.',limite:'Muitos pedidos seguidos. Tenta mais tarde.',suspenso:'A tua conta está suspensa na Comunidade.',nao_amigos:'Já não são amigos.',nome:'Escolhe outro nome.',sem_perfil:'Escolhe primeiro o teu nome na Comunidade.'})[e&&e.message]||ctErro(e);
+const soErro=e=>({nao_ha:'Não encontrei ninguém com esse código.',proprio:'Esse é o teu próprio código.',limite:'Muitos pedidos seguidos. Tenta mais tarde.',suspenso:'A tua conta está suspensa na Comunidade.',nao_amigos:'Já não são amigos.',contactos:'No chat não dá para enviar links, emails nem números de telefone.',repetida:'Já enviaste isso há pouco.',nome:'Escolhe outro nome.',sem_perfil:'Escolhe primeiro o teu nome na Comunidade.'})[e&&e.message]||ctErro(e);
 async function soRpc(f,a){
   if(navigator.onLine===false)throw Object.assign(new Error('rede'),{code:'rede'});
   const c=siConta(),s=await ctSb(),{data:{session}}=await s.auth.getSession();if(!session||!c||session.user.id!==c.uid)throw Object.assign(new Error('sessao'),{code:'sessao'});
@@ -28,7 +28,7 @@ function soEst(e){if(SO.est===e)return;SO.est=e;if(S.view==='comm'&&CO.aba==='am
 /* não redesenha com uma janela aberta, alguém a escrever ou o formulário do nome a meio */
 const soLivre=()=>$('#sheet').hidden&&!document.getElementById('co-boas')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
 /* conversa aberta: 4 s; na Comunidade: 12 s; no resto da app: 60 s */
-function soMarca(){clearTimeout(SO.t);if(document.hidden||!soLigado())return;SO.t=setTimeout(soPuxa,SO.est==='rede'?15e3:S.view!=='comm'?60e3:CO.pag==='dm'?4e3:12e3)}
+function soMarca(){clearTimeout(SO.t);if(document.hidden||!soLigado())return;SO.t=setTimeout(soPuxa,SO.est==='rede'?15e3:S.view!=='comm'?60e3:CO.pag==='dm'||chVisto()?4e3:12e3)}
 async function soCiclo(){
   let e=coEu();
   if(e&&(!e.reg||e.regPend))await soRegista();
@@ -37,6 +37,7 @@ async function soCiclo(){
     if(!r.s&&!r.v){if(e&&e.reg){e.reg=false;await soRegista();continue}if(S.view==='comm'&&!e&&soLivre())render();return}
     soAplica(r);if(!r.mais)break;
   }
+  if(chVisto())await chPuxa();await chEnviaPend();
   await soEnviaPend();e=coEu();if(e&&!e.vitH&&!SO.vit)soVitrine();
 }
 /* depois de uma ação: novidades pedidas já a seguir a ela */
@@ -50,17 +51,19 @@ async function soRegista(){
 function soMeu(e,r){const p=soP(r),a=e.id;if(a!==p.id){e.chat.forEach(m=>{if(m.de===a)m.de=p.id});Object.values(e.dm).forEach(l=>l.forEach(m=>{if(m.de===a)m.de=p.id}))}Object.assign(e,p)}
 function soAplica(r){
   const novo=!coEu();if(novo){_euK=coEmail();_eu={...coVazio(Date.now()),nome:''}}
-  const e=coEu();let mexe=novo;
+  const e=coEu();let mexe=novo;const antes=new Set((e.pedidos||[]).map(p=>p.id)),jaVi=!novo&&e.v;
+  if(!e.gente){e.chat=[];e.gente={};e.chatRev=null;e.bloq=[];mexe=true} /* o chat de exemplo sai */
+  if((r.g!=null)!==!!e.gere||(r.g||0)!==(e.den||0)){e.gere=r.g!=null;e.den=r.g||0;mexe=true}
   if(r.s){
     mexe=true;e.v=r.v;e.reg=true;if(!e.regPend)soMeu(e,r.s.eu);
     const ant=e.amigos;
     e.amigos=r.s.amigos.map(x=>{const o=ant.find(a=>a.id===x.c)||{};return{...soP(x),sv:1,em:x.e,desde:x.d,...(x.m&&o.dados?{dados:o.dados,emDados:o.emDados}:{})}})
       /* juntos por QR antes de haver servidor: ficam à vista para se lhes pedir amizade */
-      .concat(ant.filter(a=>!a.sv&&a.dados&&!COEX.some(p=>p.id===a.id)&&!['amigos','enviados','pedidos','bloqueados'].some(k=>r.s[k].some(x=>x.c===a.id))));
+      .concat(ant.filter(a=>!a.sv&&a.dados&&!['amigos','enviados','pedidos','bloqueados'].some(k=>r.s[k].some(x=>x.c===a.id))));
     e.pedidos=r.s.pedidos.map(soP);e.enviados=r.s.enviados.map(soP);e.antigos=r.s.antigos.map(soP);e.bloqs=r.s.bloqueados.map(soP);
     e.lidas=e.lidas||{};Object.entries(r.s.lidas).forEach(([k,v])=>e.lidas[k]=Math.max(v,e.lidas[k]||0));
     /* conversas que apaguei noutro aparelho */
-    Object.keys(e.dm).forEach(k=>{if(!COEX.some(p=>p.id===k)&&!e.amigos.some(a=>a.id===k)&&!e.antigos.some(a=>a.id===k))delete e.dm[k]});
+    Object.keys(e.dm).forEach(k=>{if(!e.amigos.some(a=>a.id===k)&&!e.antigos.some(a=>a.id===k))delete e.dm[k]});
     CO.P={};
   }
   const onde=new Set();
@@ -70,7 +73,10 @@ function soAplica(r){
   });
   onde.forEach(k=>{const l=e.dm[k];l.sort((a,b)=>(a.sid||1e15)-(b.sid||1e15)||a.h-b.h);if(l.length>COMAX)l.splice(0,l.length-COMAX)});
   if(r.rev!==(e.rev||0)){e.rev=r.rev;mexe=true}
-  if(!mexe)return;coGrava();coPonto();soMostra(onde,!!r.s);
+  if(!mexe)return;coGrava();coPonto();
+  /* com a app aberta, avisa por baixo; com ela fechada são as notificações */
+  if(jaVi&&!(S.view==='comm'&&CO.aba==='amigos')){const p=(e.pedidos||[]).find(x=>!antes.has(x.id)),m=(r.msgs||[]).filter(x=>!x.m&&!x.x&&x.i>(e.lidas[x.p]||0)).at(-1);if(p)toast(p.nome+' pediu-te amizade');else if(m&&soAcha(m.p))toast(soAcha(m.p).nome+' enviou-te uma mensagem')}
+  soMostra(onde,!!r.s);
 }
 function soMostra(onde,estado){
   if(S.view!=='comm')return;
@@ -100,6 +106,33 @@ async function soEnviaPend(){
       if(S.view==='comm'&&CO.pag==='dm'&&CO.id===k)coLista();
     }
   }finally{SO.envia=false}
+}
+
+/* ---------- chat aberto a todos ---------- */
+const CHMAX=200,chVisto=()=>S.view==='comm'&&CO.aba==='chat'&&!CO.pag&&!!coEu();
+async function chPuxa(){
+  for(let i=0;i<10;i++){
+    const r=await soRpc('co_chat',{p_rev:coEu().chatRev||0}),e=coEu();if(!e)return;const pri=e.chatRev==null;let mexe=pri||r.rev!==e.chatRev;
+    Object.entries(r.gente).forEach(([c,g])=>{const n={id:c,nome:g.n,cor:COCORES[g.k]||COCORES[0],bio:'',mostra:true};if(siT(e.gente[c])!==siT(n)){e.gente[c]=n;delete CO.P[c];mexe=true}});
+    r.msgs.forEach(m=>{const meu=m.d===e.id,i=e.chat.findIndex(x=>x.sid===m.i||(meu&&x.id===m.c)),v=i>=0?e.chat[i]:null,n={id:meu?m.c:m.d+m.c,sid:m.i,de:m.d,t:m.t,h:m.h,...(m.x?{x:1}:{}),...(v&&v.oculta?{oculta:true}:{})};if(v)e.chat[i]=n;else if(!m.x)e.chat.push(n)});
+    e.chat.sort((a,b)=>(a.sid||1e15)-(b.sid||1e15)||a.h-b.h);if(e.chat.length>CHMAX)e.chat.splice(0,e.chat.length-CHMAX);
+    if(mexe){const ca=new Set(e.chat.map(m=>m.de));Object.keys(e.gente).forEach(c=>{if(!ca.has(c)&&!(CO.pag&&CO.id===c))delete e.gente[c]});e.chatRev=r.rev;coGrava();if(chVisto())coLista(r.msgs.length>0)}
+    if(!r.mais)return;
+  }
+}
+function chManda(t){const e=coEu();e.chat.push({id:uid()+uid(),de:e.id,t:t.slice(0,500),h:Date.now(),pend:1});coGrava();coLista(true);coFim();chEnviaPend().catch(()=>{})}
+async function chEnviaPend(){
+  if(SO.chEnvia)return;SO.chEnvia=true;
+  try{
+    for(;;){
+      const e=coEu(),m=e&&e.chat.find(x=>x.pend&&!x.erro);if(!m)return;const acha=()=>coEu()&&coEu().chat.find(x=>x.id===m.id);
+      /* uma conversa anda depressa: o que ficou por enviar há muito já não faz sentido */
+      if(Date.now()-m.h>36e5){m.erro='Passou muito tempo.';coGrava();continue}
+      try{const r=await soRpc('co_chat_enviar',{p_cid:m.id,p_texto:m.t}),x=acha();if(x){delete x.pend;Object.assign(x,{sid:r.i,t:r.t,h:r.h});coGrava()}}
+      catch(er){if(er.code!=='P0001')throw er;const x=acha();if(x){x.erro=soErro(er);coGrava()}}
+      if(chVisto())coLista();
+    }
+  }finally{SO.chEnvia=false}
 }
 
 /* ---------- coleção dos amigos e a minha ---------- */
@@ -140,7 +173,7 @@ Object.assign(A,{
   soPede(t){t.disabled=true;soPede(t.dataset.id).then(()=>{t.disabled=false})},
   soApagaConv(t){const id=t.dataset.id;confirmSheet('Apagar esta conversa?','Sai só do teu lado.','Apagar',async()=>{closeSheet();if(await soFaz('co_remover',{p_codigo:id})){CO.pag='';CO.hist=[];render()}})},
   soTenta(){SO.est='';render();soPuxa()},
-  soOutra(t){const l=coEu().dm[t.dataset.o]||[],m=l.find(x=>x.id===t.dataset.id);closeSheet();if(m){delete m.erro;coGrava();coLista();soEnviaPend().catch(()=>{})}}
+  soOutra(t){const ch=t.dataset.o==='chat',l=ch?coEu().chat:coEu().dm[t.dataset.o]||[],m=l.find(x=>x.id===t.dataset.id);closeSheet();if(m){delete m.erro;if(ch)m.h=Date.now();coGrava();coLista();(ch?chEnviaPend():soEnviaPend()).catch(()=>{})}}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(SO.t);else{if(S.view==='comm'&&CO.pag==='dm')soLida(CO.id);soPuxa()}});
 window.addEventListener('online',()=>soPuxa());

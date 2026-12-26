@@ -1,0 +1,44 @@
+'use strict';
+/* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
+   Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
+const NOVIDADES=[
+  {v:'2026-12-26.4',d:'2026-12-26',
+   pt:['Chat aberto, notificações e novidades','O chat já é a sério: qualquer pessoa com conta pode falar com os outros colecionadores. Podes ligar as notificações para saberes de pedidos de amizade e mensagens com a app fechada. E este sininho passa a contar-te o que há de novo.'],
+   en:['Open chat, notifications and what’s new','The chat is now real: anyone with an account can talk to other collectors. You can turn on notifications to hear about friend requests and messages when the app is closed. And this bell now tells you what’s new.'],
+   es:['Chat abierto, notificaciones y novedades','El chat ya es de verdad: cualquiera con cuenta puede hablar con otros coleccionistas. Puedes activar las notificaciones para saber de solicitudes de amistad y mensajes con la app cerrada. Y esta campana te cuenta qué hay de nuevo.'],
+   fr:['Chat ouvert, notifications et nouveautés','Le chat est maintenant réel : toute personne avec un compte peut parler aux autres collectionneurs. Tu peux activer les notifications pour les demandes d’ami et les messages quand l’app est fermée. Et cette cloche te dit ce qu’il y a de nouveau.']},
+  {v:'2026-12-26.3',d:'2026-12-26',
+   pt:['Amigos e mensagens privadas','Adiciona amigos pelo código ou QR, vê as repetidas deles, propõe trocas e fala em privado. Podes bloquear e denunciar.'],
+   en:['Friends and private messages','Add friends by code or QR, see their duplicates, suggest trades and talk in private. You can block and report.'],
+   es:['Amigos y mensajes privados','Añade amigos con el código o el QR, mira sus repetidas, propón intercambios y habla en privado. Puedes bloquear y denunciar.'],
+   fr:['Amis et messages privés','Ajoute des amis avec le code ou le QR, vois leurs doubles, propose des échanges et parle en privé. Tu peux bloquer et signaler.']},
+  {v:'2026-12-26.2',d:'2026-12-26',
+   pt:['A coleção na tua conta','As tuas cartas passam sozinhas para todos os aparelhos onde entrares com o teu email. As fotos ficam só no aparelho onde as tiraste.'],
+   en:['Your collection in your account','Your cards move by themselves to every device where you sign in with your email. Photos stay on the device where you took them.'],
+   es:['La colección en tu cuenta','Tus cartas pasan solas a todos los dispositivos donde entres con tu email. Las fotos se quedan en el dispositivo donde las hiciste.'],
+   fr:['Ta collection sur ton compte','Tes cartes passent toutes seules sur tous les appareils où tu te connectes avec ton email. Les photos restent sur l’appareil où tu les as prises.']},
+  {v:'2026-12-26.1',d:'2026-12-26',
+   pt:['Contas e temas dos iniciais','Cria a tua conta com email e palavra-passe, e escolhe as cores do Bulbasaur, do Charmander ou do Squirtle.'],
+   en:['Accounts and starter themes','Create your account with email and password, and choose Bulbasaur, Charmander or Squirtle colours.'],
+   es:['Cuentas y temas de los iniciales','Crea tu cuenta con email y contraseña, y elige los colores de Bulbasaur, Charmander o Squirtle.'],
+   fr:['Comptes et thèmes des starters','Crée ton compte avec email et mot de passe, et choisis les couleurs de Bulbasaur, Charmander ou Squirtle.']},
+  {v:'2026-12-25.2',d:'2026-12-25',
+   pt:['Quatro idiomas','A app está em português, inglês, espanhol e francês. Muda em Mais → Definições.'],
+   en:['Four languages','The app is in Portuguese, English, Spanish and French. Change it in More → Settings.'],
+   es:['Cuatro idiomas','La app está en portugués, inglés, español y francés. Cámbialo en Más → Ajustes.'],
+   fr:['Quatre langues','L’app est en portugais, anglais, espagnol et français. Change-la dans Plus → Réglages.']}
+];
+const LSNV='cartas-pokemon-novidades';
+const nvVista=()=>{try{return localStorage.getItem(LSNV)||''}catch(e){return''}};
+/* quantas entradas há acima da última vista */
+const nvPorVer=()=>{const i=NOVIDADES.findIndex(n=>n.v===nvVista());return i<0?NOVIDADES.length:i};
+function nvPonto(){const b=document.querySelector('#nav [data-v=more]');if(b)b.classList.toggle('ponto',nvPorVer()>0)}
+const nvSino=()=>{const n=nvPorVer();return`<button class="ibtn nvb" data-act="nvAbre" aria-label="${n?'Novidades da app, há novas':'Novidades da app'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10Z"/><path d="M10 20a2.200 2.200 0 0 0 4 0"/></svg>${n?'<i></i>':''}</button>`};
+A.nvAbre=()=>{
+  const n=nvPorVer();
+  openSheet(`<h3>Novidades da app</h3><div class="nvl">${NOVIDADES.map((x,i)=>{const[t,p]=x[IDI]||x.pt;return`<article class="nvi${i<n?' nova':''}"><small>${fmtDate(x.d)}${i<n?' <b>Novo</b>':''}</small><h4 data-cru>${esc(t)}</h4><p data-cru>${esc(p)}</p></article>`}).join('')}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  try{localStorage.setItem(LSNV,NOVIDADES[0].v)}catch(e){}nvPonto();const b=document.querySelector('.nvb i');if(b)b.remove();
+};
+/* quem abre a app pela primeira vez não tem nada para pôr em dia */
+if(!nvVista()&&!ctLer()&&!Object.keys(S.cards).length)try{localStorage.setItem(LSNV,NOVIDADES[0].v)}catch(e){}
+nvPonto();

@@ -1,7 +1,7 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx,comunidade
-# Comunidade: entrada, chat (ainda demonstração), filtro, perfis de exemplo, QR, códigos estragados. Os amigos a sério estão no t28.
+# Ecrãs da Comunidade: entrada, chat, filtro, perfis, QR, códigos estragados. As regras a sério estão no t28 (amigos) e t29 (chat).
 import http.server,threading,re,json
 from playwright.sync_api import sync_playwright as P
 class H(http.server.SimpleHTTPRequestHandler):
@@ -32,23 +32,19 @@ with P() as p:
         g.fill('#co-txt','Olá <img src=x onerror=alert(1)> que m.e.r.d.a de saqueta, PUTA sorte');g.click('.cocomp button')
         m=g.locator('.com.meu .cobal span').last.inner_text();assert m=='Olá <img src=x onerror=alert(1)> que ********* de saqueta, **** sorte',m
         assert not re.search('puta|m\\.e\\.r',g.evaluate("localStorage.getItem('cartas-pokemon-com')"),re.I)
-        n=g.locator('.com').count();g.wait_for_selector('.coesc');g.fill('#co-txt','rascunho');g.wait_for_function(f"document.querySelectorAll('#co-lista .com').length=={n+1}")
-        g.evaluate('render()');assert g.input_value('#co-txt')=='rascunho';g.fill('#co-txt','');foto(g,f'c3_{w}')
+        g.wait_for_function("coEu().chat.every(m=>!m.pend)");g.fill('#co-txt','rascunho');g.evaluate('render()');assert g.input_value('#co-txt')=='rascunho'
+        g.fill('#co-txt','vê https://x.y');g.click('.cocomp button');g.wait_for_selector('.comal');assert 'links' in g.inner_text('.comal');g.locator('.com.meu .cobal').last.click();g.click('[data-act=coApaga]');assert not g.locator('.comal').count();foto(g,f'c3_{w}')
         # a caixa fica acima da barra, e a última mensagem acima da caixa
         assert g.evaluate("(()=>{const c=document.querySelector('.cocomp').getBoundingClientRect(),n=document.querySelector('.navadd span').getBoundingClientRect(),m=[...document.querySelectorAll('.com')].at(-1).getBoundingClientRect();return c.bottom<=n.top+1&&m.bottom<=c.top})()")
-        # perfil
-        g.locator('.conome').first.scroll_into_view_if_needed();g.locator('.conome').first.click();assert 'Marés TCG' in g.inner_text('.cocab') and 'Exemplo' in g.inner_text('.cocab');foto(g,f'p1_{w}')
-        g.click('[data-act=coFalta]');assert g.locator('.cofalta').count()==g.locator('#app .item').count()>0
-        g.click('[data-act=coPtab][data-t=col]');assert g.locator('[data-act=coSet]').count()==3;foto(g,f'p2_{w}');g.locator('[data-act=coSet]').first.click();assert g.locator('.cog').count()>20;foto(g,f'p3_{w}');g.click('#sheet .btns [data-act=closeSheet]')
-        # nas pessoas inventadas não há amizade, mensagens nem pedidos
-        assert not g.locator('[data-act=soPede],[data-act=coDm],[data-act=coPedir],[data-act=coTroca]').count() and 'inventada' in g.inner_text('#app')
+        # perfil de alguém do chat: pode pedir amizade, ainda não vê a coleção
+        g.locator('.conome').first.scroll_into_view_if_needed();g.locator('.conome').first.click();assert 'Marés' in g.inner_text('.cocab') and g.is_visible('[data-act=soPede]') and 'quando forem amigos' in g.inner_text('#app') and not g.locator('[data-act=coDm],[data-act=coPedir]').count();foto(g,f'p1_{w}')
         # código escrito
         g.click('#nav [data-v=comm]');g.click('[data-act=coAba][data-t=amigos]');g.click('[data-act=coAdd]');g.fill('#co-c','zzz');g.click('#co-cod .btn[type=submit]');assert '8 letras' in g.inner_text('#co-ce');foto(g,f'a2_{w}');g.evaluate('closeSheet()')
         # bloquear e desbloquear uma pessoa do chat
-        g.click('[data-act=coAba][data-t=chat]');g.locator('.conome').first.click();g.click('[data-act=coMais]');g.click('[data-act=coBloq]');g.click('#cf-yes');g.click('[data-act=coAba][data-t=amigos]') if g.locator('[data-act=coAba]').count() else None;g.click('[data-act=coDesbloq]');assert not g.locator('[data-act=coDesbloq]').count()
-        # denunciar e apagar
-        g.click('[data-act=coAba][data-t=chat]');n=g.locator('.com').count();g.locator('.com:not(.meu) .cobal').first.click();foto(g,f'm1_{w}');g.click('[data-act=coDenM]');g.locator('[data-act=coDen]').first.click();assert g.locator('.com').count()==n-1
-        g.locator('.com.meu .cobal').first.click();g.click('[data-act=coApaga]');assert g.locator('.com').count()==n-2
+        g.click('[data-act=coAba][data-t=chat]');g.locator('.conome').first.click();g.click('[data-act=coMais]');g.click('[data-act=coBloq]');g.click('#cf-yes');g.wait_for_function("soTem('bloqs','MARE2K25')");assert not g.locator('.conome').filter(has_text='Marés').count();g.click('[data-act=coAba][data-t=amigos]');g.click('[data-act=coDesbloq]');g.wait_for_selector('[data-act=coDesbloq]',state='detached')
+        # denunciar esconde logo para mim; apagar uma minha
+        g.click('[data-act=coAba][data-t=chat]');n=g.locator('.com').count();g.locator('.com:not(.meu) .cobal').first.click();foto(g,f'm1_{w}');g.click('[data-act=coDenM]');g.locator('[data-act=coDen]').first.click();g.wait_for_selector('#cf-yes');assert g.locator('.com').count()==n-1 and 'co_chat_denunciar' in g.cs['ped'];g.click('#sheet [data-act=closeSheet] >> nth=-1')
+        g.locator('.com.meu .cobal').first.click();g.click('[data-act=coApaga]');g.wait_for_selector('.com.meu .coapa')
         # o meu QR
         g.click('[data-act=coAba][data-t=amigos]');g.click('[data-act=coQr]');g.wait_for_selector('#co-qr svg');foto(g,f'q1_{w}');link=g.evaluate('coLink()');g.evaluate('closeSheet()')
         if w==390:
