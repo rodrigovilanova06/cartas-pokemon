@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{if(sessionStorage.getItem('idioma-volta')){sessionStorage.removeItem('idioma-volta');S.view=S.from='more';render()}}catch(e){}
 });
 /* na página de entrada, a escolha fica no fim da folha */
-function idEntrada(){const f=document.querySelector('#entrada .en-folha');if(f&&!f.querySelector('.ids'))f.insertAdjacentHTML('beforeend',`<div class="ids peq" role="group" aria-label="Idioma">${idBotoes()}</div>`)}
+function idEntrada(){const f=document.querySelector('#entrada .en-folha');if(f&&!f.querySelector('.ids,.en-ini'))f.insertAdjacentHTML('beforeend',`<div class="ids peq" role="group" aria-label="Idioma">${idBotoes()}</div>`)}
 new MutationObserver(l=>{
   let ent=false;
   l.forEach(m=>{if(m.type==='childList'){if(m.addedNodes.length&&!ent&&document.getElementById('entrada'))ent=true;m.addedNodes.forEach(idAplica)}else if(IDI!=='pt')m.type==='characterData'?idTexto(m.target):idAtrib(m.target)});

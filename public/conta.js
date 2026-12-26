@@ -50,7 +50,7 @@ function ctModo(m,aviso){
   <p class="en-geral${aviso?' av':''}" id="en-e0" role="alert">${ctEsc(aviso||'')}</p>
   <form id="en-f" novalidate>
     ${mail?`<label for="en-mail">Email</label><div class="en-c"><input id="en-mail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="nome@gmail.com" value="${ctEsc(CT.email)}" aria-describedby="en-e1"></div><p class="en-erro" id="en-e1" role="alert"></p>`:`<input type="email" name="email" autocomplete="username" value="${ctEsc(CT.email)}" hidden>`}
-    ${cod?`<label for="en-cod">Código do email</label><div class="en-c"><input id="en-cod" class="en-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000" aria-describedby="en-e3"></div><p class="en-erro" id="en-e3" role="alert"></p>`:''}
+    ${cod?`<label for="en-cod">Código do email</label><div class="en-c"><input id="en-cod" class="en-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="00000000" aria-describedby="en-e3"></div><p class="en-erro" id="en-e3" role="alert"></p>`:''}
     ${pass?`<label for="en-pass">Palavra-passe${m==='novo'?' nova':''}</label><div class="en-c"><input id="en-pass" name="password" type="password" autocomplete="${nova?'new-password':'current-password'}" maxlength="72" placeholder="${nova?'Pelo menos 8 caracteres':'A tua palavra-passe'}" aria-describedby="en-e2"><button type="button" class="en-ver" data-ct="ver" aria-pressed="false" aria-label="Mostrar palavra-passe">${CT_OLHO}</button></div><p class="en-erro" id="en-e2" role="alert"></p>`:''}
     ${m==='entrar'?'<button type="button" class="en-liga" data-ct="recuperar">Esqueci-me da palavra-passe</button>':''}
     ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos só o teu email, o idioma e a palavra-passe cifrada, num servidor na União Europeia. As tuas cartas ficam neste aparelho.</p>':''}
@@ -68,13 +68,22 @@ function ctFecha(){
   clearInterval(ctRT);const d=document.getElementById('entrada');if(d){d.classList.add('sai');document.documentElement.classList.remove('fechada');setTimeout(()=>{if(d.classList.contains('sai'))d.remove()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:380)}
   if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render();
 }
-function ctGuardar(o){try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}ctPoeEspera();ctFecha()}
-function ctEntrou(u,msg){
+const ctGrava=o=>{try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Date().toISOString().slice(0,10)}))}catch(e){}ctPoeEspera()};
+/* depois de criar conta: escolher um inicial, que dá as cores à app. A escolha vê-se logo */
+function ctInicial(){
+  const d=document.getElementById('entrada'),c=corLer();
+  d.querySelector('.en-folha').innerHTML=`<h1 id="en-t" tabindex="-1">Escolhe o teu inicial</h1><p class="en-sub">A app fica com as cores dele. Podes mudar quando quiseres em Mais → Definições.</p>
+  <div class="en-ini" role="group" aria-label="Pokémon inicial">${['planta','fogo','agua'].map(k=>`<button type="button" class="corv ${k}" data-ct="ini" data-k="${k}" aria-pressed="${c===k}">${corSimb(k)}<b>${CORES[k][0]}</b><span>${CORES[k][1]}</span></button>`).join('')}</div>
+  <button type="button" class="en-ir" data-ct="comecar" ${CORES[c][1]?'':'disabled'}>Começar</button><button type="button" class="en-sem" data-ct="semini">Ficar com o azul</button>`;
+  d.scrollTop=0;d.querySelector('#en-t').focus({preventScroll:true});
+}
+function ctGuardar(o){ctGrava(o);ctFecha()}
+function ctEntrou(u,msg,nova){
   if(((u.user_metadata||{}).idioma||'pt')!==IDI)ctSb().then(s=>s.auth.updateUser({data:{idioma:IDI}})).catch(()=>{});
-  CT.ok=false;CT.email='';ctGuardar({tipo:'conta',email:u.email,uid:u.id});if(msg&&typeof toast==='function')toast(msg)}
+  CT.ok=false;CT.email='';ctGrava({tipo:'conta',email:u.email,uid:u.id});nova?ctInicial():ctFecha();if(msg&&typeof toast==='function')toast(msg)}
 function ctFora(aviso){try{localStorage.removeItem(LSU);localStorage.removeItem(LSSB)}catch(x){}ctPoeEspera();CT.modo='entrar';CT.ok=false;ctMostrar(aviso);document.getElementById('entrada').scrollTop=0;if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render()}
 async function ctEnvia(){
-  const g=i=>document.getElementById(i),mail=g('en-mail'),pas=g('en-pass'),cod=g('en-cod'),m=CT.modo,bt=document.querySelector('.en-ir');if(CT.ocupado)return;
+  const g=i=>document.getElementById(i),mail=g('en-mail'),pas=g('en-pass'),cod=g('en-cod'),m=CT.modo,bt=document.querySelector('#en-f .en-ir');if(CT.ocupado)return;
   const erro=(c,id,t)=>{g(id).textContent=t;t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');if(t&&!mau)mau=c};let mau=null;g('en-e0').textContent='';g('en-e0').className='en-geral';
   if(mail){CT.email=mail.value.trim();erro(mail,'en-e1',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(CT.email)&&CT.email.length<200?'':'Confirma o email: parece incompleto.')}
   const c=cod?cod.value.replace(/\D/g,''):'';if(cod)erro(cod,'en-e3',c.length>=6?'':'Escreve o código que está no email.');
@@ -83,9 +92,9 @@ async function ctEnvia(){
   const email=CT.email,password=pas?pas.value:'';CT.ocupado=true;bt.disabled=true;bt.setAttribute('aria-busy','true');bt.textContent='Um momento…';
   try{
     const{auth}=await ctSb(),x=r=>{if(r.error)throw r.error;return r.data};
-    if(m==='criar'){const d=x(await auth.signUp({email,password,options:{data:{idioma:IDI}}}));if(d.session)return ctEntrou(d.user,'Conta criada');CT.env=Date.now();ctPoeEspera('codigo');return ctModo('codigo')}
+    if(m==='criar'){const d=x(await auth.signUp({email,password,options:{data:{idioma:IDI}}}));if(d.session)return ctEntrou(d.user,'Conta criada',true);CT.env=Date.now();ctPoeEspera('codigo');return ctModo('codigo')}
     if(m==='entrar')return ctEntrou(x(await auth.signInWithPassword({email,password})).user,'Bem-vindo de volta');
-    if(m==='codigo')return ctEntrou(x(await auth.verifyOtp({email,token:c,type:'signup'})).user,'Conta criada');
+    if(m==='codigo')return ctEntrou(x(await auth.verifyOtp({email,token:c,type:'signup'})).user,'Conta criada',true);
     if(m==='recuperar'){x(await auth.resetPasswordForEmail(email));CT.env=Date.now();CT.ok=false;ctPoeEspera('novo');return ctModo('novo')}
     if(m==='novo'){if(!CT.ok){x(await auth.verifyOtp({email,token:c,type:'recovery'}));CT.ok=true}const d=x(await auth.updateUser({password}));return ctEntrou(d.user,'Palavra-passe alterada')}
   }catch(e){
@@ -93,7 +102,7 @@ async function ctEnvia(){
     if(m==='novo'&&CT.ok&&!CT.okv){CT.okv=1;ctModo('novo');CT.okv=0}
     const t=document.getElementById('en-e0');if(t)t.textContent=ctErro(e);
   }finally{
-    CT.ocupado=false;const b=document.querySelector('.en-ir');if(b){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=CTM[CT.modo][0]}
+    CT.ocupado=false;const b=document.querySelector('#en-f .en-ir');if(b){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=CTM[CT.modo][0]}
   }
 }
 async function ctReenvia(){
@@ -106,6 +115,9 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-ct]');if(!b||CT.ocupado)return;const a=b.dataset.ct;
   if(a==='criar'||a==='entrar'||a==='recuperar')ctModo(a);
   else if(a==='sem')ctGuardar({tipo:'sem'});
+  else if(a==='ini'){corMuda(b.dataset.k);document.querySelectorAll('.en-ini button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.en-ir').disabled=false}
+  else if(a==='comecar')ctFecha();
+  else if(a==='semini'){corMuda('azul');ctFecha()}
   else if(a==='abrir'){CT.modo='criar';ctMostrar()}
   else if(a==='reenviar')ctReenvia();
   else if(a==='atras'){

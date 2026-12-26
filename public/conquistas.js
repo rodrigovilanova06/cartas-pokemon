@@ -93,15 +93,20 @@ function rConquistas(){
 /* ---------- tema ---------- */
 const LST='cartas-pokemon-tema',tmLer=()=>{try{const t=localStorage.getItem(LST);return t==='claro'||t==='escuro'?t:'auto'}catch(e){return'auto'}};
 /* cores da app: azul por defeito */
-const LSCOR='cartas-pokemon-cor',corLer=()=>{try{return localStorage.getItem(LSCOR)==='vermelho'?'vermelho':'azul'}catch(e){return'azul'}};
+const CORES={azul:['Azul','','#173f98'],vermelho:['Vermelho','','#b9121d'],planta:['Bulbasaur','Planta','#14603a'],fogo:['Charmander','Fogo','#b23a08'],agua:['Squirtle','Água','#0a5568']};
+/* símbolos nossos (folha, chama, gota): não são os das cartas */
+const COR_SIMB={planta:'<path d="M20 4C10 4 5 8.5 5 14.500c0 1.700.6 3.200 1.500 4.300C10.500 20 20 17 20 4Z"/><path d="M4 21c2-5 5.500-8.500 10-11"/>',fogo:'<path d="M12 3c.8 3.600 5.500 5.800 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2.200-5 .3 1.500 1 2.300 1.900 2.600C10.200 8.500 10.600 5.500 12 3Z"/>',agua:'<path d="M12 3.500c3 4 5.800 7.200 5.800 10.700a5.800 5.800 0 0 1-11.600 0C6.200 10.700 9 7.500 12 3.500Z"/><path d="M9.300 14.500a2.800 2.800 0 0 0 2.500 2.700"/>'};
+const corSimb=k=>COR_SIMB[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${COR_SIMB[k]}</svg>`:'';
+function corMuda(k){try{k!=='azul'&&CORES[k]?localStorage.setItem(LSCOR,k):localStorage.removeItem(LSCOR)}catch(e){}tmAplica()}
+const LSCOR='cartas-pokemon-cor',corLer=()=>{try{const c=localStorage.getItem(LSCOR);return CORES[c]?c:'azul'}catch(e){return'azul'}};
 const tmMQ=matchMedia('(prefers-color-scheme:dark)');
 function tmAplica(){const t=tmLer(),e=t==='escuro'||(t==='auto'&&tmMQ.matches);document.documentElement.dataset.tema=e?'escuro':'claro';
-  const c=corLer();document.documentElement.dataset.cor=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c==='vermelho'?'#b9121d':'#173f98'}
+  const c=corLer();document.documentElement.dataset.cor=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=CORES[c][2];const h=document.querySelector('.hsimb');if(h)h.innerHTML=corSimb(c)}
 tmMQ.addEventListener('change',tmAplica);window.addEventListener('storage',e=>{if(e.key===LST||e.key===LSCOR)tmAplica()});tmAplica();
-const tmCartao=()=>`<div class="card2"><p><b>Tema</b> ${info('Tema','Automático segue o tema do teu telemóvel ou computador.')}</p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div><p class="tmsub">Cores</p><div class="tms cores" role="group" aria-label="Cores">${[['azul','Azul'],['vermelho','Vermelho']].map(([k,l])=>`<button data-act="cor" data-t="${k}" aria-pressed="${corLer()===k}"><span class="corv ${k}" aria-hidden="true"><i></i></span>${l}</button>`).join('')}</div></div>`;
+const tmCartao=()=>`<div class="card2"><p><b>Tema</b> ${info('Tema','Automático segue o tema do teu telemóvel ou computador.')}</p><div class="tms" role="group" aria-label="Tema">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}"><span class="tmv ${k}" aria-hidden="true"><i></i><i></i></span>${l}</button>`).join('')}</div><p class="tmsub">Cores</p><div class="tms cores" role="group" aria-label="Cores">${Object.entries(CORES).map(([k,[l,tipo]])=>`<button data-act="cor" data-t="${k}" aria-pressed="${corLer()===k}"><span class="corv ${k}" aria-hidden="true">${corSimb(k)||'<i></i>'}</span><span>${l}${tipo?`<small>${tipo}</small>`:''}</span></button>`).join('')}</div></div>`;
 Object.assign(A,{
   tema(t){try{t.dataset.t==='auto'?localStorage.removeItem(LST):localStorage.setItem(LST,t.dataset.t)}catch(e){}tmAplica();keepY(render)},
-  cor(t){try{t.dataset.t==='vermelho'?localStorage.setItem(LSCOR,'vermelho'):localStorage.removeItem(LSCOR)}catch(e){}tmAplica();keepY(render)},
+  cor(t){corMuda(t.dataset.t);keepY(render)},
   mtab(t){S.mtab=t.dataset.t;render();scrollTo(0,0)},
   cqAbre(){$('#cqf').classList.remove('on');closeSheet();S.view=S.from='more';S.mtab='conq';render();scrollTo(0,0)}
 });

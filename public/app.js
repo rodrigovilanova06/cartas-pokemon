@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-25.3';
+const VERSAO='2026-12-26.1';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -292,7 +292,7 @@ function topH(){
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
-  const hero=`<div class="hero"><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div class="hdif"><b>${t.owned}</b><span>${t.owned===1?'diferente':'diferentes'}</span></div><div><b>${t.dupes}</b><span>${t.dupes===1?'repetida':'repetidas'}</span></div><div><b>${t.copies}</b><span>no total</span></div>${cv.n?`<p class="hval">Valor estimado ≈ <b>${eur(cv.v)}</b><small>${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}</small></p>`:''}</div></div>`;
+  const hero=`<div class="hero"><span class="hsimb" aria-hidden="true">${typeof corSimb==='undefined'?'':corSimb(corLer())}</span><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">📚 ${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div class="hdif"><b>${t.owned}</b><span>${t.owned===1?'diferente':'diferentes'}</span></div><div><b>${t.dupes}</b><span>${t.dupes===1?'repetida':'repetidas'}</span></div><div><b>${t.copies}</b><span>no total</span></div>${cv.n?`<p class="hval">Valor estimado ≈ <b>${eur(cv.v)}</b><small>${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}</small></p>`:''}</div></div>`;
   const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top 10'],['mine','Os meus sets'],['fav','★ Favoritos']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
