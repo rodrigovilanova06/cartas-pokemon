@@ -498,7 +498,6 @@ Eu: {a}. Opções|Me: {a}. Options|Yo: {a}. Opciones|Moi : {a}. Options
 Fala com outros colecionadores|Talk to other collectors|Habla con otros coleccionistas|Parle avec d'autres collectionneurs
 Cria uma conta para entrares no chat, adicionares amigos e combinares trocas.|Create an account to join the chat, add friends and arrange trades.|Crea una cuenta para entrar en el chat, añadir amigos y acordar cambios.|Crée un compte pour rejoindre le chat, ajouter des amis et organiser des échanges.
 Criar conta ou entrar|Create account or log in|Crear cuenta o entrar|Créer un compte ou se connecter
-A Comunidade ainda é uma demonstração, com pessoas de exemplo.|The Community is still a demo, with example people.|La Comunidad aún es una demostración, con personas de ejemplo.|La Communauté est encore une démonstration, avec des personnes d'exemple.
 Não foi possível carregar a lista de cartas.|The list of cards couldn't be loaded.|No se ha podido cargar la lista de cartas.|Impossible de charger la liste des cartes.
 Escreve para todos…|Write to everyone…|Escribe a todos…|Écris à tout le monde…
 O teu nome|Your name|Tu nombre|Ton nom
@@ -553,7 +552,6 @@ Pedir|Ask|Pedir|Demander
 Ver mais {n}|Show {n} more|Ver {n} más|En voir {n} de plus
 Sem cartas repetidas para trocar.|No duplicates to trade.|Sin cartas repetidas para cambiar.|Pas de doubles à échanger.
 Perfil de {a} atualizado|{a}'s profile updated|Perfil de {a} actualizado|Profil de {a} mis à jour
-{a} é teu amigo|{a} is now your friend|{a} es tu amigo|{a} est ton ami
 Isto não é um código de amigo desta app|This isn't a friend code from this app|Esto no es un código de amigo de esta app|Ce n'est pas un code ami de cette app
 Entra na Comunidade para adicionares {a}|Join the Community to add {a}|Entra en la Comunidad para añadir a {a}|Rejoins la Communauté pour ajouter {a}
 Esse é o teu próprio código|That's your own code|Ese es tu propio código|C'est ton propre code
@@ -567,7 +565,6 @@ Adicionar amigo|Add friend|Añadir amigo|Ajouter un ami
 Ler código QR|Scan QR code|Leer código QR|Scanner un QR code
 Ou escreve o código ou cola o link|Or type the code or paste the link|O escribe el código o pega el enlace|Ou écris le code ou colle le lien
 Procurar|Search|Buscar|Chercher
-Nesta demonstração, um código escrito só encontra as pessoas de exemplo (experimenta {a}). Com amigos verdadeiros usa o QR ou o link.|In this demo, a typed code only finds the example people (try {a}). With real friends, use the QR or the link.|En esta demostración, un código escrito solo encuentra a las personas de ejemplo (prueba {a}). Con amigos de verdad usa el QR o el enlace.|Dans cette démonstration, un code écrit ne trouve que les personnes d'exemple (essaie {a}). Avec de vrais amis, utilise le QR ou le lien.
 Como usar o código|How to use the code|Cómo usar el código|Comment utiliser le code
 A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR.|The other person opens the app, goes to Community → Friends → Add and scans this QR.|La otra persona abre la app, va a Comunidad → Amigos → Añadir y lee este QR.|L'autre personne ouvre l'app, va dans Communauté → Amis → Ajouter et scanne ce QR.
 Leva só o teu nome, porque escondeste a coleção.|It only includes your name, because you hid your collection.|Solo lleva tu nombre, porque has ocultado la colección.|Il ne contient que ton nom, car tu as masqué ta collection.
@@ -594,7 +591,6 @@ Conteúdo impróprio|Inappropriate content|Contenido inapropiado|Contenu inappro
 Outro motivo|Another reason|Otro motivo|Autre raison
 Denunciar {a}|Report {a}|Denunciar a {a}|Signaler {a}
 Qual é o problema?|What's the problem?|¿Cuál es el problema?|Quel est le problème ?
-Nesta demonstração a denúncia não é enviada a ninguém: a mensagem fica só escondida para ti.|In this demo the report isn't sent to anyone: the message is only hidden for you.|En esta demostración la denuncia no se envía a nadie: el mensaje solo queda oculto para ti.|Dans cette démonstration, le signalement n'est envoyé à personne : le message est seulement masqué pour toi.
 Olá! Tens repetida a carta {a} #{b} ({c}, {d}). Queres trocar?|Hi! You have a duplicate of {a} #{b} ({c}, {d}). Want to trade?|¡Hola! Tienes repetida la carta {a} #{b} ({c}, {d}). ¿Quieres cambiar?|Salut ! Tu as en double la carte {a} #{b} ({c}, {d}). Tu veux échanger ?
 Pedido copiado: cola-o numa mensagem|Request copied: paste it into a message|Petición copiada: pégala en un mensaje|Demande copiée : colle-la dans un message
 {n} cartas de {a}|{n} cards from {a}|{n} cartas de {a}|{n} cartes de {a}
@@ -603,7 +599,6 @@ Remover {a}?|Remove {a}?|¿Quitar a {a}?|Retirer {a} ?
 Denunciar|Report|Denunciar|Signaler
 A conversa com esta pessoa também é apagada deste aparelho.|The conversation with this person is also deleted from this device.|La conversación con esta persona también se borra de este dispositivo.|La conversation avec cette personne est aussi supprimée de cet appareil.
 Mensagem escondida|Message hidden|Mensaje oculto|Message masqué
-Denúncia de demonstração: não foi enviada|Demo report: it wasn't sent|Denuncia de demostración: no se ha enviado|Signalement de démonstration : non envoyé
 A tua mensagem|Your message|Tu mensaje|Ton message
 Copiar texto|Copy text|Copiar texto|Copier le texte
 Enviar por outra app|Send with another app|Enviar por otra app|Envoyer par une autre app
@@ -614,7 +609,6 @@ Mensagem copiada|Message copied|Mensaje copiado|Message copié
 Proposta copiada|Proposal copied|Propuesta copiada|Proposition copiée
 A Comunidade é para maiores de 13 anos.|The Community is for people aged 13 and over.|La Comunidad es para mayores de 13 años.|La Communauté est réservée aux plus de 13 ans.
 O código tem 8 letras e números, como ABCD-2345.|The code has 8 letters and numbers, like ABCD-2345.|El código tiene 8 letras y números, como ABCD-2345.|Le code a 8 lettres et chiffres, comme ABCD-2345.
-Esta demonstração não consegue procurar pessoas pelo código. Pede o QR ou o link.|This demo can't find people by code. Ask for the QR or the link.|Esta demostración no puede buscar personas por el código. Pide el QR o el enlace.|Cette démonstration ne peut pas chercher des personnes par code. Demande le QR ou le lien.
 Cartas colecionadas|Cards collected|Cartas coleccionadas|Cartes collectionnées
 Primeira carta|First card|Primera carta|Première carte
 A aquecer|Warming up|Calentando|Échauffement
@@ -858,9 +852,7 @@ Guardar as cartas na conta|Save cards to account|Guardar las cartas en la cuenta
 Guardar na conta|Save to account|Guardar en la cuenta|Enregistrer sur le compte
 Ficam num servidor na União Europeia e aparecem em qualquer aparelho onde entres com o teu email. Só tu as vês. As fotos continuam só neste aparelho.|They're kept on a server in the European Union and show up on any device where you sign in with your email. Only you can see them. Photos stay only on this device.|Se guardan en un servidor en la Unión Europea y aparecen en cualquier dispositivo donde entres con tu email. Solo tú las ves. Las fotos siguen solo en este dispositivo.|Elles sont gardées sur un serveur dans l'Union européenne et apparaissent sur tout appareil où tu te connectes avec ton email. Toi seul les vois. Les photos restent seulement sur cet appareil.
 (deste aparelho)|(this device)|(este dispositivo)|(cet appareil)
-Guardamos o teu email, o idioma, a palavra-passe cifrada, o perfil e as tuas cartas num servidor na União Europeia.|We store your email, language, encrypted password, profile and cards on a server in the European Union.|Guardamos tu email, el idioma, la contraseña cifrada, el perfil y tus cartas en un servidor en la Unión Europea.|Nous gardons ton email, la langue, le mot de passe chiffré, le profil et tes cartes sur un serveur dans l'Union européenne.
 As fotos ficam só neste aparelho.|Photos stay only on this device.|Las fotos se quedan solo en este dispositivo.|Les photos restent seulement sur cet appareil.
-O teu email, o perfil e as cartas guardadas na conta são apagados do servidor, sem volta.|Your email, profile and the cards saved to your account are deleted from the server for good.|Tu email, el perfil y las cartas guardadas en la cuenta se borran del servidor para siempre.|Ton email, le profil et les cartes enregistrées sur le compte sont supprimés du serveur définitivement.
 As cartas, os favoritos, as conquistas, o perfil e as cores da app passam sozinhos para os aparelhos onde entrares com o teu email.|Your cards, favourites, achievements, profile and app colours move by themselves to the devices where you sign in with your email.|Las cartas, los favoritos, los logros, el perfil y los colores de la app pasan solos a los dispositivos donde entres con tu email.|Les cartes, les favoris, les succès, le profil et les couleurs de l'app passent tout seuls sur les appareils où tu te connectes avec ton email.
 As fotos ficam só no aparelho onde as tiraste. Para as passares para outro, usa a cópia de segurança.|Photos stay only on the device where you took them. To move them to another one, use a backup.|Las fotos se quedan solo en el dispositivo donde las hiciste. Para pasarlas a otro, usa la copia de seguridad.|Les photos restent seulement sur l'appareil où tu les as prises. Pour les passer sur un autre, utilise la copie de sauvegarde.
 Com conta, as tuas cartas aparecem em qualquer aparelho onde entres.|With an account, your cards show up on any device where you sign in.|Con cuenta, tus cartas aparecen en cualquier dispositivo donde entres.|Avec un compte, tes cartes apparaissent sur tout appareil où tu te connectes.
@@ -872,3 +864,67 @@ As fotos são lidas no próprio aparelho e nunca são enviadas.|Photos are read 
 Ninguém mais vê os dados, a não ser a lista de trocas ou o perfil que decidires partilhar.|No one else sees your data, except the trade list or profile you decide to share.|Nadie más ve los datos, salvo la lista de intercambios o el perfil que decidas compartir.|Personne d'autre ne voit les données, sauf la liste d'échanges ou le profil que tu décides de partager.
 Neste aparelho e na tua conta.|On this device and in your account.|En este dispositivo y en tu cuenta.|Sur cet appareil et sur ton compte.
 As fotos estão só neste aparelho.|Photos are only on this device.|Las fotos están solo en este dispositivo.|Les photos sont seulement sur cet appareil.
+Não encontrei ninguém com esse código.|I couldn't find anyone with that code.|No he encontrado a nadie con ese código.|Je n'ai trouvé personne avec ce code.
+Muitos pedidos seguidos. Tenta mais tarde.|Too many requests in a row. Try again later.|Demasiadas peticiones seguidas. Inténtalo más tarde.|Trop de demandes à la suite. Réessaie plus tard.
+A tua conta está suspensa na Comunidade.|Your account is suspended in the Community.|Tu cuenta está suspendida en la Comunidad.|Ton compte est suspendu dans la Communauté.
+Já não são amigos.|You're no longer friends.|Ya no sois amigos.|Vous n'êtes plus amis.
+Já não são amigos|No longer friends|Ya no sois amigos|Vous n'êtes plus amis
+Escolhe outro nome.|Choose another name.|Elige otro nombre.|Choisis un autre nom.
+Escolhe primeiro o teu nome na Comunidade.|Choose your Community name first.|Elige primero tu nombre en la Comunidad.|Choisis d'abord ton nom dans la Communauté.
+Só podes escrever a amigos|You can only write to friends|Solo puedes escribir a amigos|Tu ne peux écrire qu'à tes amis
+Tu e {a} já são amigos|You and {a} are now friends|Tú y {a} ya sois amigos|{a} et toi êtes maintenant amis
+Pedido enviado|Request sent|Solicitud enviada|Demande envoyée
+Pedido recusado|Request declined|Solicitud rechazada|Demande refusée
+Pedido retirado|Request withdrawn|Solicitud retirada|Demande retirée
+Pedido de amizade|Friend request|Solicitud de amistad|Demande d'ami
+Pedidos de amizade ({n})|Friend requests ({n})|Solicitudes de amistad ({n})|Demandes d'ami ({n})
+Pedidos enviados|Sent requests|Solicitudes enviadas|Demandes envoyées
+Pediu-te amizade|Sent you a friend request|Te ha pedido amistad|T'a demandé en ami
+À espera de resposta|Waiting for a reply|Esperando respuesta|En attente de réponse
+Já enviaste um pedido. Falta a pessoa aceitar.|You've already sent a request. The person still has to accept.|Ya has enviado una solicitud. Falta que la persona acepte.|Tu as déjà envoyé une demande. La personne doit encore accepter.
+Já enviaste um pedido.|You've already sent a request.|Ya has enviado una solicitud.|Tu as déjà envoyé une demande.
+Falta a pessoa aceitar.|The person still has to accept.|Falta que la persona acepte.|La personne doit encore accepter.
+Esta pessoa pediu-te amizade.|This person sent you a friend request.|Esta persona te ha pedido amistad.|Cette personne t'a demandé en ami.
+Ficam amigos quando a pessoa aceitar.|You become friends once the person accepts.|Seréis amigos cuando la persona acepte.|Vous serez amis quand la personne acceptera.
+Enviar pedido|Send request|Enviar solicitud|Envoyer la demande
+Pedir amizade|Add friend|Pedir amistad|Demander en ami
+Aceitar|Accept|Aceptar|Accepter
+Recusar|Decline|Rechazar|Refuser
+Retirar pedido|Withdraw request|Retirar solicitud|Retirer la demande
+Apagar esta conversa?|Delete this conversation?|¿Borrar esta conversación?|Supprimer cette conversation ?
+Sai só do teu lado.|It's only removed on your side.|Solo se borra de tu lado.|Elle disparaît seulement de ton côté.
+Apagar conversa|Delete conversation|Borrar conversación|Supprimer la conversation
+Mensagem apagada|Message deleted|Mensaje borrado|Message supprimé
+a enviar…|sending…|enviando…|envoi…
+Não enviada.|Not sent.|No enviado.|Non envoyé.
+Não enviada|Not sent|No enviado|Non envoyé
+Tentar outra vez|Try again|Volver a intentar|Réessayer
+Apagar para os dois|Delete for both|Borrar para los dos|Supprimer pour les deux
+O chat ainda é uma demonstração.|The chat is still a demo.|El chat aún es una demostración.|Le chat est encore une démonstration.
+As pessoas marcadas “Exemplo” são inventadas e o que escreveres aqui não sai deste aparelho.|People marked “Example” are made up and what you write here doesn't leave this device.|Las personas marcadas «Ejemplo» son inventadas y lo que escribas aquí no sale de este dispositivo.|Les personnes marquées « Exemple » sont inventées et ce que tu écris ici ne quitte pas cet appareil.
+A Comunidade precisa de internet na primeira vez.|The Community needs internet the first time.|La Comunidad necesita internet la primera vez.|La Communauté a besoin d'internet la première fois.
+Sem ligação|You're offline|Sin conexión|Pas de connexion
+Sem ligação. As mensagens seguem quando a internet voltar.|You're offline. Messages will go out when you're back online.|Sin conexión. Los mensajes saldrán cuando vuelva internet.|Pas de connexion. Les messages partiront au retour d'internet.
+Não consegui ir buscar as novidades. Volto a tentar daqui a pouco.|I couldn't get the latest updates. I'll try again shortly.|No he podido traer las novedades. Lo intentaré de nuevo en un momento.|Impossible de récupérer les nouveautés. Je réessaie dans un instant.
+O nome, os amigos e as mensagens privadas ficam guardados no servidor da app, na União Europeia. Se alguém te denunciar, as tuas últimas mensagens para essa pessoa seguem com a denúncia.|Your name, friends and private messages are stored on the app's server, in the European Union. If someone reports you, your latest messages to that person go with the report.|Tu nombre, tus amigos y los mensajes privados se guardan en el servidor de la app, en la Unión Europea. Si alguien te denuncia, tus últimos mensajes a esa persona van con la denuncia.|Ton nom, tes amis et tes messages privés sont gardés sur le serveur de l'app, dans l'Union européenne. Si quelqu'un te signale, tes derniers messages à cette personne partent avec le signalement.
+Lê o QR de alguém ou escreve o código dele. Ficam amigos quando a pessoa aceitar.|Scan someone's QR or type their code. You become friends once the person accepts.|Lee el QR de alguien o escribe su código. Seréis amigos cuando la persona acepte.|Lis le QR de quelqu'un ou écris son code. Vous serez amis quand la personne acceptera.
+Só neste aparelho|Only on this device|Solo en este dispositivo|Seulement sur cet appareil
+Juntaste estas pessoas antes de os amigos serem a sério. Pede-lhes amizade para trocarem mensagens.|You added these people before friends were real. Send them a request to exchange messages.|Añadiste a estas personas antes de que los amigos fueran de verdad. Pídeles amistad para intercambiar mensajes.|Tu as ajouté ces personnes avant que les amis soient réels. Demande-les en ami pour échanger des messages.
+Pessoa inventada, para veres como fica um perfil.|Made-up person, to show you what a profile looks like.|Persona inventada, para que veas cómo queda un perfil.|Personne inventée, pour te montrer à quoi ressemble un profil.
+Vês a coleção quando forem amigos.|You'll see the collection once you're friends.|Verás la colección cuando seáis amigos.|Tu verras la collection quand vous serez amis.
+Bloqueaste esta pessoa.|You blocked this person.|Has bloqueado a esta persona.|Tu as bloqué cette personne.
+A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR ou escreve o código. Depois tens de aceitar o pedido dela.|The other person opens the app, goes to Community → Friends → Add and scans this QR or types the code. Then you have to accept their request.|La otra persona abre la app, va a Comunidad → Amigos → Añadir y lee este QR o escribe el código. Después tienes que aceptar su solicitud.|L'autre personne ouvre l'app, va dans Communauté → Amis → Ajouter et lit ce QR ou écrit le code. Ensuite, tu dois accepter sa demande.
+Leva só o teu nome e o código. Não leva o email.|It only carries your name and code, not your email.|Solo lleva tu nombre y el código, no tu email.|Il ne contient que ton nom et ton code, pas ton email.
+Mostrar aos amigos a minha coleção e as repetidas|Show friends my collection and duplicates|Mostrar a los amigos mi colección y las repetidas|Montrer à mes amis ma collection et mes doubles
+Deixam de ser amigos, a conversa sai do teu lado e esta pessoa não te volta a encontrar. Podes desbloquear em Amigos.|You stop being friends, the conversation is removed on your side and this person can't find you again. You can unblock them in Friends.|Dejáis de ser amigos, la conversación desaparece de tu lado y esta persona no vuelve a encontrarte. Puedes desbloquearla en Amigos.|Vous n'êtes plus amis, la conversation disparaît de ton côté et cette personne ne peut plus te trouver. Tu peux la débloquer dans Amis.
+Deixam de ser amigos e a conversa sai do teu lado.|You stop being friends and the conversation is removed on your side.|Dejáis de ser amigos y la conversación desaparece de tu lado.|Vous n'êtes plus amis et la conversation disparaît de ton côté.
+O chat é uma demonstração: a mensagem fica só escondida para ti.|The chat is a demo: the message is only hidden for you.|El chat es una demostración: el mensaje solo se oculta para ti.|Le chat est une démonstration : le message est seulement masqué pour toi.
+O chat é uma demonstração: não foi enviada|The chat is a demo: it wasn't sent|El chat es una demostración: no se ha enviado|Le chat est une démonstration : non envoyé
+A denúncia vai para quem gere a app, com as últimas mensagens que esta pessoa te enviou. Ela não fica a saber.|The report goes to whoever runs the app, with the latest messages this person sent you. They won't be told.|La denuncia va a quien gestiona la app, con los últimos mensajes que esta persona te envió. No se le avisa.|Le signalement va à la personne qui gère l'app, avec les derniers messages que cette personne t'a envoyés. Elle n'est pas prévenue.
+Denúncia enviada|Report sent|Denuncia enviada|Signalement envoyé
+Queres também bloquear?|Do you want to block them too?|¿Quieres bloquear también?|Veux-tu aussi bloquer ?
+A pessoa deixa de te poder escrever e de te encontrar.|The person can no longer write to you or find you.|La persona ya no podrá escribirte ni encontrarte.|La personne ne pourra plus t'écrire ni te trouver.
+Pessoa bloqueada|Person blocked|Persona bloqueada|Personne bloquée
+Guardamos o teu email, o idioma, a palavra-passe cifrada, as tuas cartas e, se usares a Comunidade, o perfil, os amigos e as mensagens, num servidor na União Europeia.|We store your email, language, encrypted password, cards and, if you use the Community, your profile, friends and messages, on a server in the European Union.|Guardamos tu email, el idioma, la contraseña cifrada, tus cartas y, si usas la Comunidad, el perfil, los amigos y los mensajes, en un servidor en la Unión Europea.|Nous gardons ton email, la langue, le mot de passe chiffré, tes cartes et, si tu utilises la Communauté, ton profil, tes amis et tes messages, sur un serveur dans l'Union européenne.
+O teu email, o perfil, os amigos, as mensagens e as cartas guardadas na conta são apagados do servidor, sem volta.|Your email, profile, friends, messages and the cards saved to your account are deleted from the server for good.|Tu email, el perfil, los amigos, los mensajes y las cartas guardadas en la cuenta se borran del servidor para siempre.|Ton email, ton profil, tes amis, tes messages et les cartes enregistrées sur le compte sont supprimés du serveur définitivement.
+Tu:|You:|Tú:|Toi :

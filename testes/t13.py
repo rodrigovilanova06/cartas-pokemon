@@ -56,7 +56,7 @@ with P() as p:
         g.fill('#en-cod','000000');ir();geral('código não está certo');g.fill('#en-cod','123 456');ir();g.click('.en-ini [data-k=planta]');foto(8);g.click('[data-ct=comecar]');g.wait_for_selector('#entrada',state='detached');assert g.evaluate('document.documentElement.dataset.cor')=='planta'
         tudo=lambda:g.evaluate('JSON.stringify({...localStorage})+JSON.stringify({...sessionStorage})');assert 'Segredo' not in tudo()
         g.reload();g.wait_for_timeout(700);assert not g.locator('#entrada').count();g.click('#nav [data-v=more]');assert 'ana@gmail.com' in g.inner_text('#app').lower();foto(4)
-        g.click('#nav [data-v=comm]');assert g.is_visible('#co-boas');g.click('#nav [data-v=more]')
+        g.click('#nav [data-v=comm]');g.wait_for_selector('#co-boas');g.click('#nav [data-v=more]')
         # sair e entrar
         g.click('[data-ct=sair]');g.click('#cf-yes');g.wait_for_selector('#en-mail');assert g.inner_text('.en-ir')=='Entrar' and 'refresh_token' not in tudo()
         g.fill('#en-mail','ana@gmail.com');g.fill('#en-pass','errada');ir();geral('não estão certos');foto(5)

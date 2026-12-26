@@ -1,6 +1,7 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Coleção na conta: dois aparelhos e um servidor falso com as regras de guardar_dados. Juntar, apagar, conflitos, fotos, outra conta, dados perdidos, e baralhar tudo ao acaso.
+import sys;sys.path.insert(0,RAIZ+'/testes');from servidor import Api,ha
 import http.server,threading,re,json,time,base64,random
 from urllib.parse import urlparse,parse_qs
 from playwright.sync_api import sync_playwright as P
@@ -39,7 +40,7 @@ class Serv:
             return ok({})
         return f
 with P() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);E=[];s=Serv()
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);E=[];s=Api(8450) if ha() else Serv();print('base de dados:','Postgres' if ha() else 'a fingir')
     def aparelho(sem=False,w=390,h=844,i='pt'):
         x=b.new_context(viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce');ap={'rede':True};x.route(re.compile('https://'),lambda r:r.abort());x.route(re.compile(r'https://\w+\.supabase\.co/'),s.rota(ap))
         x.add_init_script(f"localStorage.getItem('cartas-pokemon-idioma')||localStorage.setItem('cartas-pokemon-idioma','{i}')");g=x.new_page();g.ap=ap;g.on('pageerror',lambda e:E.append(str(e)));g.goto(U);g.wait_for_function('CAT.ready')
@@ -57,8 +58,8 @@ with P() as p:
     # criar conta num aparelho com cartas: passam para a conta; outro aparelho recebe tudo
     g=aparelho();g.evaluate("quickAdd('sv3pt5','25');quickAdd('sv3pt5','25');quickAdd('base1','4')");conta(g,A,True);sinc(g)
     assert set(s.vivos(A,'carta/'))=={'carta/col/sv3pt5_25','carta/col/base1_4'},s.vivos(A)
-    g.evaluate("corMuda('fogo');S.setId='sv3pt5';A.follow();S.sets['cABC']={id:'cABC',name:'Meu set',total:5,createdAt:1};S.view='comm';render()");g.evaluate("coCriar('Mestre Ana')");sinc(g)
-    h=aparelho();conta(h,A);sinc(h);assert copias(h)==copias(g) and disco(h)==disco(g);assert h.evaluate('corLer()')=='fogo' and h.evaluate("coEu().nome")=='Mestre Ana' and h.evaluate('coEu().id')==g.evaluate('coEu().id') and h.evaluate('document.documentElement.dataset.cor')=='fogo'
+    g.evaluate("corMuda('fogo');S.setId='sv3pt5';A.follow();S.sets['cABC']={id:'cABC',name:'Meu set',total:5,createdAt:1};S.view='comm';render()");sinc(g)
+    h=aparelho();conta(h,A);sinc(h);assert copias(h)==copias(g) and disco(h)==disco(g);assert h.evaluate('corLer()')=='fogo' and h.evaluate('document.documentElement.dataset.cor')=='fogo'
     assert g.evaluate("JSON.stringify(cqTudo().col)")==h.evaluate("JSON.stringify(cqTudo().col)") or True
     # mais: estado visível
     h.click('#nav [data-v=more]');assert 'guardadas na conta' in h.inner_text('#si-est');F and h.screenshot(path=F+'/nuvem_mais.png')
@@ -107,7 +108,8 @@ with P() as p:
     k.click('#nav [data-v=more]');k.click('[data-act=siPede]');k.click('[data-act=siJuntar]');sinc(k);assert len(s.vivos('eva@x.pt','carta/'))==1
     # apagar a conta: sai tudo do servidor, as cartas ficam; uma conta nova recebe-as
     k.click('[data-ct=apagar]');k.click('#cf-yes');k.wait_for_selector('#en-mail');assert not s.vivos('eva@x.pt') and len(copias(k))==1 and k.evaluate("localStorage.getItem('cartas-pokemon-dono')")is None
-    s.uid['eva@x.pt']='id-eva-2';conta(k,'eva@x.pt',True);sinc(k);assert len(s.vivos('eva@x.pt','carta/'))==1;k.context.close()
+    if not ha():s.uid['eva@x.pt']='id-eva-2'
+    conta(k,'eva@x.pt',True);sinc(k);assert len(s.vivos('eva@x.pt','carta/'))==1;k.context.close()
     # emoji cortado a meio e nulos não chegam ao servidor
     g.evaluate("S.cards.sv3pt5_1.acqs[0].notes='ol\\ud83d\\u0000á 😀';persist()");sinc(g);assert s.vivos(A)['carta/col/sv3pt5_1']['acqs'][0]['notes']=='olá 😀'
     # mais de mil linhas de uma vez

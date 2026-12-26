@@ -1,8 +1,8 @@
 'use strict';
-/* PERFIL E COLEÇÃO NA CONTA. O aparelho continua a ter tudo e a funcionar sem internet; a conta guarda uma cópia e leva-a aos outros aparelhos.
-   Cada coisa (carta, set, coleção, conquistas, perfil, cor) é uma linha em `dados`. A «base» é o que estava na conta da última vez:
+/* COLEÇÃO NA CONTA. O aparelho continua a ter tudo e a funcionar sem internet; a conta guarda uma cópia e leva-a aos outros aparelhos.
+   Cada coisa (carta, set, coleção, conquistas, cor) é uma linha em `dados`. A «base» é o que estava na conta da última vez:
    comparar base, aparelho e conta diz quem mudou o quê, e as duas mudanças juntam-se cópia a cópia. Na dúvida, fica a carta.
-   Não vão para a conta: fotos, preços, tema, idioma, amigos e mensagens. */
+   O perfil, os amigos e as mensagens são com amigos.js. Não vão para a conta: fotos, preços, tema e idioma. */
 const LSD='cartas-pokemon-dono',SI={est:'',hora:0,corre:null,outra:false};
 const SI_CH=/^(perfil|cor|(col|conq)\/[A-Za-z0-9_.-]{1,60}|(set|carta)\/[A-Za-z0-9_.-]{1,60}\/[A-Za-z0-9_.-]{1,80})$/;
 const SI_SO=['fotos','mkts','market','pc','pf']; /* campos da carta que ficam só no aparelho */
@@ -66,7 +66,6 @@ function siLe(){
 }
 const siLimpa=c=>{const o={...c};SI_SO.forEach(k=>delete o[k]);o.acqs=c.acqs.map(a=>{if(!a.fotos)return a;const x={...a};delete x.fotos;return x});return o};
 const siVazio=e=>Object.values(e.docs).every(d=>!Object.keys(d.sets).length&&!Object.values(d.cards).some(c=>c.acqs&&c.acqs.length));
-const siPerfil=()=>{const e=coEu();return e?{id:e.id,nome:e.nome,cor:e.cor,bio:e.bio||'',mostra:!!e.mostra}:null};
 function siMapa(e){
   const m={},p=(k,v)=>{if(v&&SI_CH.test(k))m[k]=v};
   e.cols.forEach(({id,name})=>{
@@ -74,7 +73,7 @@ function siMapa(e){
     Object.entries(e.docs[id].sets).forEach(([k,s])=>p('set/'+id+'/'+k,s));
     Object.entries(e.docs[id].cards).forEach(([k,c])=>{if(c&&c.acqs&&c.acqs.length)p('carta/'+id+'/'+k,siLimpa(c))});
   });
-  p('perfil',siPerfil());p('cor',{k:corLer()});return m;
+  p('cor',{k:corLer()});return m;
 }
 /* não mexe nos dados com um ecrã de registo aberto ou alguém a escrever */
 const siLivre=()=>$('#sheet').hidden&&!($('#scan')&&!$('#scan').hidden)&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
@@ -84,16 +83,16 @@ function siRele(){
   store.cols=Array.isArray(c)&&c.length?c:[{id:'col',name:'A minha coleção'}];const g=localStorage.getItem(LSA);
   store.active=store.cols.some(x=>x.id===a)?a:store.cols.some(x=>x.id===g)?g:store.cols[0].id;
   loadLocal();S.htab=h;nomesOficiais();tmAplica();if(S.view==='set'&&!getSet(S.setId))S.view=S.from='home';
-  if(!(S.view==='comm'&&CO.pag))keepY(render);if(CAT.ready){cqVer();precosJa()}
+  if(!(S.view==='comm'&&(CO.pag||document.getElementById('co-boas'))))keepY(render);if(CAT.ready){cqVer();precosJa()}
 }
 /* passa para o aparelho o que mudou na conta */
 function siAplica(e,mud){
-  const toca=new Set(),sai=[],W={};let T=null,perfil,cor;
+  const toca=new Set(),sai=[],W={};let T=null,cor;
   Object.keys(mud).filter(k=>k.startsWith('col/')&&mud[k]).sort((a,b)=>(b==='col/col')-(a==='col/col')||a.localeCompare(b)).forEach(k=>{
     const id=k.slice(4),c=e.cols.find(x=>x.id===id),name=String(mud[k].name||'').slice(0,40)||'Coleção';if(c)c.name=name;else{e.cols.push({id,name});e.docs[id]=e.docs[id]||{sets:{},cards:{}}}});
   Object.entries(mud).forEach(([k,v])=>{
     const[t,col,id]=k.split('/'),d=e.docs[col];
-    if(t==='perfil')perfil=v;else if(t==='cor')cor=v;
+    if(t==='cor')cor=v;
     else if(t==='conq'){T=T||e.T;const f=(T[col]||{}).foto10;T[col]={...v,...(f?{foto10:f}:{})}}
     else if(t==='set'&&d){toca.add(col);if(v)d.sets[id]=v;else delete d.sets[id]}
     else if(t==='carta'&&d){
@@ -110,7 +109,7 @@ function siAplica(e,mud){
   e.cols.sort((x,y)=>(y.id==='col')-(x.id==='col'));
   toca.forEach(id=>W[siKey(id)]=JSON.stringify(e.docs[id]));W[LSC]=JSON.stringify(e.cols);if(T)W[LSQ]=JSON.stringify(T);
   if(cor&&CORES[cor.k])W[LSCOR]=cor.k==='azul'?null:cor.k;
-  siEscreve(W);if(perfil)coDaConta(perfil);
+  siEscreve(W);
   [...new Set(sai)].forEach(f=>ft('readwrite',o=>o.delete(f)).catch(()=>{}));siRele();
 }
 
@@ -167,7 +166,7 @@ async function siCiclo(){
     const J=t=>t==null?null:JSON.parse(t);
     new Set([...Object.keys(L),...Object.keys(it)]).forEach(k=>{
       const B=b.it[k]?b.it[k][1]:null,R=it[k]?it[k][1]:null,l=siT(L[k]);
-      if(l===null&&R!==null&&(k==='perfil'||k==='cor')){M[k]=J(R);return} /* estes não se apagam */
+      if(l===null&&R!==null&&k==='cor'){M[k]=J(R);return} /* a cor não se apaga */
       M[k]=l===R||R===B?L[k]??null:l===B?J(R):siJunta(k,J(B),L[k],J(R));
     });
     /* sobrou uma carta de uma coleção apagada noutro lado: a coleção volta */

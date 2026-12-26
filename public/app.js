@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.2';
+const VERSAO='2026-12-26.3';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -133,7 +133,7 @@ let saveBad=false,lido=null; /* lido: o que estava gravado da última vez que es
 function saveLocal(){try{const k=lsKey(),d=localStorage.getItem(k);if(d!==null&&d!==lido&&typeof siMistura==='function')siMistura(lido,d);const t=JSON.stringify({sets:S.sets,cards:S.cards});if(t!==d)localStorage.setItem(k,t);lido=t;saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
 function loadLocal(){S.sets={};S.cards={};try{lido=localStorage.getItem(lsKey());const j=JSON.parse(lido||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{};Object.values(S.cards).forEach(fotosArruma)}}catch(e){}_cb=null;
   S.htab='top'}
-function persist(){_cb=null;saveLocal();siAviso();if(typeof cqVer==='function')cqVer()}
+function persist(){_cb=null;saveLocal();siAviso();if(typeof soVitrine==='function')soVitrine();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
   store.active=id;saveCols();loadLocal();nomesOficiais();
@@ -212,7 +212,7 @@ async function atualizarPrecos(force){
   PR.run=false;
   if(key!==lsKey()){atualizarPrecos();return}
   persist();
-  if($('#sheet').hidden&&!($('#scan')&&!$('#scan').hidden))keepY(render);else drawPrice();
+  if($('#sheet').hidden&&!($('#scan')&&!$('#scan').hidden)&&!$('#co-boas'))keepY(render);else drawPrice();
   const mc=$('#mkt');if(mc&&S.cards[mc.dataset.id])mktRender(S.cards[mc.dataset.id]);
   if(PR.bad)toastDepois('Alguns preços não foram atualizados. Tento de novo quando voltares a abrir a app.');
   else if(force)toastDepois('Preços atualizados');

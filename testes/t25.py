@@ -1,6 +1,6 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
+import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx,comunidade
 # Idiomas: percorre a app em inglês, espanhol e francês; nada em português, dados iguais, partilhas traduzidas, texto das pessoas intacto.
 import http.server,threading,re,json,subprocess
 from playwright.sync_api import sync_playwright as P
@@ -16,7 +16,7 @@ PT=re.compile(r'[ãõ]|ção\b|\b(não|uma|dos|das|tua|teu|meu|minha|ainda|apaga
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);erros=[];falta={}
     for w,h,i,sets,mais in((390,844,'en','Eras & Sets','More'),(340,640,'fr','Ères et Sets','Plus'),(1280,800,'es','Eras y Sets','Más')):
-        x=ctx(b,viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce');x.route(re.compile('https://'),lambda r:r.abort())
+        x=ctx(b,viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce');x.route(re.compile('https://'),lambda r:r.abort());cs=comunidade(x)
         x.add_init_script("""window.IDFALTA=new Set();try{if(localStorage.getItem('cartas-pokemon-conta')==='{"tipo":"sem"}')localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',uid:'u1',email:'ana@gmail.com'}));
           localStorage.setItem('cartas-pokemon-sessao',JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.c',refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:'u1',email:'ana@gmail.com'}}))}catch(e){}""")
         g=x.new_page();g.on('pageerror',lambda e:erros.append(str(e)));g.goto(U);g.wait_for_function('CAT.ready')
@@ -54,13 +54,25 @@ with P() as p:
         t=g.inner_text('#sclista');assert not re.search(r'Confirma primeiro| é ',t),t
         g.evaluate("scEscolher(SC.q[0])");ve('escolher');g.evaluate("SC.q=[];scSair()")
         # comunidade
-        g.click('#nav [data-v=comm]');ve('boas');g.fill('#co-nome','Carta');g.check('#co-id');g.click('#co-boas .btn');g.wait_for_selector('#co-lista .com');ve('chat')
+        g.click('#nav [data-v=comm]');ve('boas');g.fill('#co-nome','Carta');g.check('#co-id');g.click('#co-boas .btn');g.wait_for_selector('.coeu');ve('sem amigos');g.click('[data-act=coAba][data-t=chat]');g.wait_for_selector('#co-lista .com');ve('chat')
         g.fill('#co-txt','Hoje');g.click('.cocomp button');assert g.locator('.com.meu .cobal span').last.inner_text()=='Hoje';g.wait_for_timeout(2700);ve('chat2')
         assert not PT.search(g.locator('.com:not(.meu) .cobal span').last.inner_text())
         g.locator('.com:not(.meu) .cobal').first.click();ve('msg');g.click('[data-act=coDenM]');ve('den');g.evaluate('closeSheet()')
-        g.locator('.conome').first.click();ve('perfil');g.click('[data-act=coPtab][data-t=col]');ve('perfil2');g.click('[data-act=coTroca]');ve('troca')
+        g.locator('.conome').first.click();ve('perfil');g.click('[data-act=coPtab][data-t=col]');ve('perfil2')
+        # amigos: pedidos, conversas, antigos, bloqueados, erros
+        P_=lambda c,n,**k:{'c':c,'n':n,'k':1,'b':'','m':True,**k};cs['col']=g.evaluate("(()=>{const s=CAT.byId.sv3pt5,n=trPos(s).length;return s.id+'.'+s.trm+'.'+'_'.repeat(Math.floor(n/6))+'.0-1_1-1'})()")
+        cs.update(amigos=[P_('AAAA2222','Zed',e=1,d=1),P_('BBBB2222','Yan',e=1,d=1,m=False)],pedidos=[P_('CCCC2222','Xis')],enviados=[P_('DDDD2222','Vik')],antigos=[P_('EEEE2222','Uli')],bloqueados=[P_('FFFF2222','Tom')],msgs=[{'i':1,'c':'aaaaaa1','p':'AAAA2222','m':False,'t':'Olá','h':1766700000000,'x':False},{'i':2,'c':'aaaaaa2','p':'EEEE2222','m':False,'t':'Boa tarde a todos','h':1766700000000,'x':False},{'i':3,'c':'aaaaaa3','p':'AAAA2222','m':True,'t':'','h':1766700000000,'x':True}],n=99)
+        g.evaluate("coEu().amigos.push({id:'GGGG2222',dados:'2~GGGG2222~Rex~1',visto:'2026-01-01'});CO.pag='';CO.aba='amigos';render();soFresco()");g.wait_for_selector('[data-act=soAceita]');ve('amigos')
+        for c in'ABCDEFG':g.evaluate("i=>coVai('perfil',i)",c*4+'2222');ve('perfil '+c)
+        g.evaluate("coVai('dm','AAAA2222')");ve('conversa');g.evaluate("coEu().dm.AAAA2222.push({id:'zz',de:coEu().id,t:'x',h:1,pend:1},{id:'zy',de:coEu().id,t:'x',h:1,pend:1,erro:soErro({message:'limite'})});coLista()");ve('erros');g.evaluate("A.coMsg({dataset:{o:'AAAA2222',id:'zy'}})");ve('msg minha');g.evaluate("closeSheet();coDenuncia('AAAA2222')");ve('denunciar');g.evaluate("coBloquear('AAAA2222')");ve('bloquear');g.evaluate("A.coTira({dataset:{id:'AAAA2222'}})");ve('remover');g.evaluate("A.soApagaConv({dataset:{id:'EEEE2222'}})");ve('apagar conversa');g.evaluate("closeSheet();coVai('dm','EEEE2222')");ve('antigo')
+        for c in'CDH':g.evaluate("i=>soConfirma(soAcha(i)||{id:i,nome:'Novo',cor:'#888',bio:''},'3 sets · 4 repetidas para trocar')",c*4+'2222');ve('confirma '+c)
+        g.evaluate("closeSheet()")
+        for t in('rede','erro','suspenso'):g.evaluate("t=>{SO.hora=Date.now()+1e6;SO.est=t;CO.pag='';CO.aba='amigos';render()}",t);ve('estado '+t);g.evaluate("()=>{const e=_eu;_eu=null;const l=localStorage[LSCO];localStorage[LSCO]='{}';const z=soPuxa;SO.sabe='';render();localStorage[LSCO]=l;_eu=e}");ve('entrada '+t)
+        for c in('nao_ha','proprio','limite','suspenso','nao_amigos','nome','sem_perfil'):assert g.evaluate("c=>{const p=soErro({message:c});return tx(p)!==p}",c),c
+        for t in('Pedido recusado','Pedido retirado','Pedido enviado','Denúncia enviada','Pessoa bloqueada','Só podes escrever a amigos','Tu e Zed já são amigos','Queres também bloquear?','A pessoa deixa de te poder escrever e de te encontrar.','A Comunidade precisa de internet na primeira vez.'):assert g.evaluate("t=>tx(t)!==t",t),t
+        g.evaluate("SO.est='ok';coVai('perfil','AAAA2222')");g.wait_for_selector('[data-act=coTroca]');ve('perfil amigo');g.click('[data-act=coTroca]');ve('troca')
         g.locator('[data-trk=recebo]').first.check();ve('troca2');t=g.evaluate('trTexto()');assert 'Proposta' not in t and 'dás' not in t,t
-        g.evaluate("closeSheet();CO.pag='';CO.aba='amigos';render()");ve('amigos');g.evaluate('coEditaSheet()');ve('edita');g.evaluate('coQrSheet()');ve('qr');g.evaluate("closeSheet();CO.aba='trocas';render()");ve('trocas');g.evaluate('A.trAbrir()');ve('trabrir');g.evaluate('trColar()');ve('colar')
+        g.evaluate("closeSheet();CO.pag='';CO.aba='amigos';render()");g.evaluate('coEditaSheet()');ve('edita');g.evaluate('coQrSheet()');ve('qr');g.evaluate("closeSheet();CO.aba='trocas';render()");ve('trocas');g.evaluate('A.trAbrir()');ve('trabrir');g.evaluate('trColar()');ve('colar')
         g.evaluate("closeSheet();window.COP='';navigator.clipboard.writeText=async t=>{COP=t};copy('Faltam-me (2): 4, 25','Lista copiada')");g.wait_for_timeout(150);assert 'Faltam' not in g.evaluate('COP');ve('copiar')
         assert not PT.search(g.evaluate('csvText().split("\\r\\n")[0]').replace('Carta','')),g.evaluate('csvText().split("\\r\\n")[0]')
         # página de entrada
