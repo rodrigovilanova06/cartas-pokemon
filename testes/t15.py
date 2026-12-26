@@ -55,6 +55,6 @@ with P() as p:
             # esconder a coleção
             g.click('.coeu');g.click('[data-act=coEdita]');g.uncheck('#co-mostra');g.click('#co-ed .btn[type=submit]');assert g.evaluate("coLink().split('~').length")==4
         # outra conta no mesmo aparelho não vê estas mensagens
-        g.cs['eu']=None;g.evaluate("localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',uid:'u1',email:'outra@x.pt'}));CO.pag='';S.view='comm';render()");assert not g.locator('#co-lista').count() and 'Ana' not in g.inner_text('#app')
+        g.cs['eu']=None;g.evaluate("localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',uid:'u2',email:'outra@x.pt'}));CO.pag='';S.view='comm';render()");assert not g.locator('#co-lista').count() and 'Ana' not in g.inner_text('#app')
         assert g.evaluate('Object.keys(S.cards).length')==2;g.context.close()
     assert not erros,erros;b.close()

@@ -188,7 +188,7 @@ create or replace function public.push_chaves(p_senha text, p_publica text, p_pr
 declare c social.push_config;
 begin
   select * into c from social.push_config for update; if p_senha is distinct from c.senha then raise exception 'senha' using errcode = '42501'; end if;
-  if c.publica is null then update social.push_config set publica = p_publica, privada = p_privada returning * into c; end if;
+  if c.publica is null then update social.push_config set publica = p_publica, privada = p_privada where id returning * into c; end if;
   return jsonb_build_object('publica', c.publica, 'privada', c.privada);
 end $$;
 create or replace function public.push_morto(p_senha text, p_endpoint text) returns void language plpgsql security definer set search_path = '' as $$
