@@ -14,7 +14,14 @@ const coEmail=()=>{const c=ctLer();return c&&c.tipo==='conta'?c.email.toLowerCas
 const coTudo=()=>{try{const j=JSON.parse(localStorage.getItem(LSCO)||'{}');return j&&typeof j==='object'?j:{}}catch(e){return{}}};
 let _eu=null,_euK='';
 function coEu(){const k=coEmail();if(!k)return null;if(_euK!==k||!_eu){_euK=k;_eu=Object.hasOwn(coTudo(),k)?coTudo()[k]:null}return _eu}
-function coGrava(){const t=coTudo();t[_euK]=_eu;try{localStorage.setItem(LSCO,JSON.stringify(t));return true}catch(e){toast('Sem espaço para guardar as mensagens');return false}}
+function coGrava(){const t=coTudo();t[_euK]=_eu;try{localStorage.setItem(LSCO,JSON.stringify(t));siAviso();return true}catch(e){toast('Sem espaço para guardar as mensagens');return false}}
+
+const coVazio=a=>({idade13:true,amigos:[],dm:{},novas:{},bloq:[],chat:COCHAT.map(([p,t,m])=>({id:uid(),de:COEX[p].id,t,h:a-m*6e4}))});
+/* perfil que veio da conta (nuvem.js) */
+function coDaConta(p){
+  if(!coEmail()||!/^[A-HJ-NP-Z2-9]{8}$/.test(p.id||''))return;const nome=filtrar(String(p.nome||'').trim().slice(0,20));if(!nome)return;
+  _eu={...(coEu()||coVazio(Date.now())),id:p.id,nome,cor:COCORES.includes(p.cor)?p.cor:COCORES[0],bio:filtrar(String(p.bio||'').slice(0,200)),mostra:!!p.mostra};coGrava();
+}
 
 /* ---------- pessoas de exemplo ---------- */
 const COEX=[
@@ -153,7 +160,7 @@ const coBoas=()=>`<form id="co-boas" class="card2"><p><b>Escolhe o teu nome na C
 function coNomeOk(v){v=v.replace(/\s+/g,' ').trim();if(v.length<2)return['Usa pelo menos 2 caracteres.'];if(!/[\p{L}\p{N}]/u.test(v))return['Usa letras ou números.'];if(filtrar(v)!==v.normalize('NFC'))return['Escolhe um nome sem palavrões.'];if(/@|https?:|\d{7,}/.test(v))return['Não ponhas contactos no nome.'];return['',v]}
 function coCriar(nome){
   const a=Date.now();_euK=coEmail();
-  _eu={id:coCodigo(),nome,cor:COCORES[Math.floor(Math.random()*6)],bio:'',mostra:true,idade13:true,amigos:[],dm:{},novas:{},bloq:[],chat:COCHAT.map(([p,t,m])=>({id:uid(),de:COEX[p].id,t,h:a-m*6e4}))};
+  _eu={id:coCodigo(),nome,cor:COCORES[Math.floor(Math.random()*6)],bio:'',mostra:true,...coVazio(a)};
   coGrava();if(CO.pend){const t=CO.pend;CO.pend='';CO.aba='amigos';render();coReceber(t)}else render();
 }
 function coAmigosHtml(){

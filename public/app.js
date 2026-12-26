@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.1';
+const VERSAO='2026-12-26.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -44,7 +44,9 @@ const store={cols:[{id:'col',name:'A minha coleção'}],active:'col'};
 try{const c=JSON.parse(localStorage.getItem(LSC)||'null');if(Array.isArray(c)&&c.length)store.cols=c;const a=localStorage.getItem(LSA);if(a&&store.cols.some(x=>x.id===a))store.active=a}catch(e){}
 const lsKey=()=>store.active==='col'?LS:LS+'-'+store.active;
 const colName=()=>(store.cols.find(c=>c.id===store.active)||store.cols[0]).name;
-function saveCols(){try{localStorage.setItem(LSC,JSON.stringify(store.cols));localStorage.setItem(LSA,store.active)}catch(e){}}
+function saveCols(){try{localStorage.setItem(LSC,JSON.stringify(store.cols));localStorage.setItem(LSA,store.active)}catch(e){}siAviso()}
+/* avisa a conta de que algo mudou (nuvem.js carrega depois) */
+function siAviso(){if(typeof siMarca==='function')siMarca()}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
@@ -127,11 +129,11 @@ async function loadCatalog(){
 }
 
 /* ---------- guardar ---------- */
-let saveBad=false;
-function saveLocal(){try{localStorage.setItem(lsKey(),JSON.stringify({sets:S.sets,cards:S.cards}));saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
-function loadLocal(){S.sets={};S.cards={};try{const j=JSON.parse(localStorage.getItem(lsKey())||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{};Object.values(S.cards).forEach(fotosArruma)}}catch(e){}_cb=null;
+let saveBad=false,lido=null; /* lido: o que estava gravado da última vez que esta janela leu ou gravou */
+function saveLocal(){try{const k=lsKey(),d=localStorage.getItem(k);if(d!==null&&d!==lido&&typeof siMistura==='function')siMistura(lido,d);const t=JSON.stringify({sets:S.sets,cards:S.cards});if(t!==d)localStorage.setItem(k,t);lido=t;saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
+function loadLocal(){S.sets={};S.cards={};try{lido=localStorage.getItem(lsKey());const j=JSON.parse(lido||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{};Object.values(S.cards).forEach(fotosArruma)}}catch(e){}_cb=null;
   S.htab='top'}
-function persist(){_cb=null;saveLocal();if(typeof cqVer==='function')cqVer()}
+function persist(){_cb=null;saveLocal();siAviso();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
   if(!store.cols.some(c=>c.id===id))id=store.cols[0].id;
   store.active=id;saveCols();loadLocal();nomesOficiais();
@@ -477,7 +479,7 @@ function rMore(){
   <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b> ${info('Importar','Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.')}</p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados','Só neste navegador, neste aparelho. As fotos que digitalizas são lidas no próprio aparelho e não são enviadas.\nNinguém mais vê os dados, a não ser a lista de trocas que decidires partilhar, mas também não passam sozinhos para outro telemóvel ou computador.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">Só neste aparelho. Exporta uma cópia de vez em quando.</span></p></div>
+  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados',(siOn()?'Neste aparelho e na tua conta, num servidor na União Europeia. Vão para a conta as cartas, os favoritos, as conquistas, o perfil e as cores da app.':'Só neste navegador, neste aparelho. Não passam sozinhos para outro telemóvel ou computador.')+'\nAs fotos são lidas no próprio aparelho e nunca são enviadas.\nNinguém mais vê os dados, a não ser a lista de trocas ou o perfil que decidires partilhar.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">${siOn()?'Neste aparelho e na tua conta. As fotos estão só neste aparelho.':'Só neste aparelho. Exporta uma cópia de vez em quando.'}</span></p></div>
   <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString(LOC)+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
@@ -526,7 +528,7 @@ function openSetSheet(set,cb){
   };
   if(set)$('#s-del').onclick=()=>confirmSheet('Apagar "'+set.name+'"?','Apaga também todas as cartas registadas neste set. Não dá para desfazer.','Apagar',()=>{
     Object.values(S.cards).filter(c=>c.setId===set.id).forEach(c=>{fotosApagar(c);delete S.cards[c.id]});
-    delete S.sets[set.id];persist();S.view='home';render();toast('Set apagado');
+    siApagou();delete S.sets[set.id];persist();S.view='home';render();toast('Set apagado');
   });
 }
 const setMatches=q=>{const nq=nrm(q);return allSets().filter(s=>!nq||nrm(s.name+' '+(s.series||'')+' '+(s.code||'')).includes(nq))};
@@ -957,8 +959,8 @@ const A={
   pickCol(t){if(t.dataset.id===store.active)return closeSheet();switchCol(t.dataset.id)},
   newCol(){colForm('Nova coleção','',n=>{const id=uid();store.cols.push({id,name:n});switchCol(id)})},
   renameCol(){colForm('Renomear coleção',colName(),n=>{store.cols.find(x=>x.id===store.active).name=n;saveCols();render();colsSheet()})},
-  delCol(){confirmSheet('Apagar esta coleção?','Apaga «'+colName()+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.','Apagar coleção',()=>{const id=store.active;Object.values(S.cards).forEach(fotosApagar);try{localStorage.removeItem(lsKey())}catch(e){}store.cols=store.cols.filter(c=>c.id!==id);switchCol(store.cols[0].id)})},
-  wipe(){confirmSheet('Apagar tudo?','Remove todos os sets e cartas desta coleção. Exporta primeiro se quiseres guardar uma cópia.','Apagar tudo',()=>{Object.values(S.cards).forEach(fotosApagar);S.sets={};S.cards={};persist();S.view='home';render();toast('Tudo apagado')})}
+  delCol(){confirmSheet('Apagar esta coleção?','Apaga «'+colName()+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.'+(siOn()?' Também sai da conta e dos teus outros aparelhos.':''),'Apagar coleção',()=>{siApagou();const id=store.active;Object.values(S.cards).forEach(fotosApagar);try{localStorage.removeItem(lsKey())}catch(e){}store.cols=store.cols.filter(c=>c.id!==id);switchCol(store.cols[0].id)})},
+  wipe(){confirmSheet('Apagar tudo?','Remove todos os sets e cartas desta coleção. Exporta primeiro se quiseres guardar uma cópia.'+(siOn()?' Também saem da conta e dos teus outros aparelhos.':''),'Apagar tudo',()=>{siApagou();Object.values(S.cards).forEach(fotosApagar);S.sets={};S.cards={};persist();S.view='home';render();toast('Tudo apagado')})}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});
 document.addEventListener('input',e=>{
@@ -966,7 +968,9 @@ document.addEventListener('input',e=>{
   else if(e.target.id==='cq'){S.cq=e.target.value;$('#catlist').innerHTML=catListHtml()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-window.addEventListener('storage',e=>{if(e.key===lsKey()&&$('#sheet').hidden&&!PR.run){loadLocal();keepY(render)}});
+window.addEventListener('storage',e=>{
+  if(e.key===LSC&&e.newValue){try{const c=JSON.parse(e.newValue);if(c.length){store.cols=c;if(!c.some(x=>x.id===store.active)){store.active=c[0].id;loadLocal();closeSheet();S.view=S.from='home';render()}}}catch(x){}}
+  if(e.key===lsKey()&&$('#sheet').hidden&&!PR.run){loadLocal();keepY(render)}});
 
 /* ---------- atualização da app ---------- */
 async function verVersao(){

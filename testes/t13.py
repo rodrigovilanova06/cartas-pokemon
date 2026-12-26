@@ -54,7 +54,7 @@ with P() as p:
         ir();g.wait_for_selector('#en-cod');assert 'Ana@gmail.com' in g.inner_text('.en-sub') and g.is_disabled('#en-re');foto(3)
         g.reload();g.wait_for_selector('#en-cod')  # fechou a app para ir ao email
         g.fill('#en-cod','000000');ir();geral('código não está certo');g.fill('#en-cod','123 456');ir();g.click('.en-ini [data-k=planta]');foto(8);g.click('[data-ct=comecar]');g.wait_for_selector('#entrada',state='detached');assert g.evaluate('document.documentElement.dataset.cor')=='planta'
-        tudo=lambda:g.evaluate('JSON.stringify({...localStorage})+JSON.stringify({...sessionStorage})');assert 'Segredo' not in tudo() and all('sv3pt5' not in json.dumps(q) for q in fs.ped)
+        tudo=lambda:g.evaluate('JSON.stringify({...localStorage})+JSON.stringify({...sessionStorage})');assert 'Segredo' not in tudo()
         g.reload();g.wait_for_timeout(700);assert not g.locator('#entrada').count();g.click('#nav [data-v=more]');assert 'ana@gmail.com' in g.inner_text('#app').lower();foto(4)
         g.click('#nav [data-v=comm]');assert g.is_visible('#co-boas');g.click('#nav [data-v=more]')
         # sair e entrar

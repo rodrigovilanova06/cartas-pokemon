@@ -4,8 +4,8 @@ App estática (PWA) em português de Portugal. Endereço: https://cartas-pokemon
 A Vercel publica `public/` a cada push na branch `main`. Não há build. As contas estão na Supabase; o resto não tem servidor.
 
 ## Regras
-- Os dados das pessoas vivem só no navegador delas (localStorage `cartas-pokemon-v1…` e fotos em IndexedDB `cartas-fotos`). Nunca mudar nomes de chaves ou formatos sem converter os dados antigos. Nunca apagar dados numa atualização.
-- Nunca enviar cartas ou fotos para fora do aparelho. Exceção: a lista de trocas (repetidas e em falta) que a pessoa decide partilhar por link ou QR; vai depois do `#`, por isso não chega a nenhum servidor.
+- Os dados das pessoas vivem no navegador delas (localStorage `cartas-pokemon-v1…` e fotos em IndexedDB `cartas-fotos`) e, com conta, há uma cópia na Supabase (`public/nuvem.js`). Nunca mudar nomes de chaves ou formatos sem converter os dados antigos. Nunca apagar dados numa atualização.
+- Nunca enviar fotos para fora do aparelho. As cartas só vão para a conta da própria pessoa, depois de ela criar conta ou aceitar. Outra exceção: a lista de trocas (repetidas e em falta) que a pessoa decide partilhar por link ou QR; vai depois do `#`, por isso não chega a nenhum servidor.
 - Em cada publicação, subir `VERSAO` em `public/app.js` e pôr o mesmo valor em `public/versao.json`. As apps abertas recarregam sozinhas.
 - Correr `testes/correr.sh` antes de cada push. Se algum falhar, não publicar.
 - Fazer `git pull` antes de começar: há mais do que um editor.
@@ -33,7 +33,8 @@ A Vercel publica `public/` a cada push na branch `main`. Não há build. As cont
 - Cabeçalho do set igual ao da Coleção (`.hero`), mas, para já, com a cor do set: nome, era e data à esquerda dos botões (voltar e favorito, sem +); diferentes e repetidas à esquerda do círculo de progresso; pesquisa. Por baixo, fora dele, Cartas e Estatísticas com a mesma largura, e os filtros, que cabem todos numa linha sem deslizar (lista/grelha só com o símbolo). Ao deslizar ficam presos a pesquisa, os separadores e os filtros.
 - Em Eras & Sets, cada era e cada set mostra à direita o logótipo oficial em fundo branco. As imagens vêm da TCGdex e da biblioteca Pokémon TCG por ligação; não são copiadas para o projeto.
 - Contas a sério na Supabase (`public/conta.js`, projeto `cartas-pokemon`, ref `qyzwyvmjpepsuxjxfxic`, Paris): criar, confirmar por código, entrar, recuperar, mudar palavra-passe, sair e apagar. A chave no código é a pública; nunca pôr no projeto a chave secreta (`sb_secret_`/`service_role`). Qualquer tabela nova tem de ter RLS ligado e apontar para `auth.users` com `on delete cascade`. SQL em `supabase/migrations/`.
-- Ordem combinada: contas; depois perfil e coleção na conta; depois amigos e privadas; depois chat aberto. Até lá, a Comunidade continua demonstração, com o aviso.
+- Perfil e coleção na conta (`public/nuvem.js`, tabela `dados`, função `guardar_dados`): uma linha por carta, set, coleção, conquistas, perfil e cor. O aparelho manda e funciona sem internet; compara-se base (última vez), aparelho e conta, e as mudanças juntam-se cópia a cópia; na dúvida, a carta fica. Não vão: fotos, preços, tema, idioma, amigos, mensagens. Tudo o que grave dados tem de chamar `siAviso()`; apagar muitas cartas de propósito tem de chamar `siApagou()`, senão a app julga que os dados se perderam e repõe-nos da conta. Campos novos da carta que só interessem ao aparelho entram em `SI_SO`. `cartas-pokemon-dono` diz de que conta são as cartas do aparelho: ao entrar outra conta, as da anterior ficam guardadas à parte (IndexedDB `cartas-conta`) e voltam com ela. O teste t27 cobre isto com vários aparelhos.
+- Ordem combinada: contas (feito); perfil e coleção na conta (feito); depois amigos e privadas; depois chat aberto. Até lá, a Comunidade continua demonstração, com o aviso.
 - Cada versão (Normal, Reverse, Holo…) conta como uma carta; secretas e especiais também contam.
 - Uma carta com Holo e Reverse não tem Normal.
 - Na lista há uma linha por carta, com imagem, número à direita e as versões por baixo com certinhos.

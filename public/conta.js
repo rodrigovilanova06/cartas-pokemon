@@ -1,6 +1,6 @@
 'use strict';
 /* Contas na Supabase (projeto cartas-pokemon, União Europeia). A chave abaixo é pública: quem protege os dados são as regras no servidor.
-   A palavra-passe vai só para a Supabase, por ligação cifrada, e nunca fica guardada no aparelho. As cartas continuam só no aparelho. */
+   A palavra-passe vai só para a Supabase, por ligação cifrada, e nunca fica guardada no aparelho. As cartas passam para a conta em nuvem.js. */
 const SBU='https://qyzwyvmjpepsuxjxfxic.supabase.co',SBK='sb_publishable_v5kLlreNZReMjvRDB1gWdw_EDRij3rG',LSSB='cartas-pokemon-sessao',LSEP='cartas-pokemon-espera';
 const LSU='cartas-pokemon-conta';
 const CT={modo:'criar',email:'',ok:false};
@@ -53,7 +53,7 @@ function ctModo(m,aviso){
     ${cod?`<label for="en-cod">Código do email</label><div class="en-c"><input id="en-cod" class="en-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="00000000" aria-describedby="en-e3"></div><p class="en-erro" id="en-e3" role="alert"></p>`:''}
     ${pass?`<label for="en-pass">Palavra-passe${m==='novo'?' nova':''}</label><div class="en-c"><input id="en-pass" name="password" type="password" autocomplete="${nova?'new-password':'current-password'}" maxlength="72" placeholder="${nova?'Pelo menos 8 caracteres':'A tua palavra-passe'}" aria-describedby="en-e2"><button type="button" class="en-ver" data-ct="ver" aria-pressed="false" aria-label="Mostrar palavra-passe">${CT_OLHO}</button></div><p class="en-erro" id="en-e2" role="alert"></p>`:''}
     ${m==='entrar'?'<button type="button" class="en-liga" data-ct="recuperar">Esqueci-me da palavra-passe</button>':''}
-    ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos só o teu email, o idioma e a palavra-passe cifrada, num servidor na União Europeia. As tuas cartas ficam neste aparelho.</p>':''}
+    ${m==='criar'?'<p class="en-aviso">Ao criar conta confirmas que tens 13 anos ou mais. Guardamos o teu email, o idioma, a palavra-passe cifrada, o perfil e as tuas cartas num servidor na União Europeia. As fotos ficam só neste aparelho.</p>':''}
     <button class="en-ir" type="submit">${CTM[m][0]}</button>
   </form>
   ${cod?`<button type="button" class="en-sem" data-ct="reenviar" id="en-re">Enviar outro código</button>${m==='codigo'?'<p class="en-aviso" style="text-align:center">Se já tinhas conta com este email, não recebes código: volta atrás e entra.</p>':''}`:''}
@@ -80,7 +80,7 @@ function ctInicial(){
 function ctGuardar(o){ctGrava(o);ctFecha()}
 function ctEntrou(u,msg,nova){
   if(((u.user_metadata||{}).idioma||'pt')!==IDI)ctSb().then(s=>s.auth.updateUser({data:{idioma:IDI}})).catch(()=>{});
-  CT.ok=false;CT.email='';ctGrava({tipo:'conta',email:u.email,uid:u.id});nova?ctInicial():ctFecha();if(msg&&typeof toast==='function')toast(msg)}
+  CT.ok=false;CT.email='';ctGrava({tipo:'conta',email:u.email,uid:u.id});nova?ctInicial():ctFecha();if(msg&&typeof toast==='function')toast(msg);if(typeof siEntra==='function')siEntra(nova)}
 function ctFora(aviso){try{localStorage.removeItem(LSU);localStorage.removeItem(LSSB)}catch(x){}ctPoeEspera();CT.modo='entrar';CT.ok=false;ctMostrar(aviso);document.getElementById('entrada').scrollTop=0;if(typeof S!=='undefined'&&(S.view==='more'||S.view==='comm'))render()}
 async function ctEnvia(){
   const g=i=>document.getElementById(i),mail=g('en-mail'),pas=g('en-pass'),cod=g('en-cod'),m=CT.modo,bt=document.querySelector('#en-f .en-ir');if(CT.ocupado)return;
@@ -127,11 +127,11 @@ document.addEventListener('click',async e=>{
   }
   else if(a==='mudar'){CT.email=ctLer().email;CT.modo='recuperar';ctMostrar()}
   else if(a==='ver'){const p=document.getElementById('en-pass'),v=p.type==='password';p.type=v?'text':'password';b.setAttribute('aria-pressed',String(v));b.setAttribute('aria-label',v?'Esconder palavra-passe':'Mostrar palavra-passe')}
-  else if(a==='sair')confirmSheet('Sair da conta?','As cartas continuam neste aparelho.','Sair',async()=>{CT.sair=true;try{await(await ctSb()).auth.signOut({scope:'local'})}catch(x){}CT.sair=false;closeSheet();ctFora()});
-  else if(a==='apagar')confirmSheet('Apagar a conta?','O teu email e a tua conta são apagados do servidor, sem volta. As cartas continuam neste aparelho.','Apagar conta',async()=>{
+  else if(a==='sair')confirmSheet('Sair da conta?','As cartas continuam neste aparelho.','Sair',async()=>{const y=document.getElementById('cf-yes');if(y)y.disabled=true;closeSheet();await siDespede();CT.sair=true;try{await(await ctSb()).auth.signOut({scope:'local'})}catch(x){}CT.sair=false;ctFora()});
+  else if(a==='apagar')confirmSheet('Apagar a conta?','O teu email, o perfil e as cartas guardadas na conta são apagados do servidor, sem volta. As cartas continuam neste aparelho.','Apagar conta',async()=>{
     const y=document.getElementById('cf-yes');if(y)y.disabled=true;
     try{
-      const s=await ctSb(),r=await s.rpc('apagar_conta');if(r.error)throw r.error;const m=ctLer().email.toLowerCase();
+      const s=await ctSb(),r=await s.rpc('apagar_conta');if(r.error)throw r.error;const m=ctLer().email.toLowerCase();await siEsquece(ctLer().uid);
       try{const t=JSON.parse(localStorage.getItem('cartas-pokemon-com')||'{}');delete t[m];localStorage.setItem('cartas-pokemon-com',JSON.stringify(t))}catch(x){}
       CT.sair=true;try{await s.auth.signOut({scope:'local'})}catch(x){}CT.sair=false;closeSheet();ctFora('A tua conta foi apagada.');
     }catch(x){if(y)y.disabled=false;toast(ctErro(x))}
@@ -140,7 +140,7 @@ document.addEventListener('click',async e=>{
 /* cartão no separador Mais */
 function ctCartao(){
   const c=ctLer(),on=c&&c.tipo==='conta';
-  return`<div class="card2"><p><b>Conta</b> ${info('Conta','As cartas ainda ficam só neste aparelho. Para as passares para outro, usa a cópia de segurança.')}<br><span class="note">${on?'Entraste como <b>'+ctEsc(c.email)+'</b>.':'Estás a usar a app sem conta.'}</span></p>${on?'<div class="btns"><button class="btn alt" data-ct="mudar">Mudar palavra-passe</button><button class="btn alt" data-ct="sair">Sair</button></div><button class="en-liga" data-ct="apagar">Apagar conta</button>':'<button class="btn alt wide" data-ct="abrir">Criar conta ou entrar</button>'}</div>`;
+  return`<div class="card2"><p><b>Conta</b> ${info('Conta',on?'As cartas, os favoritos, as conquistas, o perfil e as cores da app passam sozinhos para os aparelhos onde entrares com o teu email.\nAs fotos ficam só no aparelho onde as tiraste. Para as passares para outro, usa a cópia de segurança.':'Com conta, as tuas cartas aparecem em qualquer aparelho onde entres.')}<br><span class="note">${on?'Entraste como <b data-cru>'+ctEsc(c.email)+'</b>.<br><span id="si-est">'+siTexto()+'</span>':'Estás a usar a app sem conta.'}</span></p>${on&&!siOn()?'<button class="btn wide" data-act="siPede">Guardar as cartas na conta</button>':''}${on?'<div class="btns"><button class="btn alt" data-ct="mudar">Mudar palavra-passe</button><button class="btn alt" data-ct="sair">Sair</button></div><button class="en-liga" data-ct="apagar">Apagar conta</button>':'<button class="btn alt wide" data-ct="abrir">Criar conta ou entrar</button>'}</div>`;
 }
 /* arranque */
 (()=>{
