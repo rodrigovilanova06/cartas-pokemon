@@ -1,6 +1,7 @@
 # PKM Community
 
-App estática (PWA) em português de Portugal. Endereço: https://cartas-pokemon-navy.vercel.app
+App estática (PWA) em português de Portugal. Endereço: https://pkmcommunity.vercel.app
+O endereço antigo, https://cartas-pokemon-navy.vercel.app, continua ligado ao mesmo projeto. Não o apagar nem reencaminhar: os dados guardados no aparelho (cartas de quem não tem conta, fotos, sessão, notificações) pertencem a cada endereço e não passam sozinhos para o outro.
 A Vercel publica `public/` a cada push na branch `main`. Não há build. As contas estão na Supabase; o resto não tem servidor.
 
 ## Regras
