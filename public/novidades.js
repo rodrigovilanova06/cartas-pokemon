@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-26.7',d:'2026-12-26',
+   pt:['Desliza para mudar de separador','Nas páginas com separadores, desliza o dedo para a esquerda ou para a direita para passares ao seguinte ou ao anterior. Tocar no separador continua a funcionar.'],
+   en:['Swipe to switch tabs','On pages with tabs, swipe left or right to go to the next or previous one. Tapping the tab still works.'],
+   es:['Desliza para cambiar de pestaña','En las páginas con pestañas, desliza el dedo a la izquierda o a la derecha para pasar a la siguiente o a la anterior. Tocar la pestaña sigue funcionando.'],
+   fr:['Glisse pour changer d’onglet','Sur les pages avec des onglets, glisse le doigt vers la gauche ou la droite pour passer au suivant ou au précédent. Toucher l’onglet fonctionne toujours.']},
   {v:'2026-12-26.6',d:'2026-12-26',
    pt:['Escolhe as coleções que os amigos veem','Se tens mais de uma coleção, decides uma a uma quais aparecem aos teus amigos. Em Mais → Coleções → Gerir coleções, liga ou desliga «Mostrar aos amigos». As coleções novas começam escondidas.'],
    en:['Choose which collections friends see','If you have more than one collection, you decide one by one which ones your friends can see. In More → Collections → Manage collections, turn “Show to friends” on or off. New collections start hidden.'],

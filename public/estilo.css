@@ -544,3 +544,5 @@ h2 .inf{margin:-14px -12px}
 #nav [data-v=more]{position:relative}.cofr>.t small{white-space:normal}
 .colam{padding:0 6px 8px 14px;font-weight:500}.colam:has(:disabled){opacity:.55}
 .cocn{margin:18px 4px 8px;font-size:17px;overflow-wrap:anywhere}
+/* deslizar para o lado muda de separador (deslizar.js), não volta à página anterior do navegador */
+html,body{overscroll-behavior-x:none}
