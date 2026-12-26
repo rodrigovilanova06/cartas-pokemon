@@ -6,7 +6,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há build. As cont
 
 ## Regras
 - Os dados das pessoas vivem no navegador delas (localStorage `cartas-pokemon-v1…` e fotos em IndexedDB `cartas-fotos`) e, com conta, há uma cópia na Supabase (`public/nuvem.js`). Nunca mudar nomes de chaves ou formatos sem converter os dados antigos. Nunca apagar dados numa atualização.
-- As cartas e as fotos só vão para a conta da própria pessoa, depois de ela criar conta ou aceitar. As fotos nunca são vistas por mais ninguém, nem pelos amigos. Outra exceção: a lista de trocas (repetidas e em falta) que a pessoa decide partilhar por link ou QR; vai depois do `#`, por isso não chega a nenhum servidor.
+- As cartas e as fotos só vão para a conta da própria pessoa, depois de ela criar conta ou aceitar. As fotos nunca são vistas por mais ninguém, nem pelos amigos. Outra exceção: a lista de trocas (repetidas e em falta) que a pessoa decide partilhar por link ou QR; vai depois do `#`, por isso não chega a nenhum servidor. E «Encontrar trocas», só para quem a ligar: as repetidas e as cartas em falta vão para o servidor em códigos.
 - Em cada publicação, subir `VERSAO` em `public/app.js` e pôr o mesmo valor em `public/versao.json`. As apps abertas recarregam sozinhas.
 - Correr `testes/correr.sh` antes de cada push. Se algum falhar, não publicar.
 - Fazer `git pull` antes de começar: há mais do que um editor.
