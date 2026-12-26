@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-26.8',d:'2026-12-26',
+   pt:['Procura cartas em Eras & Sets','A pesquisa também encontra cartas. Escreve o código do set e o número, por exemplo DLR 1, ou o nome da carta. Dentro de um set também funciona.'],
+   en:['Find cards in Eras & Sets','Search now finds cards too. Type the set code and number, for example DLR 1, or the card name. It works inside a set as well.'],
+   es:['Busca cartas en Eras y Sets','La búsqueda también encuentra cartas. Escribe el código del set y el número, por ejemplo DLR 1, o el nombre de la carta. También funciona dentro de un set.'],
+   fr:['Cherche des cartes dans Ères et Sets','La recherche trouve aussi les cartes. Écris le code du set et le numéro, par exemple DLR 1, ou le nom de la carte. Ça marche aussi dans un set.']},
   {v:'2026-12-26.7',d:'2026-12-26',
    pt:['Desliza para mudar de separador','Nas páginas com separadores, desliza o dedo para a esquerda ou para a direita para passares ao seguinte ou ao anterior. Tocar no separador continua a funcionar.'],
    en:['Swipe to switch tabs','On pages with tabs, swipe left or right to go to the next or previous one. Tapping the tab still works.'],

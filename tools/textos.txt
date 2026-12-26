@@ -104,9 +104,9 @@ Importar cópia|Import backup|Importar copia|Importer une copie
 Importar cópia {a}|Import backup {a}|Importar copia {a}|Importer une copie {a}
 Não foi possível carregar a lista de sets.|The list of sets couldn't be loaded.|No se ha podido cargar la lista de sets.|Impossible de charger la liste des sets.
 A carregar o catálogo…|Loading the catalogue…|Cargando el catálogo…|Chargement du catalogue…
-Nenhum set encontrado.|No sets found.|No se ha encontrado ningún set.|Aucun set trouvé.
+Nenhum set ou carta encontrado.|No sets or cards found.|No se ha encontrado ningún set ni carta.|Aucun set ni carte trouvé.
 sem total|no total|sin total|sans total
-Procurar set, era ou código|Search set, era or code|Buscar set, era o código|Chercher set, ère ou code
+Set, era ou carta (DLR 1)|Set, era or card (DLR 1)|Set, era o carta (DLR 1)|Set, ère ou carte (DLR 1)
 Eras & Sets|Eras & Sets|Eras y Sets|Ères et Sets
 {n} eras|{n} eras|{n} eras|{n} ères
 {n} repetida|{n} duplicate|{n} repetida|{n} double
@@ -969,3 +969,4 @@ Neste aparelho e na tua conta, num servidor na União Europeia. Vão para a cont
 As fotos também. No outro aparelho, cada uma aparece quando abres a carta.|Photos too. On the other device, each one appears when you open the card.|Las fotos también. En el otro dispositivo, cada una aparece cuando abres la carta.|Les photos aussi. Sur l'autre appareil, chacune apparaît quand tu ouvres la carte.
 Guardamos o teu email, o idioma, a palavra-passe cifrada, as tuas cartas com as fotos delas e, se usares a Comunidade, o perfil, os amigos e as mensagens, num servidor na União Europeia.|We store your email, language, encrypted password, your cards with their photos and, if you use the Community, your profile, friends and messages, on a server in the European Union.|Guardamos tu email, el idioma, la contraseña cifrada, tus cartas con sus fotos y, si usas la Comunidad, el perfil, los amigos y los mensajes, en un servidor en la Unión Europea.|Nous gardons ton email, la langue, le mot de passe chiffré, tes cartes avec leurs photos et, si tu utilises la Communauté, ton profil, tes amis et tes messages, sur un serveur dans l'Union européenne.
 O teu email, o perfil, os amigos, as mensagens e as cartas e fotos guardadas na conta são apagados do servidor, sem volta.|Your email, profile, friends, messages and the cards and photos saved to your account are deleted from the server for good.|Tu email, el perfil, los amigos, los mensajes y las cartas y fotos guardadas en la cuenta se borran del servidor para siempre.|Ton email, ton profil, tes amis, tes messages et les cartes et photos enregistrées sur le compte sont supprimés du serveur définitivement.
+Mostrar mais|Show more|Mostrar más|Afficher plus

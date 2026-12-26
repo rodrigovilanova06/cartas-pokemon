@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.7';
+const VERSAO='2026-12-26.8';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -372,21 +372,44 @@ function sumSets(l){
   const a=whenOf({date:d1}),b=whenOf({date:d2});
   return{tot,own,per:a===b?a:a+' a '+b};
 }
+/* pesquisa de cartas: «DLR 1», «dlr001», «DLR EN 001/103» ou «Delta Reign 1»; um número com letras (TG12); ou o nome */
+const semTotal=q=>String(q||'').trim().replace(/\s*\/\s*[a-z]*\d*$/i,'');
+const semZeros=v=>String(v).toUpperCase().replace(/(^|[A-Z])0+(?=\d)/g,'$1');
+function numDoSet(s,q){
+  if(!s||!s.byNum)return'';const t=nrm(semTotal(q)),c=nrm(s.code),ks=[c,/^pr[a-z]/.test(c)?c.slice(2)+'p':'',nrm(s.name)];
+  for(const k of ks){
+    if(k.length<2||!t.startsWith(k))continue;const m=/^(?:en|pt|es|fr|de|it)?([a-z]{0,5}\d+[a-z]?)$/.exec(t.slice(k.length));if(!m)continue;
+    const z=semZeros(m[1]),r=s.byNum[normNum(m[1])]||s.cards.find(x=>semZeros(x.num)===z);if(r)return r.num;
+  }
+  return'';
+}
+function acharCartas(q){
+  const t=nrm(semTotal(q)),o=[];if(!/[a-z]/.test(t)&&!/\d\s+\d/.test(q))return{l:o};
+  CAT.sets.forEach(s=>{const n=numDoSet(s,q);if(n)o.push([s,s.byNum[n]])});if(o.length)return{l:o,cod:true};
+  if(/^[a-z]+\d+[a-z]?$/.test(t)){const z=semZeros(t);CAT.sets.forEach(s=>s.cards.forEach(k=>{if(/^[A-Z]/i.test(k.num)&&semZeros(k.num)===z)o.push([s,k])}));if(o.length)return{l:o,cod:true}}
+  if(t.length>2)CAT.sets.forEach(s=>s.cards.forEach(k=>{if((k.nn||(k.nn=nrm(k.name))).includes(t))o.push([s,k])}));
+  return{l:o};
+}
+const CQN=30;let cqn=CQN;
+function cartasHtml(l){
+  return`<h2>Cartas</h2><div class="list">${l.slice(0,cqn).map(([s,k])=>{const c=S.cards[s.id+'_'+k.num],n=c?c.acqs.length:0;return`<button class="item ${n?'own':'miss'}" data-act="openCard" data-id="${esc(s.id+'_'+k.num)}">${cardMini(s,k.num,n>0,k.rarity)}<span class="t"><b>${esc(k.name)}</b><small>${esc((s.code?s.code+' ':'#')+k.num)} · ${esc(s.name)}</small>${n?`<small>tens ${n}</small>`:''}</span></button>`}).join('')}</div>${l.length>cqn?'<button class="btn alt wide" data-act="cqMais">Mostrar mais</button>':''}`;
+}
 function catListHtml(){
   if(CAT.failed)return`<div class="empty">Não foi possível carregar a lista de sets.<br><br><button class="btn" data-act="retryCat">Tentar de novo</button></div>`;
   if(!CAT.ready)return'<div class="empty">A carregar o catálogo…</div>';
   const nq=nrm(S.cq),list=CAT.sets.filter(s=>!nq||nrm(s.name+' '+s.series+' '+s.code).includes(nq));
-  if(!list.length)return'<div class="empty">Nenhum set encontrado.</div>';
-  return CAT.series.map(se=>{
+  const ac=nq?acharCartas(S.cq):{l:[]},cs=ac.l.length?cartasHtml(ac.l):'';
+  if(!list.length)return cs||'<div class="empty">Nenhum set ou carta encontrado.</div>';
+  return(ac.cod?cs:'')+CAT.series.map(se=>{
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
     return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><span class="meta"><span>${x.own?`<b>${x.own}</b>`:x.own} de ${x.tot}</span></span></span>${setLogo(CAT.byId[serLogo(se)])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
-  }).join('');
+  }).join('')+(ac.cod?'':cs);
 }
 function rCatalog(){
   const custom=Object.values(S.sets).filter(s=>!s.catalog&&!CAT.byId[s.id]);
   return`<div class="stk cstk"><div class="hero"><h1>Eras &amp; Sets</h1>
-  <input class="q" id="cq" type="search" placeholder="Procurar set, era ou código" value="${esc(S.cq)}" autocomplete="off"></div></div>
+  <input class="q" id="cq" type="search" placeholder="Set, era ou carta (DLR 1)" value="${esc(S.cq)}" autocomplete="off"></div></div>
   ${custom.length?`<h2>Personalizados</h2><div class="list">${custom.map(s=>`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${s.total?s.total+' cartas':'sem total'}</small></span></button>`).join('')}</div>`:''}
   <div id="catlist">${catListHtml()}</div>`;
 }
@@ -406,11 +429,12 @@ function chipH(r,s){
   return`<button class="chip ${own?(V.miss.length?'half':'own'):''}" data-act="chip" data-num="${esc(r.num)}" title="${esc(dn(r))}" aria-label="Carta ${esc(r.num)} ${esc(dn(r))} (${own?'tenho '+V.have.length+' de '+V.slots.length+' versões':'falta'})">${esc(r.num)}${own&&V.dup?`<span class="x">+${V.dup}</span>`:''}</button>`;
 }
 function setListHtml(s){
-  const f=S.filter,qs=S.q.trim(),nq=nrm(qs);
+  const f=S.filter,qs=semTotal(S.q),nq=nrm(qs),dir=nq?numDoSet(s,qs):'';
   const rows=rowsFor(s).filter(r=>{
     const nn=r.card?r.card.acqs.length:0;
     if(f!=='all'){const V=nn?versoes(r.card,s):null;if(!((f==='have'&&nn>0)||(f==='miss'&&(!nn||V.miss.length))||(f==='dup'&&nn&&V.dup)))return false}
     if(!nq)return true;
+    if(dir&&r.num===dir)return true;
     if(/^\d+$/.test(qs))return r.num===String(+qs)||nrm(dn(r)).includes(nq);
     return nrm(dn(r)+' '+r.num).includes(nq);
   });
@@ -929,6 +953,7 @@ const A={
   filter(t){S.filter=t.dataset.f;keepY(render)},
   mktAll(){if(PR.run)return toast('Já estou a atualizar');atualizarPrecos(true)},
   info(t){infAbre(t)},
+  cqMais(){cqn+=60;$('#catlist').innerHTML=catListHtml()},
   htab(t){S.htab=t.dataset.t;render();scrollTo(0,0)},
   stab(t){S.stab=t.dataset.t;render();scrollTo(0,0)},
   mode(t){S.mode=t.dataset.m;keepY(render)},
@@ -973,7 +998,7 @@ const A={
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){S.q=e.target.value;const s=getSet(S.setId);if(s&&$('#setlist')){$('#setlist').innerHTML=setListHtml(s);miniRepor($('#setlist'))}}
-  else if(e.target.id==='cq'){S.cq=e.target.value;$('#catlist').innerHTML=catListHtml()}
+  else if(e.target.id==='cq'){S.cq=e.target.value;cqn=CQN;$('#catlist').innerHTML=catListHtml()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 window.addEventListener('storage',e=>{
