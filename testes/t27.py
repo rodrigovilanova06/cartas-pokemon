@@ -36,6 +36,7 @@ class Serv:
                     if D.get(i['c'],(0,0))[0]!=i['s']:nao.append(i['c']);continue
                     n+=1;D[i['c']]=(n,i['v']);o[i['c']]=n
                 s.n[eu]=n;return ok({'antes':antes,'seq':n,'ok':o,'recusados':nao})
+            if p.startswith('/storage/'):return ok([])
             if p=='/rest/v1/rpc/apagar_conta':s.d.pop(eu,0);s.n.pop(eu,0);s.uid={k:v for k,v in s.uid.items() if v!=eu};return r.fulfill(status=204,headers=CAB)
             return ok({})
         return f
@@ -73,7 +74,7 @@ with P() as p:
     g.evaluate("quickAdd('base1','2')");sinc(g);sinc(h);g.evaluate("delete S.cards.base1_2;persist()");h.evaluate("S.cards.base1_2.acqs[0].notes='fica';persist()");sinc(h);sinc(g);sinc(h);assert 'base1_2' in copias(g) and copias(g)==copias(h)
     # fotos: não saem do aparelho e não se perdem quando a carta muda noutro lado; apagam-se com a cópia
     g.evaluate("async()=>{await ft('readwrite',o=>o.put(new Blob(['x']),'fotoum'));fotoLiga(S.cards.base1_2,S.cards.base1_2.acqs[0],'fotoum');persist()}");sinc(g);h.evaluate("S.cards.base1_2.acqs[0].cond='Bom (GD)';persist()");sinc(h);sinc(g)
-    assert g.evaluate("[S.cards.base1_2.acqs[0].cond,S.cards.base1_2.acqs[0].fotos[0],S.cards.base1_2.fotos[0]].join()")=='Bom (GD),fotoum,fotoum' and not h.evaluate("S.cards.base1_2.fotos")
+    assert g.evaluate("[S.cards.base1_2.acqs[0].cond,S.cards.base1_2.acqs[0].fotos[0],S.cards.base1_2.fotos[0]].join()")=='Bom (GD),fotoum,fotoum' and h.evaluate("S.cards.base1_2.acqs[0].fotos[0]")=='fotoum'
     h.evaluate("delete S.cards.base1_2;persist()");sinc(h);sinc(g);g.wait_for_timeout(100);assert g.evaluate("ft('readonly',o=>o.get('fotoum'))")is None
     # coleções: criar, renomear, apagar com carta nova do outro lado
     g.evaluate("(()=>{store.cols.push({id:'c2',name:'Do João'});switchCol('c2');quickAdd('base1','7')})()");sinc(g);sinc(h);assert h.evaluate("store.cols.map(c=>c.name).join()")=='A minha coleção,Do João' and h.evaluate('store.active')=='col'

@@ -30,6 +30,6 @@ def comunidade(x,estado=None):
         if fn=='co_denuncias':return ok(e.get('denuncias',[]))
         if fn=='co_enviar':i=len(e['msgs'])+1;e['msgs'].append({'i':i,'c':d['p_cid'],'p':d['p_codigo'],'m':True,'t':d['p_texto'],'h':1766700000000,'x':False});return ok({'i':i,'t':d['p_texto'],'h':1766700000000})
         if fn=='co_colecao':return ok({'col':e.get('col',''),'e':1})
-        if fn=='dados':return ok([])
+        if '/storage/' in q.url or fn=='dados':return ok([])
         return ok(None)
     x.route(re.compile(r'https://\w+\.supabase\.co/'),f);return e

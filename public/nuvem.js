@@ -2,10 +2,10 @@
 /* COLEÇÃO NA CONTA. O aparelho continua a ter tudo e a funcionar sem internet; a conta guarda uma cópia e leva-a aos outros aparelhos.
    Cada coisa (carta, set, coleção, conquistas, cor) é uma linha em `dados`. A «base» é o que estava na conta da última vez:
    comparar base, aparelho e conta diz quem mudou o quê, e as duas mudanças juntam-se cópia a cópia. Na dúvida, fica a carta.
-   O perfil, os amigos e as mensagens são com amigos.js. Não vão para a conta: fotos, preços, tema e idioma. */
+   O perfil, os amigos e as mensagens são com amigos.js. As cartas levam os ids das fotos no campo `f`; as imagens vão por fotos.js. Não vão para a conta: preços, tema e idioma. */
 const LSD='cartas-pokemon-dono',SI={est:'',hora:0,corre:null,outra:false};
 const SI_CH=/^(perfil|cor|(col|conq)\/[A-Za-z0-9_.-]{1,60}|(set|carta)\/[A-Za-z0-9_.-]{1,60}\/[A-Za-z0-9_.-]{1,80})$/;
-const SI_SO=['fotos','mkts','market','pc','pf']; /* campos da carta que ficam só no aparelho */
+const SI_SO=['mkts','market','pc','pf']; /* campos da carta que ficam só no aparelho */
 const siDono=()=>{try{const j=JSON.parse(localStorage.getItem(LSD)||'null');return j&&j.uid?j:null}catch(e){return null}};
 const siConta=()=>{const c=ctLer();return c&&c.tipo==='conta'&&c.uid?c:null};
 const siOn=()=>{const c=siConta(),d=siDono();return!!(c&&d&&d.uid===c.uid)};
@@ -62,9 +62,14 @@ function siEscreve(m){
 }
 function siLe(){
   const c=JSON.parse(localStorage.getItem(LSC)||'null'),e={cols:Array.isArray(c)&&c.length?c:[{id:'col',name:'A minha coleção'}],docs:{},T:cqTudo(),falta:[]};
-  e.cols.forEach(({id})=>{const t=localStorage.getItem(siKey(id)),j=t===null?null:JSON.parse(t);if(t===null)e.falta.push(id);e.docs[id]={sets:j&&j.sets||{},cards:j&&j.cards||{}}});return e;
+  e.cols.forEach(({id})=>{const t=localStorage.getItem(siKey(id)),j=t===null?null:JSON.parse(t);if(t===null)e.falta.push(id);e.docs[id]={sets:j&&j.sets||{},cards:j&&j.cards||{}};Object.values(e.docs[id].cards).forEach(siArruma)});return e;
 }
-const siLimpa=c=>{const o={...c};SI_SO.forEach(k=>delete o[k]);o.acqs=c.acqs.map(a=>{if(!a.fotos)return a;const x={...a};delete x.fotos;return x});return o};
+/* no aparelho as fotos estão em `fotos`; na conta, em `f`. Nomes diferentes de propósito: versões antigas da app deitavam `fotos` fora, mas não mexem em `f` */
+const siF=x=>{const{fotos,f,...o}=x,l=[...new Set([...(Array.isArray(fotos)?fotos:[]),...(Array.isArray(f)?f:[])])];return l.length?{...o,f:l}:o};
+const siDeF=x=>{const{f,...o}=siF(x);return f?{...o,fotos:f}:o};
+/* carta gravada por uma versão antiga, ainda com `f` */
+function siArruma(c){if(c&&Array.isArray(c.acqs)&&(c.f||c.acqs.some(a=>a&&a.f))){const n=siDeF(c);delete c.f;if(n.fotos)c.fotos=n.fotos;c.acqs=c.acqs.map(siDeF)}return c}
+const siLimpa=c=>{const o=siF(c);SI_SO.forEach(k=>delete o[k]);o.acqs=c.acqs.map(siF);return o};
 const siVazio=e=>Object.values(e.docs).every(d=>!Object.keys(d.sets).length&&!Object.values(d.cards).some(c=>c.acqs&&c.acqs.length));
 function siMapa(e){
   const m={},p=(k,v)=>{if(v&&SI_CH.test(k))m[k]=v};
@@ -96,12 +101,11 @@ function siAplica(e,mud){
     else if(t==='conq'){T=T||e.T;const f=(T[col]||{}).foto10;T[col]={...v,...(f?{foto10:f}:{})}}
     else if(t==='set'&&d){toca.add(col);if(v)d.sets[id]=v;else delete d.sets[id]}
     else if(t==='carta'&&d){
-      toca.add(col);const o=d.cards[id]||{},vai=new Set();
-      (o.acqs||[]).forEach(a=>{if(!v||!v.acqs.some(x=>x.id===a.id))(a.fotos||[]).forEach(f=>vai.add(f))});
+      toca.add(col);const o=d.cards[id]||{};
       if(!v){sai.push(...(o.fotos||[]));delete d.cards[id];return}
-      const n={...v,acqs:v.acqs.map(a=>{const x=(o.acqs||[]).find(y=>y.id===a.id);return x&&x.fotos?{...a,fotos:x.fotos}:{...a}})};
+      const n={...siDeF(v),acqs:v.acqs.map(siDeF)};
       SI_SO.forEach(c=>{if(o[c]!==undefined)n[c]=o[c]});
-      if(n.fotos){n.fotos=n.fotos.filter(f=>!vai.has(f));if(!n.fotos.length)delete n.fotos}sai.push(...vai);d.cards[id]=n;
+      sai.push(...(o.fotos||[]).filter(f=>!(n.fotos||[]).includes(f)));d.cards[id]=n;
     }
   });
   Object.keys(mud).forEach(k=>{if(k.startsWith('col/')&&!mud[k]){const id=k.slice(4);e.cols=e.cols.filter(c=>c.id!==id);W[siKey(id)]=null;toca.delete(id);if(e.T[id]){T=e.T;delete T[id]}}});
@@ -110,7 +114,7 @@ function siAplica(e,mud){
   toca.forEach(id=>W[siKey(id)]=JSON.stringify(e.docs[id]));W[LSC]=JSON.stringify(e.cols);if(T)W[LSQ]=JSON.stringify(T);
   if(cor&&CORES[cor.k])W[LSCOR]=cor.k==='azul'?null:cor.k;
   siEscreve(W);
-  [...new Set(sai)].forEach(f=>ft('readwrite',o=>o.delete(f)).catch(()=>{}));siRele();
+  const ha=fnRefs();[...new Set(sai)].filter(f=>!ha.has(f)).forEach(f=>ft('readwrite',o=>o.delete(f)).catch(()=>{}));siRele();
 }
 
 /* ---------- base e contas guardadas (IndexedDB) ---------- */
@@ -138,7 +142,7 @@ function siSinc(){
   if(SI.corre){SI.outra=true;return SI.corre}
   clearTimeout(siT0);
   const f=async()=>{
-    try{const r=await siCiclo();if(r==='espera')siMarca(4000);else if(r)siEst(r)}
+    try{const r=await siCiclo();if(r==='espera')siMarca(4000);else if(r){siEst(r);if(r==='ok')setTimeout(fnSinc,0)}}
     catch(e){siEst(e.code==='espaco'?'espaco':e.code==='rede'||navigator.onLine===false||/fetch|network|abort/i.test((e.name||'')+' '+(e.message||''))?'rede':'erro')}
   };
   return SI.corre=(navigator.locks?navigator.locks.request('cartas-sinc',f):f()).finally(()=>{SI.corre=null;if(SI.outra){SI.outra=false;siMarca(300)}});
@@ -193,7 +197,8 @@ async function siCiclo(){
 }
 
 /* ---------- de quem são as cartas deste aparelho ---------- */
-const siAdota=()=>{const c=siConta();siEscreve({[LSD]:JSON.stringify({uid:c.uid,email:c.email})});siEst('')};
+/* quem adota as cartas aqui acabou de ler que as fotos também vão */
+const siAdota=()=>{const c=siConta();siEscreve({[LSD]:JSON.stringify({uid:c.uid,email:c.email,fotos:true})});siEst('')};
 /* entrou outra conta: as cartas da anterior ficam guardadas à parte e voltam com ela. Nada se mistura */
 async function siTroca(de,para){
   for(let i=0;i<40;i++){
@@ -201,7 +206,7 @@ async function siTroca(de,para){
     saveLocal();const t=siTudo(),g=(await siGet('guardado/'+para.uid))||{};await siPut('guardado/'+de.uid,t);
     if(!siConta()||siConta().uid!==para.uid)return false;
     if(JSON.stringify(siTudo())!==JSON.stringify(t))continue;
-    const m={};Object.keys(t).forEach(k=>m[k]=null);siEscreve({...m,...g,[LSD]:JSON.stringify({uid:para.uid,email:para.email})});
+    const m={};Object.keys(t).forEach(k=>m[k]=null);siEscreve({...m,...g,[LSD]:JSON.stringify({uid:para.uid,email:para.email,fotos:true})});
     store.active='';siRele();siDel('guardado/'+para.uid).catch(()=>{});return true;
   }
   return false;
@@ -228,8 +233,8 @@ async function siPergunta(){
   try{const r=await(await ctSb()).from('dados').select('chave',{count:'exact',head:true}).like('chave','carta/%').not('valor','is',null);if(r.error)throw r.error;n=r.count||0}catch(e){return toast(ctErro(e))}
   for(let i=0;i<40&&(ctAberto()||!$('#sheet').hidden);i++)await new Promise(r=>setTimeout(r,700));
   if(!siConta()||siOn()||!$('#sheet').hidden)return;try{localStorage.setItem(LSD+'-visto',c.uid)}catch(e){}
-  siJanela(n?`<h3>Já tens cartas na conta</h3><p class="note">Este aparelho também tem cartas. O que queres fazer com elas?</p><div class="btns" style="flex-direction:column"><button class="btn wide" data-act="siJuntar">Juntar às da conta</button><button class="btn alt wide" data-act="siParte">Pôr numa coleção à parte</button><button class="btn alt wide" data-act="closeSheet">Agora não</button></div><p class="note">Se registaste as mesmas cartas nos dois sítios, escolhe a coleção à parte: juntar ia contá-las duas vezes.</p>`
-    :`<h3>Guardar as cartas na conta?</h3><p class="note">Ficam num servidor na União Europeia e aparecem em qualquer aparelho onde entres com o teu email. Só tu as vês. As fotos continuam só neste aparelho.</p><div class="btns"><button class="btn alt" data-act="closeSheet">Agora não</button><button class="btn" data-act="siJuntar">Guardar na conta</button></div>`);
+  siJanela(n?`<h3>Já tens cartas na conta</h3><p class="note">Este aparelho também tem cartas. O que queres fazer com elas?</p><div class="btns" style="flex-direction:column"><button class="btn wide" data-act="siJuntar">Juntar às da conta</button><button class="btn alt wide" data-act="siParte">Pôr numa coleção à parte</button><button class="btn alt wide" data-act="closeSheet">Agora não</button></div><p class="note">Se registaste as mesmas cartas nos dois sítios, escolhe a coleção à parte: juntar ia contá-las duas vezes. As fotos das cartas também vão para a conta.</p>`
+    :`<h3>Guardar as cartas na conta?</h3><p class="note">Ficam num servidor na União Europeia e aparecem em qualquer aparelho onde entres com o teu email. Só tu as vês. As fotos das cartas também vão.</p><div class="btns"><button class="btn alt" data-act="closeSheet">Agora não</button><button class="btn" data-act="siJuntar">Guardar na conta</button></div>`);
 }
 Object.assign(A,{
   siJuntar(){closeSheet();if(!siConta())return;siAdota();if(S.view==='more')render();siSinc()},
@@ -244,11 +249,12 @@ Object.assign(A,{
   siPede(){siPergunta()}
 });
 /* conta apagada: as cartas ficam no aparelho, sem dono */
-async function siEsquece(uid){localStorage.removeItem(LSD);localStorage.removeItem(LSD+'-visto');SI.est='';try{await siDel('base/'+uid);await siDel('guardado/'+uid)}catch(e){}}
+async function siEsquece(uid){localStorage.removeItem(LSD);localStorage.removeItem(LSD+'-visto');SI.est='';try{await siDel('base/'+uid);await siDel('guardado/'+uid);await siDel('fotos/'+uid)}catch(e){}}
 /* antes de sair, tenta passar o que falta; não prende ninguém */
 const siDespede=()=>{if(siOn())toast('A guardar na conta…');return Promise.race([siSinc(),new Promise(r=>setTimeout(r,4000))]).catch(()=>{})};
 
 document.addEventListener('visibilitychange',()=>siMarca(document.hidden?0:400));
 window.addEventListener('online',()=>siMarca(500));
 setInterval(()=>{if(!document.hidden)siMarca(0)},60e3);
+Object.values(S.cards).forEach(siArruma); /* app.js leu as cartas antes de isto existir */
 siEntra(false,true);

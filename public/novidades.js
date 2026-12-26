@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-26.5',d:'2026-12-26',
+   pt:['As fotos também vão para a conta','As fotos que tiras às cartas passam a aparecer em todos os aparelhos onde entras com o teu email. Ficam num espaço privado: só tu as vês. Podes desligar em Mais → Conta.'],
+   en:['Photos go to your account too','The photos you take of your cards now show up on every device where you sign in with your email. They’re kept in a private space: only you can see them. You can turn this off in More → Account.'],
+   es:['Las fotos también van a la cuenta','Las fotos que haces a tus cartas aparecen en todos los dispositivos donde entras con tu email. Se guardan en un espacio privado: solo tú las ves. Puedes desactivarlo en Más → Cuenta.'],
+   fr:['Les photos vont aussi sur le compte','Les photos que tu prends de tes cartes apparaissent sur tous les appareils où tu te connectes avec ton email. Elles sont dans un espace privé : toi seul les vois. Tu peux désactiver dans Plus → Compte.']},
   {v:'2026-12-26.4',d:'2026-12-26',
    pt:['Chat aberto, notificações e novidades','O chat já é a sério: qualquer pessoa com conta pode falar com os outros colecionadores. Podes ligar as notificações para saberes de pedidos de amizade e mensagens com a app fechada. E este sininho passa a contar-te o que há de novo.'],
    en:['Open chat, notifications and what’s new','The chat is now real: anyone with an account can talk to other collectors. You can turn on notifications to hear about friend requests and messages when the app is closed. And this bell now tells you what’s new.'],

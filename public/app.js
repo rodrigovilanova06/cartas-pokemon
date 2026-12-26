@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-26.4';
+const VERSAO='2026-12-26.5';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -131,7 +131,7 @@ async function loadCatalog(){
 /* ---------- guardar ---------- */
 let saveBad=false,lido=null; /* lido: o que estava gravado da última vez que esta janela leu ou gravou */
 function saveLocal(){try{const k=lsKey(),d=localStorage.getItem(k);if(d!==null&&d!==lido&&typeof siMistura==='function')siMistura(lido,d);const t=JSON.stringify({sets:S.sets,cards:S.cards});if(t!==d)localStorage.setItem(k,t);lido=t;saveBad=false}catch(e){if(!saveBad){saveBad=true;toast('Não consegui guardar neste navegador. Exporta uma cópia em Mais.')}}}
-function loadLocal(){S.sets={};S.cards={};try{lido=localStorage.getItem(lsKey());const j=JSON.parse(lido||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{};Object.values(S.cards).forEach(fotosArruma)}}catch(e){}_cb=null;
+function loadLocal(){S.sets={};S.cards={};try{lido=localStorage.getItem(lsKey());const j=JSON.parse(lido||'null');if(j){S.sets=j.sets||{};S.cards=j.cards||{};Object.values(S.cards).forEach(c=>{if(typeof siArruma==='function')siArruma(c);fotosArruma(c)})}}catch(e){}_cb=null;
   S.htab='top'}
 function persist(){_cb=null;saveLocal();siAviso();if(typeof soVitrine==='function')soVitrine();if(typeof cqVer==='function')cqVer()}
 function switchCol(id){
@@ -480,7 +480,7 @@ function rMore(){
   <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
   <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
   <div class="card2"><p><b>Importar</b> ${info('Importar','Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.')}</p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados',(siOn()?'Neste aparelho e na tua conta, num servidor na União Europeia. Vão para a conta as cartas, os favoritos, as conquistas, o perfil e as cores da app.':'Só neste navegador, neste aparelho. Não passam sozinhos para outro telemóvel ou computador.')+'\nAs fotos são lidas no próprio aparelho e nunca são enviadas.\nNinguém mais vê os dados, a não ser a lista de trocas ou o perfil que decidires partilhar.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">${siOn()?'Neste aparelho e na tua conta. As fotos estão só neste aparelho.':'Só neste aparelho. Exporta uma cópia de vez em quando.'}</span></p></div>
+  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados',(siOn()?'Neste aparelho e na tua conta, num servidor na União Europeia. Vão para a conta as cartas, os favoritos, as conquistas, o perfil e as cores da app'+(fnOn()?', e uma versão mais leve das fotos.':'.'):'Só neste navegador, neste aparelho. Não passam sozinhos para outro telemóvel ou computador.')+'\nA digitalização é feita no próprio aparelho.'+(siOn()&&fnOn()?'':'\nAs fotos ficam só neste aparelho.')+'\nNinguém mais vê os dados, a não ser a lista de trocas ou o perfil que decidires partilhar.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">${siOn()?'Neste aparelho e na tua conta.':'Só neste aparelho. Exporta uma cópia de vez em quando.'}</span></p></div>
   <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString(LOC)+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
   <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
 }
@@ -623,7 +623,7 @@ function openAdd(pre={}){
   $('#f-again').onclick=()=>submit(true);
 }
 
-/* ---------- fotos (ficam neste aparelho, em IndexedDB) ---------- */
+/* ---------- fotos (neste aparelho, em IndexedDB; na conta por fotos.js) ---------- */
 const FT={db:null,urls:[]};
 const ftDb=()=>FT.db||(FT.db=new Promise((ok,no)=>{const r=indexedDB.open('cartas-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
 async function ft(mode,fn){const db=await ftDb();return new Promise((ok,no)=>{const t=db.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}
@@ -655,7 +655,7 @@ function copiaApaga(c,aid){const a=c.acqs.find(x=>x.id===aid);if(!a)return;(a.fo
 let ftRun=0;
 async function photosRender(){
   const box=$('#mkt'),c=box&&S.cards[box.dataset.id];if(!c)return;const run=++ftRun,urls=[],U={};
-  for(const id of c.fotos||[]){try{const b=await ft('readonly',o=>o.get(id));if(b)urls.push(U[id]=URL.createObjectURL(b))}catch(e){}}
+  for(const id of c.fotos||[]){try{const b=await ftVer(id);if(b)urls.push(U[id]=URL.createObjectURL(b))}catch(e){}}
   if(run!==ftRun||!box.isConnected){urls.forEach(u=>URL.revokeObjectURL(u));return}
   FT.urls.forEach(u=>URL.revokeObjectURL(u));FT.urls=urls;
   const foto=id=>`<div class="ph"><a href="${U[id]}" target="_blank"><img src="${U[id]}" alt="Foto da carta"></a><button type="button" class="phx" data-act="photoDel" data-id="${esc(id)}" aria-label="Apagar foto">✕</button></div>`;
@@ -669,12 +669,13 @@ const RF={id:'',blob:null,mais:[],del:[],urls:[]};
 function rfAbre(a){const f=a.fotos||[];Object.assign(RF,{id:f[0]||'',blob:null,mais:f.slice(1),del:[]})}
 async function rfDesenha(edit){
   const run=++ftRun,box=$('#r-foto'),mb=$('#r-mais');if(!box)return;const urls=[];
-  const ur=async id=>{try{const b=await ft('readonly',o=>o.get(id));if(b){const u=URL.createObjectURL(b);urls.push(u);return u}}catch(e){}return''};
+  const ur=async id=>{try{const b=await ftVer(id);if(b){const u=URL.createObjectURL(b);urls.push(u);return u}}catch(e){}return''};
+  if(RF.id&&!RF.blob&&!box.querySelector('img'))box.innerHTML='<div class="phsem">A carregar…</div>';
   let u='';if(RF.blob){u=URL.createObjectURL(RF.blob);urls.push(u)}else if(RF.id)u=await ur(RF.id);
   const M=[];for(const id of RF.mais){const x=await ur(id);if(x)M.push([id,x])}
   if(run!==ftRun||!box.isConnected){urls.forEach(x=>URL.revokeObjectURL(x));return}
   RF.urls.forEach(x=>URL.revokeObjectURL(x));RF.urls=urls;
-  box.innerHTML=(u?`<div class="ph"><a href="${u}" target="_blank"><img src="${u}" alt="Foto desta cópia"></a>${edit?'<button type="button" class="phx" data-act="rfTira" aria-label="Retirar a foto">✕</button>':''}</div>`:edit?'<button type="button" class="phadd" data-act="rfTroca">＋<span>Foto</span></button>':'<div class="phsem">Sem foto</div>')+(edit&&u?'<button type="button" class="btn alt wide rftr" data-act="rfTroca">Trocar foto</button>':'');
+  box.innerHTML=(u?`<div class="ph"><a href="${u}" target="_blank"><img src="${u}" alt="Foto desta cópia"></a>${edit?'<button type="button" class="phx" data-act="rfTira" aria-label="Retirar a foto">✕</button>':''}</div>`:RF.id?'<div class="phsem">Foto noutro aparelho</div>':edit?'<button type="button" class="phadd" data-act="rfTroca">＋<span>Foto</span></button>':'<div class="phsem">Sem foto</div>')+(edit&&(u||RF.id)?'<button type="button" class="btn alt wide rftr" data-act="rfTroca">Trocar foto</button>':'');
   mb.innerHTML=M.length?`<p class="note">${M.length===1?'Esta cópia tem outra foto antiga.':'Esta cópia tem mais '+M.length+' fotos antigas.'}${edit?' Toca numa para a usares como imagem.':''}</p><div class="rfl">${M.map(([id,x])=>edit?`<div class="ph"><button type="button" class="rfu" data-act="rfUsa" data-id="${esc(id)}" aria-label="Usar esta foto"><img src="${x}" alt="Outra foto"></button><button type="button" class="phx" data-act="rfApaga" data-id="${esc(id)}" aria-label="Apagar esta foto">✕</button></div>`:`<div class="ph"><a href="${x}" target="_blank"><img src="${x}" alt="Outra foto"></a></div>`).join('')}</div>`:'';
 }
 /* a imagem atual sai: a guardada fica para apagar quando se guardar */
@@ -864,7 +865,7 @@ async function exportarTudo(){
   const d=exportData(),ids=d.cards.flatMap(c=>c.fotos||[]),partes=[JSON.stringify(d).slice(0,-1)+',"fotos":{'];let n=0,falta=0;
   for(const id of ids){
     if(n%10===0)toast('A preparar a cópia… '+n+' de '+ids.length+(ids.length===1?' foto':' fotos'));
-    let b=null;try{b=await ft('readonly',o=>o.get(id))}catch(e){}
+    let b=null;try{b=await ftVer(id)}catch(e){}
     if(!b){falta++;continue}
     partes.push(new Blob([(n?',':'')+JSON.stringify(id)+':"'+await paraTexto(b)+'"']));n++;
   }
