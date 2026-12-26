@@ -37,7 +37,7 @@ with P() as p:
         # a caixa fica acima da barra, e a última mensagem acima da caixa
         assert g.evaluate("(()=>{const c=document.querySelector('.cocomp').getBoundingClientRect(),n=document.querySelector('.navadd span').getBoundingClientRect(),m=[...document.querySelectorAll('.com')].at(-1).getBoundingClientRect();return c.bottom<=n.top+1&&m.bottom<=c.top})()")
         # perfil de alguém do chat: pode pedir amizade, ainda não vê a coleção
-        g.locator('.conome').first.scroll_into_view_if_needed();g.locator('.conome').first.click();assert 'Marés' in g.inner_text('.cocab') and g.is_visible('[data-act=soPede]') and 'quando forem amigos' in g.inner_text('#app') and not g.locator('[data-act=coDm],[data-act=coPedir]').count();foto(g,f'p1_{w}')
+        g.wait_for_timeout(300);g.locator('.conome').first.click();assert 'Marés' in g.inner_text('.cocab') and g.is_visible('[data-act=soPede]') and 'quando forem amigos' in g.inner_text('#app') and not g.locator('[data-act=coDm],[data-act=coPedir]').count();foto(g,f'p1_{w}')
         # código escrito
         g.click('#nav [data-v=comm]');g.click('[data-act=coAba][data-t=amigos]');g.click('[data-act=coAdd]');g.fill('#co-c','zzz');g.click('#co-cod .btn[type=submit]');assert '8 letras' in g.inner_text('#co-ce');foto(g,f'a2_{w}');g.evaluate('closeSheet()')
         # bloquear e desbloquear uma pessoa do chat
