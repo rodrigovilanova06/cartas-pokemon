@@ -2,6 +2,21 @@
 /* Carta em 3D: tocar na imagem, no ecrã da carta, abre-a em grande. Arrastar roda, dois dedos (ou a roda do rato) aproximam, dois toques endireitam.
    Só CSS, sem bibliotecas: frente e verso separados por camadas finas que fazem a espessura. O verso é um desenho nosso, nunca o oficial da Pokémon. */
 const C3={on:false};
+/* verso: padrão de baralho nas cores do tema (--h1 e --h2). Medidas do desenho: 245 × 342 */
+const vsN=n=>+n.toFixed(1);
+const vsSimb=(t,s)=>`<g transform="${t}" ${s}><rect x="-25" y="-29" width="33" height="47" rx="5.5" transform="rotate(-14)"/><rect x="-8" y="-30" width="33" height="47" rx="5.5" transform="rotate(12)"/></g>`;
+const vsSvg=(d,x='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 342" ${x}>${d}</svg>`;
+/* losangos finos, moldura dupla, cantos em leque e um medalhão de linhas ao centro. Simétrico ao virar ao contrário */
+function c3Verso(){
+  let c='',m='';
+  for(const[x,y,a]of[[21,21,0],[224,21,90],[224,321,180],[21,321,270]]){let l='';for(let r=8;r<=40;r+=5)l+=`<path d="M${r} 0A${r} ${r} 0 0 1 0 ${r}"/>`;c+=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0H42A42 42 0 0 1 0 42Z" fill="var(--h1)" stroke="none"/>${l}</g>`}
+  for(let i=0;i<18;i++)m+=`<ellipse rx="66" ry="25" transform="rotate(${i*10})"/>`;
+  return`<div class="vs1">${vsSvg(`<defs><pattern id="vsl" width="15" height="21" patternUnits="userSpaceOnUse"><path d="M7.5 0 15 10.5 7.5 21 0 10.5Z" fill="none" stroke="#f6ead2" stroke-width=".9"/><path d="M7.5 5.5 11 10.5 7.5 15.5 4 10.5Z" fill="#f6ead2" opacity=".5"/><circle r="1.2" fill="#f6ead2"/><circle cx="15" r="1.2" fill="#f6ead2"/><circle cy="21" r="1.2" fill="#f6ead2"/><circle cx="15" cy="21" r="1.2" fill="#f6ead2"/></pattern></defs>
+  <rect x="21" y="21" width="203" height="300" fill="url(#vsl)" opacity=".62"/><g fill="none" stroke="#f6ead2" stroke-width="1.1">${c}<rect x="17" y="17" width="211" height="308" stroke-width="2.2"/><rect x="21" y="21" width="203" height="300"/></g>
+  <path d="M122.500 68 206 171 122.500 274 39 171Z" fill="var(--h1)" stroke="#f6ead2" stroke-width="2.2"/><path d="M122.500 77 199 171 122.500 265 46 171Z" fill="none" stroke="#f6ead2" stroke-width=".9"/>
+  <g transform="translate(122.5 171)" fill="none" stroke="#f6ead2" stroke-width=".7" opacity=".85">${m}</g>
+  <rect x="86.500" y="135" width="72" height="72" rx="13" transform="rotate(45 122.500 171)" fill="var(--h1)" stroke="#f6ead2" stroke-width="1.8"/>${vsSimb('translate(122.500 175) scale(.92)','fill="rgba(246,234,210,.2)" stroke="#f6ead2" stroke-width="3.2"')}`)}</div>`;
+}
 function c3Abre(id){
   const c=cartaDe(id);if(!c||C3.on)return;const s=getSet(c.setId),g=imgUrl(s,c.num),p=imgUrl(s,c.num,true);if(!p)return;
   const fin=c.acqs&&c.acqs.length?finOf(c.acqs[0],c,s):defFin(c,s),d=document.createElement('div');
@@ -9,7 +24,7 @@ function c3Abre(id){
   let n='';for(let i=1;i<10;i++)n+=`<i class="c3n" style="transform:translateZ(${(i-5)*.55}px)"></i>`;
   d.innerHTML=`<button type="button" class="c3x" aria-label="Fechar">✕</button>
   <div class="c3p"><div class="c3c">${n}
-    <div class="c3f c3v"><span class="c3vd" data-cru><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="30" width="44" height="62" rx="7" transform="rotate(-14 44 61)"/><rect x="54" y="28" width="44" height="62" rx="7" transform="rotate(12 76 59)"/></svg><b>PKM</b><small>Community</small></span></div>
+    <div class="c3f c3v">${c3Verso()}<span class="c3h"></span></div>
     <div class="c3f c3r"><img class="c3i" src="${esc(p)}" alt="Imagem da carta ${esc(c.name)}" draggable="false"><img class="c3g" src="${esc(g)}" alt="" draggable="false"><span class="c3h${fin==='Normal'?'':' holo'}"></span></div>
   </div></div>
   <div class="c3b"><p><b data-cru>#${esc(c.num)}${c.name?' · '+esc(c.name):''}</b><span>Arrasta para rodar. Afasta dois dedos para aproximar.</span></p><button type="button" class="btn" data-c3="vira">Virar carta</button></div>`;

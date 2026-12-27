@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.2';
+const VERSAO='2026-12-27.4';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -143,14 +143,17 @@ function switchCol(id){
   Object.assign(S,{view:'home',from:'home',q:'',cq:''});
   closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());cqVer();atualizarPrecos();
 }
+/* desenhos dos botões só com símbolo; cada botão leva sempre aria-label */
+const SIMB={olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',olhoNao:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4.5 3.5l15 17"/>',caneta:'<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.5 19 4 20Z"/><path d="M14.5 6l3.5 3.5"/>',xis:'<path d="M6 6l12 12M18 6L6 18"/>',certo:'<path d="M6 12.5l4 4 8-9"/>'};
+const simb=k=>`<svg class="simb" viewBox="0 0 24 24" aria-hidden="true">${SIMB[k]}</svg>`;
+/* fechar uma folha: ✕ no canto, sempre à vista. Vai antes do título */
+const XF=`<button type="button" class="xf" data-act="closeSheet" aria-label="Fechar">${simb('xis')}</button>`;
+function colOlho(c){const v=colAm(c),m=coEu().mostra;return`<button class="simbt olho" data-act="colAm" data-id="${esc(c.id)}" aria-pressed="${v&&!!m}" ${m?'':'aria-disabled="true"'} aria-label="Visível aos amigos">${simb(v&&m?'olho':'olhoNao')}</button>`}
 function colsSheet(){
   const eu=typeof coEu==='function'&&coEu();
-  openSheet(`<h3>As minhas coleções</h3>
-  <div class="list">${store.cols.map(c=>`<div class="colg${c.id===store.active?' cur':''}"><button class="item colrow" data-act="pickCol" data-id="${esc(c.id)}"><span class="t"><b>${esc(c.name)}</b><small>${c.id===store.active?'Em uso':'Tocar para abrir'}</small></span></button>${eu?`<label class="coch colam"><input type="checkbox" data-act="colAm" data-id="${esc(c.id)}" ${colAm(c)?'checked':''} ${eu.mostra?'':'disabled'}> <span>Mostrar aos amigos</span></label>`:''}</div>`).join('')}</div>
-  ${eu?`<p class="note">${eu.mostra?'Os amigos veem o nome da coleção, as cartas e as repetidas. Nunca veem preços, notas nem fotos.':'Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.'}</p>`:''}
-  <div class="btns"><button class="btn alt" data-act="renameCol">Renomear esta</button><button class="btn" data-act="newCol">+ Nova coleção</button></div>
-  ${store.cols.length>1?'<div class="btns"><button class="btn danger" data-act="delCol">Apagar esta coleção</button></div>':''}
-  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  openSheet(`${XF}<h3>As minhas coleções${eu?' '+info('Quem vê as coleções',eu.mostra?'O olho aberto mostra a coleção aos amigos.\nOs amigos veem o nome da coleção, as cartas e as repetidas. Nunca veem preços, notas nem fotos.':'Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.'):''}</h3>
+  <div class="cols">${store.cols.map(c=>{const at=c.id===store.active;return`<div class="colg${at?' cur':''}"><button class="colrow" data-act="pickCol" data-id="${esc(c.id)}" aria-pressed="${at}"><span class="colb">${at?simb('certo'):''}</span><b data-cru>${esc(c.name)}</b></button>${eu?colOlho(c):''}<button class="simbt" data-act="renameCol" data-id="${esc(c.id)}" aria-label="Mudar o nome">${simb('caneta')}</button>${store.cols.length>1?`<button class="simbt" data-act="delCol" data-id="${esc(c.id)}" aria-label="Apagar coleção">${simb('xis')}</button>`:''}</div>`}).join('')}</div>
+  <button class="btn wide" data-act="newCol">+ Nova coleção</button>`);
 }
 function colForm(title,val,cb){
   openSheet(`<h3>${title}</h3><form id="colform"><label class="fld"><span>Nome da coleção</span><input id="col-name" value="${esc(val)}" maxlength="40" placeholder="ex.: Coleção do João" autocomplete="off" required></label><div class="btns"><button type="button" class="btn alt" data-act="colsSheet">Cancelar</button><button class="btn" type="submit">Guardar</button></div></form>`);
@@ -990,9 +993,22 @@ const A={
   pkTog(t){const num=t.dataset.num,i=BK.e.findIndex(e=>e.setId===PK.setId&&e.num===num);if(i>=0)BK.e.splice(i,1);else bkAdd(PK.setId,num);t.classList.toggle('on',i<0);t.querySelector('.pkchk').textContent=i<0?'✓':'+';$('#pk-done').textContent='Concluir ('+bkCopies()+' no bloco)'},
   pickCol(t){if(t.dataset.id===store.active)return closeSheet();switchCol(t.dataset.id)},
   newCol(){colForm('Nova coleção','',n=>{const id=uid();colFixa();store.cols.push({id,name:n,am:0});switchCol(id)})},
-  colAm(t){const c=store.cols.find(x=>x.id===t.dataset.id);if(!c)return;colFixa();c.am=t.checked?1:0;saveCols();soVitrine(300);render();toast(t.checked?'Os amigos já podem ver esta coleção':'Só tu vês esta coleção')},
-  renameCol(){colForm('Renomear coleção',colName(),n=>{store.cols.find(x=>x.id===store.active).name=n;saveCols();render();colsSheet()})},
-  delCol(){confirmSheet('Apagar esta coleção?','Apaga «'+colName()+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.'+(siOn()?' Também sai da conta e dos teus outros aparelhos.':''),'Apagar coleção',()=>{siApagou();const id=store.active;Object.values(S.cards).forEach(fotosApagar);try{localStorage.removeItem(lsKey())}catch(e){}colFixa();store.cols=store.cols.filter(c=>c.id!==id);switchCol(store.cols[0].id)})},
+  colAm(t){
+    const c=store.cols.find(x=>x.id===t.dataset.id);if(!c)return;
+    if(!coEu().mostra)return toast('Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.');
+    const v=!colAm(c);colFixa();c.am=v?1:0;saveCols();soVitrine(300);render();t.outerHTML=colOlho(c);const n=$(`#sheet .olho[data-id="${CSS.escape(c.id)}"]`);if(n)n.focus();toast(v?'Os amigos já podem ver esta coleção':'Só tu vês esta coleção');
+  },
+  renameCol(t){const c=store.cols.find(x=>x.id===t.dataset.id);if(c)colForm('Renomear coleção',c.name,n=>{const x=store.cols.find(y=>y.id===c.id);if(x)x.name=n;saveCols();render();colsSheet()})},
+  delCol(t){
+    const c=store.cols.find(x=>x.id===t.dataset.id);if(!c||store.cols.length<2)return;
+    confirmSheet('Apagar esta coleção?','Apaga «'+c.name+'» e todas as cartas dela. As outras coleções não são afetadas. Não se pode desfazer.'+(siOn()?' Também sai da conta e dos teus outros aparelhos.':''),'Apagar coleção',()=>{
+      if(store.cols.length<2||!store.cols.some(x=>x.id===c.id))return;
+      siApagou();const at=c.id===store.active;let l=S.cards;if(!at)try{l=(JSON.parse(localStorage.getItem(siKey(c.id))||'null')||{}).cards||{}}catch(e){l={}}
+      Object.values(l).forEach(fotosApagar);try{localStorage.removeItem(siKey(c.id))}catch(e){}
+      colFixa();store.cols=store.cols.filter(x=>x.id!==c.id);
+      if(at)switchCol(store.cols[0].id);else{saveCols();render();colsSheet();toast('Coleção apagada')}
+    });
+  },
   wipe(){confirmSheet('Apagar tudo?','Remove todos os sets e cartas desta coleção. Exporta primeiro se quiseres guardar uma cópia.'+(siOn()?' Também saem da conta e dos teus outros aparelhos.':''),'Apagar tudo',()=>{siApagou();Object.values(S.cards).forEach(fotosApagar);S.sets={};S.cards={};persist();S.view='home';render();toast('Tudo apagado')})}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});

@@ -2,6 +2,16 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.4',d:'2026-12-27',
+   pt:['Um verso novo nas cartas em 3D','As cartas em 3D têm agora um verso desenhado como o dos baralhos antigos, na cor do tema que escolheste. Mudas a cor em Mais → Tema e o verso muda também.'],
+   en:['A new back for the 3D cards','3D cards now have a back drawn like an old deck of cards, in the colour of the theme you picked. Change the colour in More → Theme and the back changes too.'],
+   es:['Un reverso nuevo en las cartas en 3D','Las cartas en 3D tienen ahora un reverso dibujado como el de las barajas antiguas, en el color del tema que elegiste. Cambias el color en Más → Tema y el reverso cambia también.'],
+   fr:['Un nouveau verso pour les cartes en 3D','Les cartes en 3D ont maintenant un verso dessiné comme celui des anciens jeux de cartes, dans la couleur du thème choisi. Change la couleur dans Plus → Thème et le verso change aussi.']},
+  {v:'2026-12-27.3',d:'2026-12-27',
+   pt:['Coleções mais simples','A gestão das coleções ocupa menos espaço: toca numa coleção para a usar, no olho para a mostrar aos amigos, na caneta para mudar o nome e no x para a apagar. As janelas passam a fechar-se no x do canto.'],
+   en:['Simpler collections','Managing collections takes less space: tap a collection to use it, the eye to show it to friends, the pen to rename it and the x to delete it. Windows now close with the x in the corner.'],
+   es:['Colecciones más sencillas','Gestionar las colecciones ocupa menos espacio: toca una colección para usarla, el ojo para mostrarla a los amigos, el lápiz para cambiarle el nombre y la x para borrarla. Las ventanas se cierran con la x de la esquina.'],
+   fr:['Collections plus simples','La gestion des collections prend moins de place : touche une collection pour l’utiliser, l’œil pour la montrer aux amis, le crayon pour la renommer et le x pour la supprimer. Pour fermer une fenêtre, touche le x dans le coin.']},
   {v:'2026-12-27.2',d:'2026-12-27',
    pt:['Vê as tuas cartas em 3D','Abre uma carta e toca na imagem: aparece em grande e podes rodá-la com o dedo, virá-la ao contrário e aproximar com dois dedos.'],
    en:['See your cards in 3D','Open a card and tap its picture: it shows up large, and you can spin it with your finger, flip it over and zoom in with two fingers.'],
@@ -71,7 +81,7 @@ function nvPonto(){const b=document.querySelector('#nav [data-v=more]');if(b)b.c
 const nvSino=()=>{const n=nvPorVer();return`<button class="ibtn nvb" data-act="nvAbre" aria-label="${n?'Novidades da app, há novas':'Novidades da app'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10Z"/><path d="M10 20a2.200 2.200 0 0 0 4 0"/></svg>${n?'<i></i>':''}</button>`};
 A.nvAbre=()=>{
   const n=nvPorVer();
-  openSheet(`<h3>Novidades da app</h3><div class="nvl">${NOVIDADES.map((x,i)=>{const[t,p]=x[IDI]||x.pt;return`<article class="nvi${i<n?' nova':''}"><small>${fmtDate(x.d)}${i<n?' <b>Novo</b>':''}</small><h4 data-cru>${esc(t)}</h4><p data-cru>${esc(p)}</p></article>`}).join('')}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  openSheet(`${XF}<h3>Novidades da app</h3><div class="nvl">${NOVIDADES.map((x,i)=>{const[t,p]=x[IDI]||x.pt;return`<article class="nvi${i<n?' nova':''}"><small>${fmtDate(x.d)}${i<n?' <b>Novo</b>':''}</small><h4 data-cru>${esc(t)}</h4><p data-cru>${esc(p)}</p></article>`}).join('')}</div>`);
   try{localStorage.setItem(LSNV,NOVIDADES[0].v)}catch(e){}nvPonto();const b=document.querySelector('.nvb i');if(b)b.remove();
 };
 /* quem abre a app pela primeira vez não tem nada para pôr em dia */

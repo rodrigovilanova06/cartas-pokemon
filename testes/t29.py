@@ -45,7 +45,7 @@ with P() as p:
     chat(a);puxa(a);a.locator('.com:not(.meu) .cobal').filter(has_text='a Eva').click();a.click('[data-act=coApaga]');a.wait_for_function("!document.querySelector('#co-lista').innerText.includes('a Eva')");puxa(r);assert r.locator('.coapa').count()>=1
     assert not r.evaluate('coEu().gere') and r.evaluate("soRpc('co_denuncias').catch(x=>x.message)")=='nao_gere'
     # sininho
-    a.evaluate("localStorage.setItem('cartas-pokemon-novidades','"+vs[2]+"');nvPonto()");assert 'ponto' in a.get_attribute('#nav [data-v=more]','class');a.click('#nav [data-v=more]');a.click('.nvb');assert a.locator('.nvi.nova').count()==2 and a.locator('.nvi').count()==len(vs);foto(a,'sino');a.click('#sheet .btn');assert 'ponto' not in (a.get_attribute('#nav [data-v=more]','class') or '') and not a.locator('.nvb i').count()
+    a.evaluate("localStorage.setItem('cartas-pokemon-novidades','"+vs[2]+"');nvPonto()");assert 'ponto' in a.get_attribute('#nav [data-v=more]','class');a.click('#nav [data-v=more]');a.click('.nvb');assert a.locator('.nvi.nova').count()==2 and a.locator('.nvi').count()==len(vs);foto(a,'sino');a.click('#sheet .xf');assert 'ponto' not in (a.get_attribute('#nav [data-v=more]','class') or '') and not a.locator('.nvb i').count()
     # ligar as notificações (o serviço do navegador é a fingir), sair da conta desliga
     s.b.sql("update social.push_config set publica=%s",['B'*87])
     r.evaluate("""()=>{window.SUB=null;const mk=()=>({endpoint:'https://fcm.googleapis.com/fcm/send/r1',options:{},toJSON:()=>({keys:{p256dh:'B'.repeat(87),auth:'a'.repeat(22)}}),unsubscribe:async()=>{SUB=null;return true}});

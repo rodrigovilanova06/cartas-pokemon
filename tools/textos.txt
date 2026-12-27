@@ -27,10 +27,7 @@ A minha coleção|My collection|Mi colección|Ma collection
 Não consegui guardar neste navegador. Exporta uma cópia em Mais.|I couldn't save in this browser. Export a backup in More.|No he podido guardar en este navegador. Exporta una copia en Más.|Impossible d'enregistrer dans ce navigateur. Exporte une copie dans Plus.
 Coleção: {a}|Collection: {a}|Colección: {a}|Collection : {a}
 Em uso|In use|En uso|Utilisée
-Tocar para abrir|Tap to open|Toca para abrir|Touche pour ouvrir
-Apagar esta coleção|Delete this collection|Borrar esta colección|Supprimer cette collection
 As minhas coleções|My collections|Mis colecciones|Mes collections
-Renomear esta|Rename this one|Renombrar esta|Renommer celle-ci
 + Nova coleção|+ New collection|+ Nueva colección|+ Nouvelle collection
 Fechar|Close|Cerrar|Fermer
 ex.: Coleção do João|e.g. John's collection|ej.: Colección de Juan|ex. : Collection de Jean
@@ -521,7 +518,6 @@ Para trocar ({n})|To trade ({n})|Para cambiar ({n})|À échanger ({n})
 Coleção ({n} sets)|Collection ({n} sets)|Colección ({n} sets)|Collection ({n} sets)
 Coleção ({n} set)|Collection ({n} set)|Colección ({n} set)|Collection ({n} set)
 Esta pessoa não tem cartas à mostra.|This person has no cards on show.|Esta persona no tiene cartas a la vista.|Cette personne n'a pas de cartes visibles.
-Mostrar aos amigos|Show to friends|Mostrar a los amigos|Montrer aux amis
 Os amigos veem o nome da coleção, as cartas e as repetidas. Nunca veem preços, notas nem fotos.|Friends see the collection's name, cards and duplicates. They never see prices, notes or photos.|Los amigos ven el nombre de la colección, las cartas y las repetidas. Nunca ven precios, notas ni fotos.|Tes amis voient le nom de la collection, les cartes et les doubles. Ils ne voient jamais les prix, les notes ni les photos.
 Escondeste a coleção no teu perfil. Para a mostrares, vai a Comunidade → o teu perfil → Editar.|You hid your collection in your profile. To show it, go to Community → your profile → Edit.|Ocultaste la colección en tu perfil. Para mostrarla, ve a Comunidad → tu perfil → Editar.|Tu as masqué ta collection dans ton profil. Pour la montrer, va dans Communauté → ton profil → Modifier.
 Os amigos já podem ver esta coleção|Friends can now see this collection|Los amigos ya pueden ver esta colección|Tes amis peuvent maintenant voir cette collection
@@ -1022,3 +1018,8 @@ Carta em 3D|Card in 3D|Carta en 3D|Carte en 3D
 Ver a carta em 3D|See the card in 3D|Ver la carta en 3D|Voir la carte en 3D
 Arrasta para rodar. Afasta dois dedos para aproximar.|Drag to spin. Spread two fingers to zoom in.|Arrastra para girar. Separa dos dedos para acercar.|Fais glisser pour tourner. Écarte deux doigts pour zoomer.
 Virar carta|Flip card|Girar carta|Retourner la carte
+Quem vê as coleções|Who sees your collections|Quién ve las colecciones|Qui voit les collections
+O olho aberto mostra a coleção aos amigos.|The open eye shows the collection to friends.|El ojo abierto muestra la colección a los amigos.|L'œil ouvert montre la collection aux amis.
+Visível aos amigos|Visible to friends|Visible para los amigos|Visible par les amis
+Mudar o nome|Rename|Cambiar el nombre|Renommer
+Coleção apagada|Collection deleted|Colección borrada|Collection supprimée
