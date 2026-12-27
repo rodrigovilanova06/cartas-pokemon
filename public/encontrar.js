@@ -65,20 +65,21 @@ function tfRes(){
   if(!l.length){
     const n=TF.num||{tem:[],quer:[],sets:0},li=(t,v)=>`<div class="strow"><span>${t}</span><b>${v}</b></div>`,nv='<button class="btn alt wide" data-act="tfOutra">Procurar de novo</button>';
     if(al)return`<div class="empty"><p>Ninguém tem repetidas as cartas que procuras.</p></div>${nv}`;
-    return`<div class="card2 tfcx"><p><b>Ainda ninguém encaixa com as tuas cartas.</b></p>${li('Repetidas que ofereces',n.tem.length)}${li('Cartas que procuras',n.quer.length)}${li('Sets em que procuras',n.sets)}<p class="note">${n.tem.length?'':'Ainda não tens repetidas: conta como repetida a mesma carta, na mesma versão, duas vezes ou mais. '}Para duas pessoas se encontrarem, uma tem de ter repetida uma carta que falte à outra, na mesma versão, de um set que a outra já começou ou marcou como favorito.</p>${nv}</div>`;
+    return`<div class="card2 tfcx"><p><b>Ainda ninguém encaixa com as tuas cartas.</b></p>${li('Repetidas que ofereces',n.tem.length)}${li('Cartas que procuras',n.quer.length)}${li('Sets em que procuras',n.sets)}<p class="note">${n.tem.length?'Marca mais sets como favoritos para teres mais hipóteses.':'Ainda não tens repetidas: conta como repetida a mesma carta, na mesma versão, duas vezes ou mais.'}</p>${nv}</div>`;
   }
   const cart=p=>[p.r?al&&!al.set?p.r===1?'Tem 1 das que procuras':`Tem ${p.r} das que procuras`:p.r===1?'Tem 1 que te falta':`Tem ${p.r} que te faltam`:'',p.d?p.d===1?'Falta-lhe 1 das tuas repetidas':`Faltam-lhe ${p.d} das tuas repetidas`:''].filter(Boolean);
   return`<div class="list${TF.est==='vai'?' tfvai':''}">${l.map(p=>`<button class="item tfp" data-act="tfAbre" data-id="${esc(p.id)}">${coAv(p)}<span class="t"><span class="tfn"><b data-cru>${esc(p.nome)}</b>${p.r&&p.d?'<i class="vc cofalta">Dá para os dois</i>':''}</span>${cart(p).map(t=>`<small>${t}</small>`).join('')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}</div>`;
 }
+const TFI=()=>info('Como se encontram as trocas','Duas pessoas aparecem uma à outra quando uma tem repetida uma carta que falta à outra, na mesma versão.\nSó contam como em falta as cartas dos sets que já começaste, com pelo menos uma carta, ou que marcaste como favoritos.\nSe queres cartas de um set que ainda não começaste, marca-o como favorito.');
 /* bloco de cima do separador Trocas */
 function tfHtml(){
-  const e=coEu(),cx=(t,b)=>`<div class="card2 tfcx"><h2>Encontrar trocas</h2><p>${t}</p>${b}</div>`,frase='A app procura pessoas com repetidas que te faltam e a quem faltam as tuas.';
+  const e=coEu(),cx=(t,b)=>`<div class="card2 tfcx"><h2>Encontrar trocas ${TFI()}</h2><p>${t}</p>${b}</div>`,frase='A app procura pessoas com repetidas que te faltam e a quem faltam as tuas.';
   if(!coEmail())return cx(frase,'<button class="btn wide" data-act="coConta">Criar conta ou entrar</button>');
   if(!e||!CAT.ready){if(!e)soPuxa();return cx(frase,e?'':'<button class="btn wide" data-act="coAba" data-t="amigos">Entrar na Comunidade</button>')}
   if(e.tf===undefined){if(!TF.sabe){TF.sabe=true;tfEstado().then(()=>{if(tfVisto()&&soLivre())keepY(render)},x=>{TF.est=tfErro(x)}).finally(()=>{TF.sabe=false})}return cx(frase,'<button class="btn wide" data-act="tfAjusta">Ligar</button>')}
   if(!e.tf)return cx(frase+' Está desligado: ninguém te encontra.','<button class="btn wide" data-act="tfAjusta">Ligar</button>');
   if(Date.now()-TF.h>6e4&&TF.est!=='vai')setTimeout(tfProcura,0);
-  return`<div class="tfcab"><h2>Encontrar trocas</h2><button class="btn alt cosm" data-act="tfAjusta">Opções</button></div><input class="q" id="tf-q" type="search" placeholder="Set ou carta (DLR 1)" aria-label="Procurar trocas por set ou carta" value="${esc(TF.q)}" autocomplete="off"><div id="tf-res" aria-live="polite">${tfRes()}</div><h2>As tuas repetidas</h2>`;
+  return`<div class="tfcab"><h2>Encontrar trocas ${TFI()}</h2><button class="btn alt cosm" data-act="tfAjusta">Opções</button></div><input class="q" id="tf-q" type="search" placeholder="Set ou carta (DLR 1)" aria-label="Procurar trocas por set ou carta" value="${esc(TF.q)}" autocomplete="off"><div id="tf-res" aria-live="polite">${tfRes()}</div><h2>As tuas repetidas</h2>`;
 }
 
 /* ---------- ligar e opções ---------- */

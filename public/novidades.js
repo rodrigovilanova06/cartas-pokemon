@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.5',d:'2026-12-27',
+   pt:['Janelas que fecham com o dedo','As janelas sobem mais devagar e podes fechá-las a deslizar o dedo de cima para baixo. Em Comunidade → Trocas, o novo (i) explica quando é que duas pessoas aparecem uma à outra.'],
+   en:['Close windows with a swipe','Windows slide up more slowly and you can close them by swiping down. In Community → Trades, the new (i) explains when two people show up for each other.'],
+   es:['Ventanas que se cierran con el dedo','Las ventanas suben más despacio y puedes cerrarlas deslizando el dedo de arriba abajo. En Comunidad → Cambios, el nuevo (i) explica cuándo dos personas aparecen la una a la otra.'],
+   fr:['Ferme les fenêtres du doigt','Les fenêtres montent plus lentement et tu peux les fermer en glissant le doigt de haut en bas. Dans Communauté → Échanges, le nouveau (i) explique quand deux personnes apparaissent.']},
   {v:'2026-12-27.4',d:'2026-12-27',
    pt:['Um verso novo nas cartas em 3D','As cartas em 3D têm agora um verso desenhado como o dos baralhos antigos, na cor do tema que escolheste. Mudas a cor em Mais → Tema e o verso muda também.'],
    en:['A new back for the 3D cards','3D cards now have a back drawn like an old deck of cards, in the colour of the theme you picked. Change the colour in More → Theme and the back changes too.'],
