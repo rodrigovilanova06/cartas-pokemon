@@ -559,12 +559,10 @@ html,body{overscroll-behavior-x:none}
 .c3f{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .c3r{transform:translateZ(2.6px);background:#20263a}.c3v{transform:rotateY(180deg) translateZ(2.6px);background:#f6ead2}
 .c3i,.c3g{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.c3g{opacity:0;transition:opacity .25s}.c3g.ok{opacity:1}
+.c3k{position:absolute;inset:0;width:100%;height:100%}
 .c3h{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,var(--gl)),rgba(255,255,255,0) 55%)}
 .c3h.holo::before{content:"";position:absolute;inset:0;opacity:.28;mix-blend-mode:color-dodge;background:linear-gradient(115deg,#ff5fa2,#ffd84d,#5dffb0,#55b8ff,#b06bff,#ff5fa2,#ffd84d,#5dffb0,#55b8ff);background-size:300% 300%;background-position:var(--gx) var(--gy)}
 .c3b{position:relative;z-index:2;display:grid;justify-items:center;gap:12px;padding:8px 16px calc(22px + env(safe-area-inset-bottom));text-align:center}.c3b p{margin:0}.c3b b{display:block;font-size:17px}.c3b span{font-size:14px;color:#c9d1e6}.c3b .btn{flex:none;min-width:170px}
-/* verso da carta em 3D, nas cores do tema */
-.vs1{position:absolute;inset:0;overflow:hidden;border-radius:inherit}.vs1 svg{position:absolute;inset:0;width:100%;height:100%}
-.vs1{background:#f6ead2}.vs1::before{content:"";position:absolute;inset:3.2% 4.4%;border-radius:calc(var(--w)*.022);background:linear-gradient(160deg,var(--h2),var(--h1))}
 /* botões só com símbolo e ✕ das folhas */
 .simb{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .simbt{flex:none;width:42px;height:48px;display:grid;place-items:center;border:0;background:none;color:var(--mute);padding:0;border-radius:12px}

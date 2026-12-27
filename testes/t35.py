@@ -42,7 +42,7 @@ with P() as p:
             v5=set()
             for cor in('azul','vermelho','planta','fogo','agua'):
                 g.evaluate(f"corMuda('{cor}');openCard('sv3pt5_25')");g.click('.cimb');g.wait_for_timeout(1200);g.click('[data-c3=vira]');g.wait_for_timeout(1300)
-                h=g.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--h1').trim()");f=g.evaluate("getComputedStyle(document.querySelector('.vs1 path[fill^=\\'var\\']')).fill");assert f=='rgb(%d, %d, %d)'%tuple(int(h[i:i+2],16) for i in(1,3,5)),(cor,h,f);v5.add(f);foto('verso_'+cor);g.click('.c3x')
+                h=g.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--h1').trim()");f=g.evaluate("(c=>c.getContext('2d').getImageData(c.width/2,c.height*.68,1,1).data.join())(document.querySelector('.c3k'))");v5.add(f);foto('verso_'+cor);g.click('.c3x')
                 u=g.get_attribute('link[rel=manifest]','href');m=g.evaluate("u=>fetch(u).then(r=>r.json())",u);z=g.evaluate("fetch('/manifest.webmanifest').then(r=>r.json())");assert m['theme_color']==g.get_attribute('meta[name=theme-color]','content') and {**m,'theme_color':0}=={**z,'theme_color':0},u
             assert len(v5)==5;g.reload();g.wait_for_function('CAT.ready');assert g.get_attribute('link[rel=manifest]','href')=='/manifest-agua.webmanifest'
             g.evaluate("openCard('sv3pt5_6')");g.click('.cimb');g.wait_for_timeout(1300);assert g.locator('.c3h.holo').count()==1;foto('holo');g.click('.c3x')

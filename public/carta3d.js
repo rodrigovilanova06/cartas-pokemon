@@ -2,20 +2,38 @@
 /* Carta em 3D: tocar na imagem, no ecrã da carta, abre-a em grande. Arrastar roda, dois dedos (ou a roda do rato) aproximam, dois toques endireitam.
    Só CSS, sem bibliotecas: frente e verso separados por camadas finas que fazem a espessura. O verso é um desenho nosso, nunca o oficial da Pokémon. */
 const C3={on:false};
-/* verso: padrão de baralho nas cores do tema (--h1 e --h2). Medidas do desenho: 245 × 342 */
-const vsN=n=>+n.toFixed(1);
-const vsSimb=(t,s)=>`<g transform="${t}" ${s}><rect x="-25" y="-29" width="33" height="47" rx="5.5" transform="rotate(-14)"/><rect x="-8" y="-30" width="33" height="47" rx="5.5" transform="rotate(12)"/></g>`;
-const vsSvg=(d,x='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 342" ${x}>${d}</svg>`;
-/* losangos finos, moldura dupla, cantos em leque e um medalhão de linhas ao centro. Simétrico ao virar ao contrário */
-function c3Verso(){
-  let c='',m='';
-  for(const[x,y,a]of[[21,21,0],[224,21,90],[224,321,180],[21,321,270]]){let l='';for(let r=8;r<=40;r+=5)l+=`<path d="M${r} 0A${r} ${r} 0 0 1 0 ${r}"/>`;c+=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0H42A42 42 0 0 1 0 42Z" fill="var(--h1)" stroke="none"/>${l}</g>`}
-  for(let i=0;i<18;i++)m+=`<ellipse rx="66" ry="25" transform="rotate(${i*10})"/>`;
-  return`<div class="vs1">${vsSvg(`<defs><pattern id="vsl" width="15" height="21" patternUnits="userSpaceOnUse"><path d="M7.5 0 15 10.5 7.5 21 0 10.5Z" fill="none" stroke="#f6ead2" stroke-width=".9"/><path d="M7.5 5.5 11 10.5 7.5 15.5 4 10.5Z" fill="#f6ead2" opacity=".5"/><circle r="1.2" fill="#f6ead2"/><circle cx="15" r="1.2" fill="#f6ead2"/><circle cy="21" r="1.2" fill="#f6ead2"/><circle cx="15" cy="21" r="1.2" fill="#f6ead2"/></pattern></defs>
-  <rect x="21" y="21" width="203" height="300" fill="url(#vsl)" opacity=".62"/><g fill="none" stroke="#f6ead2" stroke-width="1.1">${c}<rect x="17" y="17" width="211" height="308" stroke-width="2.2"/><rect x="21" y="21" width="203" height="300"/></g>
-  <path d="M122.500 68 206 171 122.500 274 39 171Z" fill="var(--h1)" stroke="#f6ead2" stroke-width="2.2"/><path d="M122.500 77 199 171 122.500 265 46 171Z" fill="none" stroke="#f6ead2" stroke-width=".9"/>
-  <g transform="translate(122.5 171)" fill="none" stroke="#f6ead2" stroke-width=".7" opacity=".85">${m}</g>
-  <rect x="86.500" y="135" width="72" height="72" rx="13" transform="rotate(45 122.500 171)" fill="var(--h1)" stroke="#f6ead2" stroke-width="1.8"/>${vsSimb('translate(122.500 175) scale(.92)','fill="rgba(246,234,210,.2)" stroke="#f6ead2" stroke-width="3.2"')}`)}</div>`;
+/* verso: uma pedra lapidada nas cores do tema (--h1 e --h2), com PKM gravado ao meio. Desenho da app, medidas 245 × 342.
+   Cada faceta tem a sua inclinação; c3Verso devolve a função que pinta tudo para uma rotação, por isso a luz salta de faceta em faceta */
+function c3Verso(cv,h1,h2){
+  const E=2,g=cv.getContext('2d'),W=245,H=342,X=W/2,Y=H/2;cv.width=W*E;cv.height=H*E;
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.trim().slice(i,i+2),16)),A1=rgb(h1),A2=rgb(h2),mis=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+  const esc=A1.map(v=>v*.34),clar=mis(A2,[255,255,255],.62);
+  /* anéis de oito lados com os cantos cortados; os pontos do meio dos lados alternam, o que dá triângulos como numa pedra */
+  const anel=(w,h,c)=>{const x=w/2,y=h/2,v=[[-x+c,-y],[x-c,-y],[x,-y+c],[x,y-c],[x-c,y],[-x+c,y],[-x,y-c],[-x,-y+c]];return v.flatMap((p,i)=>{const q=v[(i+1)%8];return[p,[(p[0]+q[0])/2,(p[1]+q[1])/2]]})};
+  const R=[anel(250,347,3),anel(212,300,46),anel(176,250,44),anel(142,196,40),anel(124,150,30)],F=[];
+  let sem=7;const al=()=>(sem=(sem*16807)%2147483647)/2147483647;
+  const tri=(p,q,r,k)=>{const mx=(p[0]+q[0]+r[0])/3/110,my=(p[1]+q[1]+r[1])/3/150,s=k%2?-1:1;F.push({p:[p,q,r],nx:mx*.75*s+(al()-.5)*.75,ny:my*.75*s+(al()-.5)*.75,f:al()*6.28,b:al()})};
+  for(let k=0;k<R.length-1;k++){const o=R[k],i=R[k+1];for(let j=0;j<16;j++){const n=(j+1)%16;if((j+k)%2){tri(o[j],o[n],i[j],k);tri(o[n],i[n],i[j],k+1)}else{tri(o[j],o[n],i[n],k);tri(o[j],i[n],i[j],k+1)}}}
+  const cor=(v,s)=>{const c=v<.5?mis(esc,A1,v*2):v<.8?mis(A1,A2,(v-.5)/.3):mis(A2,clar,Math.min(1,(v-.8)/.4)),d=mis(c,[255,255,255],s);return`rgb(${d.map(x=>Math.round(x)).join()})`};
+  const cam=l=>{g.beginPath();l.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
+  return(rx,ry)=>{
+    const r=Math.PI/180,tx=Math.sin(ry*r),ty=Math.sin(rx*r),lx=.42+tx*1.9,ly=-.55+ty*1.9;
+    g.setTransform(E,0,0,E,X*E,Y*E);g.lineJoin='round';
+    F.forEach(q=>{
+      const d=q.nx*lx+q.ny*ly,s=Math.pow(Math.max(0,Math.cos(q.f+tx*7+ty*6)),14)*(.25+q.b*.6);
+      cam(q.p);const c=cor(Math.max(.05,Math.min(1.2,.5+d*.62+(q.b-.5)*.22)),s);g.fillStyle=c;g.strokeStyle=c;g.lineWidth=.6;g.fill();g.stroke();
+      g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=.55;g.stroke();
+    });
+    /* mesa da pedra: plana, com um reflexo que a atravessa */
+    const m=R[R.length-1];cam(m);let k=g.createLinearGradient(-62,-75,62,75);k.addColorStop(0,cor(.62,0));k.addColorStop(.5,cor(.42,0));k.addColorStop(1,cor(.24,0));g.fillStyle=k;g.fill();
+    const z=((tx*1.3+ty*.8+.5)%1+1)%1*340-170;g.save();cam(m);g.clip();k=g.createLinearGradient(z-34,-20,z+34,20);k.addColorStop(0,'rgba(255,255,255,0)');k.addColorStop(.5,'rgba(255,255,255,.3)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.fillRect(-70,-80,140,160);g.restore();
+    cam(m);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.5;g.stroke();
+    /* letras gravadas: sombra de um lado e luz do outro, conforme a rotação */
+    g.font="700 50px Fredoka,ui-rounded,system-ui,sans-serif";g.textAlign='center';g.textBaseline='alphabetic';const oy=17.5,dx=Math.max(-1.6,Math.min(1.6,lx*1.1)),dy=Math.max(-1.6,Math.min(1.6,-ly*1.4));
+    g.fillStyle='rgba(0,0,0,.5)';g.fillText('PKM',dx,oy+dy,108);g.fillStyle='rgba(255,255,255,.75)';g.fillText('PKM',-dx*.6,oy-dy*.6,108);
+    k=g.createLinearGradient(z-90,-30,z+90,30);k.addColorStop(0,'#e9eef8');k.addColorStop(.5,'#fff');k.addColorStop(1,'#dfe6f4');g.fillStyle=k;g.fillText('PKM',0,oy,108);
+    g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=2.4;g.strokeRect(-X+1.2,-Y+1.2,W-2.4,H-2.4);
+  };
 }
 function c3Abre(id){
   const c=cartaDe(id);if(!c||C3.on)return;const s=getSet(c.setId),g=imgUrl(s,c.num),p=imgUrl(s,c.num,true);if(!p)return;
@@ -24,7 +42,7 @@ function c3Abre(id){
   let n='';for(let i=1;i<10;i++)n+=`<i class="c3n" style="transform:translateZ(${(i-5)*.55}px)"></i>`;
   d.innerHTML=`<button type="button" class="c3x" aria-label="Fechar">✕</button>
   <div class="c3p"><div class="c3c">${n}
-    <div class="c3f c3v">${c3Verso()}<span class="c3h"></span></div>
+    <div class="c3f c3v"><canvas class="c3k" aria-hidden="true"></canvas></div>
     <div class="c3f c3r"><img class="c3i" src="${esc(p)}" alt="Imagem da carta ${esc(c.name)}" draggable="false"><img class="c3g" src="${esc(g)}" alt="" draggable="false"><span class="c3h${fin==='Normal'?'':' holo'}"></span></div>
   </div></div>
   <div class="c3b"><p><b data-cru>#${esc(c.num)}${c.name?' · '+esc(c.name):''}</b><span>Arrasta para rodar. Afasta dois dedos para aproximar.</span></p><button type="button" class="btn" data-c3="vira">Virar carta</button></div>`;
@@ -34,7 +52,9 @@ function c3Abre(id){
   /* rx, ry: ângulos; z: aproximação; ax, ay, az: para onde vai (null: solta, só com o balanço) */
   let rx=calma?0:14,ry=calma?0:-75,z=1,alvo=calma?null:{x:4,y:-16,z:1},vx=0,vy=0,raf=0,dedos=new Map(),dist=0,mexeu=0,toque=0;
   const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const cs=getComputedStyle(document.documentElement),verso=c3Verso(q('.c3k'),cs.getPropertyValue('--h1'),cs.getPropertyValue('--h2'));let feito=0;
   const pinta=()=>{
+    if(!feito||Math.cos(ry*Math.PI/180)<.15){feito=1;verso(rx,ry)} /* só quando o verso está à vista */
     card.style.transform=`scale3d(${z},${z},${z}) rotateX(${rx}deg) rotateY(${ry}deg)`;
     const r=Math.PI/180;card.style.setProperty('--gx',(50+Math.sin(ry*r)*70).toFixed(1)+'%');card.style.setProperty('--gy',(50-Math.sin(rx*r)*70).toFixed(1)+'%');
     card.style.setProperty('--gl',(.18+Math.min(.5,(Math.abs(Math.sin(ry*r))+Math.abs(Math.sin(rx*r)))*.55)).toFixed(2));
