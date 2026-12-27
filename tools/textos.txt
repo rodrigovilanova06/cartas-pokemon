@@ -1018,3 +1018,7 @@ Repetidas que ofereces|Duplicates you offer|Repetidas que ofreces|Doubles que tu
 Cartas que procuras|Cards you're looking for|Cartas que buscas|Cartes que tu cherches
 Sets em que procuras|Sets you're searching|Sets en los que buscas|Sets où tu cherches
 Procurar de novo|Search again|Buscar de nuevo|Chercher à nouveau
+Carta em 3D|Card in 3D|Carta en 3D|Carte en 3D
+Ver a carta em 3D|See the card in 3D|Ver la carta en 3D|Voir la carte en 3D
+Arrasta para rodar. Afasta dois dedos para aproximar.|Drag to spin. Spread two fingers to zoom in.|Arrastra para girar. Separa dos dedos para acercar.|Fais glisser pour tourner. Écarte deux doigts pour zoomer.
+Virar carta|Flip card|Girar carta|Retourner la carte

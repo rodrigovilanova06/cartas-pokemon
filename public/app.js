@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.1';
+const VERSAO='2026-12-27.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -842,7 +842,7 @@ function openCard(id){
   const c=cartaDe(id);if(!c)return;fotosArruma(c);
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
   openSheet(`<div class="cpag"><div class="cfix"><button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
-  ${im?`<a href="${esc(imgUrl(s,c.num))}" target="_blank" rel="noopener noreferrer"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></a>`:''}
+  ${im?`<button type="button" class="cimb" data-act="c3d" data-id="${esc(id)}" aria-label="Ver a carta em 3D"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></button>`:''}
   ${copiasHtml(c,s)}</div>
   <div id="mkt" class="crol" style="min-height:${c.acqs.length>1||fotosSoltas(c).length?150:72}px" data-id="${esc(id)}">${c.acqs.map((a,i)=>`<button type="button" class="acq acbt" data-act="openCopia" data-id="${esc(id)}" data-a="${esc(a.id)}"><span class="t"><span class="h"><span>${i+1}.ª cópia · ${esc(a.method)}</span><span>${a.price?eur(a.price):''}</span></span><span class="acd">${copiaTxt(a,c,s)}</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')||'<p class="note semc">Ainda não tens esta carta. Toca no + da versão que tiveres.</p>'}<div id="phsoltas"></div></div></div>`);
   const ig=$('.cimg');if(ig)ig.onerror=()=>ig.parentNode.remove();

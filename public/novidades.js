@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.2',d:'2026-12-27',
+   pt:['Vê as tuas cartas em 3D','Abre uma carta e toca na imagem: aparece em grande e podes rodá-la com o dedo, virá-la ao contrário e aproximar com dois dedos.'],
+   en:['See your cards in 3D','Open a card and tap its picture: it shows up large, and you can spin it with your finger, flip it over and zoom in with two fingers.'],
+   es:['Mira tus cartas en 3D','Abre una carta y toca la imagen: aparece en grande y puedes girarla con el dedo, darle la vuelta y acercarla con dos dedos.'],
+   fr:['Vois tes cartes en 3D','Ouvre une carte et touche l’image : elle s’affiche en grand et tu peux la faire tourner du doigt, la retourner et zoomer avec deux doigts.']},
   {v:'2026-12-27.1',d:'2026-12-27',
    pt:['Encontrar trocas explica melhor','Quando ninguém encaixa contigo, vês quantas repetidas ofereces, quantas cartas procuras e em quantos sets. A tua lista também passa a ficar sempre atualizada quando usas mais do que um aparelho.'],
    en:['Find trades explains more','When no one matches you, you see how many duplicates you offer, how many cards you are looking for and in how many sets. Your list also stays up to date when you use more than one device.'],
