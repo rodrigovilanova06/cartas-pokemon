@@ -50,7 +50,6 @@ function idMuda(i){
   if(i===IDI)return;try{localStorage.setItem(LSI,i);if(!document.getElementById('entrada'))sessionStorage.setItem('idioma-volta','1')}catch(e){}location.reload();
 }
 const idBotoes=()=>Object.entries(IDS).map(([k,l])=>`<button type="button" data-idi="${k}" lang="${k}" data-cru aria-pressed="${k===IDI}">${l}</button>`).join('');
-const idCartao=()=>`<div class="card2"><p><b>Idioma</b> ${info('Idioma','Os nomes das cartas e dos sets ficam em inglês, como no catálogo oficial.')}</p><div class="ids" role="group" aria-label="Idioma">${idBotoes()}</div></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-idi]');if(b)idMuda(b.dataset.idi)});
 document.addEventListener('DOMContentLoaded',()=>{
   document.title=tx(document.title);

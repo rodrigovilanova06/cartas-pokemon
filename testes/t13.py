@@ -70,7 +70,7 @@ with P() as p:
         g.fill('#en-mail','ana@gmail.com');g.fill('#en-pass','OutraBoa-9');ir();g.wait_for_selector('#entrada',state='detached')
         # apagar
         g.click('#nav [data-v=more]');g.click('[data-ct=apagar]');g.click('#cf-yes');geral('foi apagada');assert not fs.u and 'ana@' not in tudo().lower()
-        g.click('[data-ct=sem]');g.wait_for_selector('#entrada',state='detached');assert g.evaluate('Object.keys(S.cards).length')==1 and 'sem conta' in g.inner_text('#app')
+        g.click('[data-ct=sem]');g.wait_for_selector('#entrada',state='detached');assert g.evaluate('Object.keys(S.cards).length')==1 and 'Criar conta ou entrar' in g.inner_text('#app')
         # conta por confirmar
         fs.u['b@x.pt']={'p':'12345678','c':False};g.click('[data-ct=abrir]');g.click('[data-ct=entrar]');g.fill('#en-mail','b@x.pt');g.fill('#en-pass','12345678');ir();geral('Falta confirmar');g.click('#en-re');g.wait_for_function("document.querySelector('#en-re').textContent.includes('s)')")
         g.click('[data-ct=atras]')

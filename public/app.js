@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.6';
+const VERSAO='2026-12-27.7';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -503,18 +503,7 @@ function rHistory(){
 function rMore(){
   const tabs=`<div class="nvt"><h1>Mais</h1>${nvSino()}</div><div class="seg stabs" role="tablist" style="margin-top:10px">${[['def','Definições'],['conq','Conquistas']].map(([k,l])=>`<button role="tab" data-act="mtab" data-t="${k}" aria-pressed="${(S.mtab||'def')===k}">${l}</button>`).join('')}</div>`;
   if(S.mtab==='conq')return tabs+rConquistas();
-  return tabs+`${ctCartao()}
-  ${avCartao()}${goCartao()}
-  ${tmCartao()}
-  ${idCartao()}
-  <div class="card2"><p><b>Valor das cartas</b> ${info('Valor das cartas','Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.')}<br><span class="note"><span class="prline">${priceLine()}</span></span></p><button class="btn alt wide" data-act="mktAll">Atualizar agora</button></div>
-  <div class="card2"><p><b>Histórico</b> ${info('Histórico','Todas as aquisições, da mais recente para a mais antiga.')}</p><button class="btn alt wide" data-act="nav" data-v="history">Ver histórico</button></div>
-  <div class="card2"><p><b>Coleções</b> ${info('Coleções','Podes ter várias coleções, cada uma com as suas cartas.')}<br><span class="note">Em uso: <b>${esc(colName())}</b></span></p><button class="btn alt wide" data-act="colsSheet">Gerir coleções</button></div>
-  <div class="card2"><p><b>Exportar</b> ${info('Exportar','Cópia (JSON): guarda tudo, incluindo as tuas fotos, para poderes repor mais tarde.\nFolha (CSV): abre as aquisições numa folha de cálculo. Não leva as fotos.')}</p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="exportJson">Cópia (JSON)</button><button class="btn alt" data-act="exportCsv">Folha (CSV)</button></div></div>
-  <div class="card2"><p><b>Importar</b> ${info('Importar','Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.')}</p><button class="btn alt wide" data-act="importSheet">Importar cópia</button></div>
-  <div class="card2"><p><b>Onde ficam os dados</b> ${info('Onde ficam os dados',(siOn()?'Neste aparelho e na tua conta, num servidor na União Europeia. Vão para a conta as cartas, os favoritos, as conquistas, o perfil e as cores da app'+(fnOn()?', e uma versão mais leve das fotos.':'.'):'Só neste navegador, neste aparelho. Não passam sozinhos para outro telemóvel ou computador.')+'\nA digitalização é feita no próprio aparelho.'+(siOn()&&fnOn()?'':'\nAs fotos ficam só neste aparelho.')+'\nNinguém mais vê os dados, a não ser a lista de trocas ou o perfil que decidires partilhar.\nExporta uma cópia de vez em quando: leva as cartas e as fotos.')}<br><span class="note">${siOn()?'Neste aparelho e na tua conta.':'Só neste aparelho. Exporta uma cópia de vez em quando.'}</span></p></div>
-  <div class="card2"><p><b>Fontes</b> ${info('Fontes',(CAT.ready?CAT.sets.length+' sets e '+CAT.sets.reduce((t,s)=>t+s.count,0).toLocaleString(LOC)+' cartas.\n':'')+'Catálogo do projeto Pokémon TCG (pokemontcg.io). Preços do Cardmarket e do TCGplayer através da TCGdex. Imagens da TCGdex e do Pokémon TCG.\nApp pessoal, sem ligação à Nintendo nem à The Pokémon Company.')}<br><span class="note">Versão ${VERSAO}</span></p></div>
-  <div class="card2"><button class="btn danger wide" data-act="wipe">Apagar todos os dados</button></div>`;
+  return tabs+rDef();
 }
 
 /* ---------- janelas ---------- */

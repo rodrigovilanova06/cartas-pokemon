@@ -50,7 +50,6 @@ function fnTexto(){
   if(FN.falta)return FN.est==='rede'?'Sem ligação. Fotos por guardar: '+FN.falta:FN.est==='erro'?'Não consegui guardar as fotos. Volto a tentar daqui a pouco.':'A guardar fotos… Faltam '+FN.falta;
   return FN.est==='ok'?'Fotos guardadas na conta.':'As fotos também vão para a conta.';
 }
-const fnBotao=()=>siOn()?`<button class="en-liga" data-act="fnMuda">${fnOn()?'Deixar de guardar as fotos na conta':'Guardar também as fotos na conta'}</button>`:'';
 /* quem já tinha conta leu que as fotos não saíam do aparelho: pergunta-se uma vez */
 async function fnPergunta(refs){
   if(!refs.size||FN.perg)return;let ha=false;for(const i of refs)if(await ft('readonly',o=>o.getKey(i))){ha=true;break}

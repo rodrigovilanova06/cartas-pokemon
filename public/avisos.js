@@ -27,14 +27,7 @@ async function avDesliga(){
   try{await soRpc('co_push_tirar',{p_endpoint:a.end})}catch(e){}
   try{const s=await(await navigator.serviceWorker.getRegistration()).pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
 }
-function avBotao(){
-  const e=avEstado();
-  if(e==='on')return'<button class="btn alt wide" data-act="avOff">Desligar neste aparelho</button>';
-  if(e==='off')return`<button class="btn wide" data-act="avOn"${AV.ocup?' disabled':''}>${AV.ocup?'Um momento…':'Ativar notificações'}</button>`;
-  return'';
-}
 const avTexto=()=>({on:'Ligadas neste aparelho.',off:'Desligadas neste aparelho.',negada:'Estão bloqueadas. Permite-as nas definições do telemóvel ou do navegador, para este site.',instalar:'No iPhone, primeiro tens de pôr a app no ecrã principal: Partilhar → Adicionar ao ecrã principal. Depois abre-a por lá.',nao:'Este navegador não tem notificações.'})[avEstado()];
-const avCartao=()=>siConta()?`<div class="card2"><p><b>Notificações</b> ${info('Notificações','Avisam-te de pedidos de amizade, pedidos aceites e mensagens privadas, mesmo com a app fechada. O texto das mensagens não aparece na notificação.')}<br><span class="note">${avTexto()}</span></p>${avBotao()}</div>`:'';
 /* convite nos Amigos, uma vez */
 const avConvite=()=>avEstado()==='off'&&!avLer().dep?`<div class="card2 avc"><p><b>Queres saber quando te pedem amizade ou te escrevem?</b></p><div class="btns" style="margin-top:0"><button class="btn alt" data-act="avDepois">Agora não</button><button class="btn" data-act="avOn"${AV.ocup?' disabled':''}>${AV.ocup?'Um momento…':'Ativar notificações'}</button></div></div>`:'';
 Object.assign(A,{
@@ -67,7 +60,6 @@ window.addEventListener('hashchange',avHash);avHash();
 if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&typeof e.data.ir==='string')avIr(e.data.ir)});
 
 /* ---------- quem gere a app ---------- */
-const goCartao=()=>{const e=coEu();return e&&e.gere?`<div class="card2"><p><b>Denúncias</b><br><span class="note">${e.den?'Por ver: '+e.den:'Não há denúncias por ver.'}</span></p><button class="btn alt wide" data-act="goDenuncias">Ver denúncias</button></div>`:''};
 Object.assign(A,{
   async goDenuncias(){
     let l;try{l=await soRpc('co_denuncias')}catch(e){return toast(soErro(e))}

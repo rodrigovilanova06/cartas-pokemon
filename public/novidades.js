@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.7',d:'2026-12-27',
+   pt:['Definições mais simples','As definições cabem agora em menos espaço, em quatro grupos: Conta, Aspeto, Cartas e Dados. As fotos na conta e as notificações ligam-se com um interruptor, e as explicações estão no (i).'],
+   en:['Simpler settings','Settings now take up less space, in four groups: Account, Appearance, Cards and Data. Photos in your account and notifications have an on/off switch, and explanations are in the (i).'],
+   es:['Ajustes más sencillos','Los ajustes ocupan ahora menos espacio, en cuatro grupos: Cuenta, Aspecto, Cartas y Datos. Las fotos en la cuenta y las notificaciones tienen un interruptor, y las explicaciones están en la (i).'],
+   fr:['Des réglages plus simples','Les réglages prennent moins de place, en quatre groupes : Compte, Apparence, Cartes et Données. Les photos dans le compte et les notifications ont un interrupteur, et les explications sont dans le (i).']},
   {v:'2026-12-27.6',d:'2026-12-27',
    pt:['Zoom nas cartas em 3D e verso de cristal','Toca duas vezes na carta em 3D, ou afasta dois dedos, para a ampliar. Mais dois toques ampliam ainda mais, e outros dois voltam ao normal. Com zoom, arrasta para veres todos os detalhes. O verso das cartas em 3D passa a ser uma pedra lapidada com PKM gravado ao meio. Gira a carta e vê a luz a saltar de faceta em faceta. A cor é a do tema que escolheste.'],
    en:['Zoom on 3D cards and a crystal back','Double-tap the 3D card, or spread two fingers, to zoom in. Double-tap again to zoom in more, and once more to go back. While zoomed in, drag to see every detail. The back of the 3D cards is now a cut gem with PKM engraved in the middle. Spin the card and watch the light jump from facet to facet. The colour is that of the theme you picked.'],
