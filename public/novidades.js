@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.1',d:'2026-12-27',
+   pt:['Encontrar trocas explica melhor','Quando ninguém encaixa contigo, vês quantas repetidas ofereces, quantas cartas procuras e em quantos sets. A tua lista também passa a ficar sempre atualizada quando usas mais do que um aparelho.'],
+   en:['Find trades explains more','When no one matches you, you see how many duplicates you offer, how many cards you are looking for and in how many sets. Your list also stays up to date when you use more than one device.'],
+   es:['Encontrar intercambios explica mejor','Cuando nadie encaja contigo, ves cuántas repetidas ofreces, cuántas cartas buscas y en cuántos sets. Tu lista también queda siempre actualizada cuando usas más de un dispositivo.'],
+   fr:['Trouver des échanges explique mieux','Quand personne ne correspond, tu vois combien de doubles tu proposes, combien de cartes tu cherches et dans combien de sets. Ta liste reste aussi à jour quand tu utilises plusieurs appareils.']},
   {v:'2026-12-26.9',d:'2026-12-26',
    pt:['Encontra com quem trocar','Em Comunidade → Trocas, a app mostra-te pessoas com repetidas que te faltam e a quem faltam as tuas. Escolhes as cartas e envias o pedido com a proposta. Começa desligado: só entra quem quiser.'],
    en:['Find people to trade with','In Community → Trades, the app shows you people with duplicates you need and who need yours. Pick the cards and send a request with your offer. It starts off: only those who want to take part do.'],

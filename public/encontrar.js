@@ -19,7 +19,7 @@ function tfNa(id,f){
 const tfCol=()=>{const t=(coEu()||{}).tf;return t&&store.cols.some(c=>c.id===t.col)?t.col:store.active};
 function tfLista(){
   const fora=new Set(coEu().tf.fora);
-  return tfNa(tfCol(),()=>{const tem=[],quer=[];trMeus().forEach(s=>trEstado(s).forEach((x,i)=>{const p=trPos(s)[i];if(!p.k.num)return;/* Unown ! e ?: sem número para comparar */if(x.extra)tem.push(tfCod(p));if(x.falta&&!fora.has(s.id))quer.push(tfCod(p))}));return{tem:tem.slice(0,4000),quer:quer.slice(0,8000)}});
+  return tfNa(tfCol(),()=>{const tem=[],quer=[];trMeus().forEach(s=>trEstado(s).forEach((x,i)=>{const p=trPos(s)[i];if(!p.k.num)return;/* Unown ! e ?: sem número para comparar */if(x.extra)tem.push(tfCod(p));if(x.falta&&!fora.has(s.id))quer.push(tfCod(p))}));return{tem:tem.slice(0,4000),quer:quer.slice(0,8000),sets:trMeus().filter(s=>!fora.has(s.id)).length}});
 }
 const tfErro=e=>/PGRST202|42883/.test(e&&e.code||'')?'Isto ainda não está disponível. Tenta mais tarde.':({mudou:'As cartas desta pessoa mudaram. Procura outra vez.',nao_ha:'Esta pessoa já não está nas trocas.'})[e&&e.message]||soErro(e);
 
@@ -27,8 +27,9 @@ const tfErro=e=>/PGRST202|42883/.test(e&&e.code||'')?'Isto ainda não está disp
 async function tfEstado(){const r=await soRpc('co_trocas_estado'),e=coEu();if(!e)return;e.tf=r?{col:r.col,fora:r.fora||[]}:null;coGrava()}
 async function tfPublica(){
   clearTimeout(TF.pt);TF.pt=0;const e=coEu();if(!e||!e.tf||!e.reg||!CAT.ready)return;
-  const l=tfLista(),a={p_col:tfCol(),p_fora:e.tf.fora,p_tem:l.tem,p_quer:l.quer},t=JSON.stringify(a),h=coHash(t)+'.'+t.length;if(e.tfH===h)return;
-  await soRpc('co_trocas_ligar',a);const x=coEu();if(x){x.tfH=h;coGrava()}
+  const l=tfLista();TF.num=l;
+  const a={p_col:tfCol(),p_fora:e.tf.fora,p_tem:l.tem,p_quer:l.quer},t=JSON.stringify(a),h=coHash(t)+'.'+t.length;if(TF.eh===e.id+h)return;/* só em memória: ao abrir a app envia-se sempre, porque outro aparelho pode ter deixado lá uma lista mais antiga */
+  await soRpc('co_trocas_ligar',a);TF.eh=e.id+h
 }
 /* quando a coleção muda (chamado por soVitrine) */
 function tfMarca(){const e=coEu();if(!e||!e.tf||TF.pt)return;TF.pt=setTimeout(()=>{TF.pt=0;if(soLigado())tfPublica().catch(()=>{})},8000)}
@@ -50,7 +51,7 @@ async function tfProcura(){
     const r=al&&!al.c.length?[]:await soRpc('co_trocas_procurar',{p_cartas:al?al.c:null});if(n!==TF.n)return;
     TF.res=r.map(x=>({...soP(x),r:x.r,d:x.d}));TF.est='';TF.h=Date.now();
   }catch(x){
-    if(n!==TF.n)return;if(x.message==='trocas_desligadas'){const y=coEu();if(y){y.tf=null;delete y.tfH;coGrava()}TF.est='';if(tfVisto())keepY(render);return}
+    if(n!==TF.n)return;if(x.message==='trocas_desligadas'){const y=coEu();if(y){y.tf=null;TF.eh='';coGrava()}TF.est='';if(tfVisto())keepY(render);return}
     TF.est=x.code==='rede'?'Sem ligação à internet.':tfErro(x);
   }
   tfDesenha();
@@ -61,7 +62,11 @@ function tfRes(){
   if(TF.est==='vai'&&!TF.res)return'<p class="note">A procurar…</p>';
   if(TF.est&&TF.est!=='vai')return`<p class="note">${TF.est}</p><button class="btn alt wide" data-act="tfOutra">Tentar de novo</button>`;
   const al=TF.alvo,l=TF.res||[];
-  if(!l.length)return`<div class="empty"><p>${al?'Ninguém tem repetidas as cartas que procuras.':'Ainda não há ninguém com trocas para ti. À medida que mais pessoas ligarem, aparecem aqui.'}</p></div>`;
+  if(!l.length){
+    const n=TF.num||{tem:[],quer:[],sets:0},li=(t,v)=>`<div class="strow"><span>${t}</span><b>${v}</b></div>`,nv='<button class="btn alt wide" data-act="tfOutra">Procurar de novo</button>';
+    if(al)return`<div class="empty"><p>Ninguém tem repetidas as cartas que procuras.</p></div>${nv}`;
+    return`<div class="card2 tfcx"><p><b>Ainda ninguém encaixa com as tuas cartas.</b></p>${li('Repetidas que ofereces',n.tem.length)}${li('Cartas que procuras',n.quer.length)}${li('Sets em que procuras',n.sets)}<p class="note">${n.tem.length?'':'Ainda não tens repetidas: conta como repetida a mesma carta, na mesma versão, duas vezes ou mais. '}Para duas pessoas se encontrarem, uma tem de ter repetida uma carta que falte à outra, na mesma versão, de um set que a outra já começou ou marcou como favorito.</p>${nv}</div>`;
+  }
   const cart=p=>[p.r?al&&!al.set?p.r===1?'Tem 1 das que procuras':`Tem ${p.r} das que procuras`:p.r===1?'Tem 1 que te falta':`Tem ${p.r} que te faltam`:'',p.d?p.d===1?'Falta-lhe 1 das tuas repetidas':`Faltam-lhe ${p.d} das tuas repetidas`:''].filter(Boolean);
   return`<div class="list${TF.est==='vai'?' tfvai':''}">${l.map(p=>`<button class="item tfp" data-act="tfAbre" data-id="${esc(p.id)}">${coAv(p)}<span class="t"><span class="tfn"><b data-cru>${esc(p.nome)}</b>${p.r&&p.d?'<i class="vc cofalta">Dá para os dois</i>':''}</span>${cart(p).map(t=>`<small>${t}</small>`).join('')}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}</div>`;
 }
@@ -94,11 +99,11 @@ function tfAjusta(){
   sets();const c=document.getElementById('tf-col');if(c)c.onchange=sets;
   $('#tf-sets').onchange=x=>{const id=x.target.dataset.tfset;if(id)fora[x.target.checked?'delete':'add'](id)};
   ok.onclick=async()=>{
-    const antes=e.tf,h=e.tfH;ok.disabled=true;ok.textContent='Um momento…';e.tf={col:col(),fora:[...fora].slice(0,400)};delete e.tfH;
+    const antes=e.tf;ok.disabled=true;ok.textContent='Um momento…';e.tf={col:col(),fora:[...fora].slice(0,400)};TF.eh='';
     try{await tfPublica();coGrava();closeSheet();TF.h=0;TF.res=null;TF.est='';render();toast(on?'Opções guardadas':'Já podes encontrar trocas')}
-    catch(x){e.tf=antes;e.tfH=h;coGrava();if(ok.isConnected){ok.disabled=false;ok.textContent=on?'Guardar':'Ligar'}toast(tfErro(x))}
+    catch(x){e.tf=antes;TF.eh='';coGrava();if(ok.isConnected){ok.disabled=false;ok.textContent=on?'Guardar':'Ligar'}toast(tfErro(x))}
   };
-  const no=$('#tf-nao');if(no)no.onclick=async()=>{no.disabled=true;try{await soRpc('co_trocas_desligar');clearTimeout(TF.pt);TF.pt=0;TF.n++;e.tf=null;delete e.tfH;delete e.tfProp;coGrava();TF.res=null;TF.est='';closeSheet();render();toast('Desligado. Já ninguém te encontra.')}catch(x){no.disabled=false;toast(tfErro(x))}};
+  const no=$('#tf-nao');if(no)no.onclick=async()=>{no.disabled=true;try{await soRpc('co_trocas_desligar');clearTimeout(TF.pt);TF.pt=0;TF.n++;e.tf=null;TF.eh='';delete e.tfProp;coGrava();TF.res=null;TF.est='';closeSheet();render();toast('Desligado. Já ninguém te encontra.')}catch(x){no.disabled=false;toast(tfErro(x))}};
 }
 
 /* ---------- troca com uma pessoa ---------- */
@@ -155,7 +160,7 @@ function tfVer(id){
   $('#tf-rec').onclick=vai($('#tf-rec'),false);$('#tf-ace').onclick=vai($('#tf-ace'),true);
 }
 Object.assign(A,{
-  tfAjusta(){tfAjusta()},tfOutra(){TF.est='';tfProcura()},tfAbre(t){t.disabled=true;tfAbre(t.dataset.id).finally(()=>{t.disabled=false})},tfVer(t){tfVer(t.dataset.id)},
+  tfAjusta(){tfAjusta()},tfOutra(){TF.est='';TF.eh='';TF.res=null;tfProcura()},tfAbre(t){t.disabled=true;tfAbre(t.dataset.id).finally(()=>{t.disabled=false})},tfVer(t){tfVer(t.dataset.id)},
   tfPerfil(){coVai('perfil',TR.o.tf.id)}
 });
 document.addEventListener('input',e=>{if(e.target.id==='tf-q'){TF.q=e.target.value;TF.n++;clearTimeout(TF.t);TF.t=setTimeout(tfProcura,450)}});

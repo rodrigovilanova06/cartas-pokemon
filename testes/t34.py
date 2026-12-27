@@ -34,8 +34,12 @@ with P() as p:
     r=abre('rui@x.pt','Rui',w=340,h=640,t='escuro',c={M+'3':2,M+'4':2,M+'1':1});e=abre('eva@x.pt','Eva',c={M+'7':2,M+'12':1})
     # desligado: não se aparece nem se procura, e nada foi para o servidor
     trocas(a);a.wait_for_function("coEu().tf===null");assert 'Está desligado' in a.inner_text('.tfcx') and not s.b.sql('select 1 from social.trocas');foto(a,'desligado')
-    a.click('[data-act=tfAjusta]');t=a.inner_text('#sheet');assert 'Nunca veem' in t and 'Delta Reign' in t and 'adulto' in t;foto(a,'ligar');a.click('#tf-ok');a.wait_for_selector('#tf-q');a.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda não há ninguém')")
+    a.click('[data-act=tfAjusta]');t=a.inner_text('#sheet');assert 'Nunca veem' in t and 'Delta Reign' in t and 'adulto' in t;foto(a,'ligar');a.click('#tf-ok');a.wait_for_selector('#tf-q');a.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda ninguém encaixa')")
     d=s.b.sql('select tem::text,quer::text from social.trocas')[0];assert 'segredo' not in d[0]+d[1] and d[0].count('me6.')==3 and '.77' not in d[0],d[0]
+    n=a.locator('#tf-res .strow b').all_inner_texts();assert n[0]=='3' and n[2]=='1' and int(n[1])>100,n;foto(a,'vazio')
+    # sets diferentes não encaixam; ao marcar o set como favorito, passam a encaixar
+    k=abre('kiko@x.pt','Kiko',c={'sv3pt5/25':1});liga(k);k.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda não tens repetidas')")
+    k.evaluate("S.sets.me6={id:'me6',catalog:true};persist()");k.click('[data-act=tfOutra]');k.wait_for_selector('.tfp');assert k.locator('.tfn b').all_inner_texts()==['Ana'];k.click('[data-act=tfAjusta]');k.click('#tf-nao');k.wait_for_selector('.tfcx')
     liga(r);liga(e);a.evaluate('tfProcura()');a.wait_for_selector('.tfp');foto(a,'lista')
     assert a.locator('.tfn b').all_inner_texts()==['Rui','Eva'],a.inner_text('#tf-res')
     assert a.evaluate("[...document.querySelectorAll('.tfp small')].every(e=>e.scrollWidth<=e.clientWidth)");l=a.locator('.tfp').first.inner_text();assert 'Tem 2 que te faltam' in l and 'Faltam-lhe 2 das tuas repetidas' in l and 'Dá para os dois' in l,l
@@ -58,6 +62,8 @@ with P() as p:
     trocas(a);a.click('[data-act=tfAjusta]');a.uncheck('[data-tfset=me6]');a.click('#tf-ok');a.wait_for_selector('#sheet',state='hidden');assert s.b.sql('select quer,fora from social.trocas where dono=%s',[s.id('ana@x.pt')])[0]==([],['me6']);a.click('[data-act=tfAjusta]');a.check('[data-tfset=me6]');a.click('#tf-ok');a.wait_for_selector('#sheet',state='hidden')
     # segundo aparelho da Ana: já sabe que está ligado
     a2=abre('ana@x.pt',i='fr',w=320,h=640);trocas(a2);a2.wait_for_selector('#tf-q');foto(a2,'fr');assert a2.evaluate("coEu().tf.fora.length")==0
+    # outro aparelho deixou lá uma lista antiga: ao procurar de novo, volta a ir a certa
+    s.b.sql("update social.trocas set tem='{}' where dono=%s",[s.id('ana@x.pt')]);a.evaluate("A.tfOutra()");a.wait_for_selector('.tfp');assert len(s.b.sql('select tem from social.trocas where dono=%s',[s.id('ana@x.pt')])[0][0])==2
     # bloquear: deixam de se encontrar
     e.evaluate(f"soRpc('co_bloquear',{{p_codigo:'{cod(a)}'}})");a.wait_for_timeout(100);a.evaluate('tfProcura()');a.wait_for_function("document.querySelectorAll('.tfp').length===1");assert 'Eva' not in a.inner_text('#tf-res')
     # sem internet diz o que se passa
