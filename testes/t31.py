@@ -37,7 +37,7 @@ with P() as p:
     nova('Trocas <b>é😀');a.evaluate("quickAdd('sv3pt5','25');quickAdd('sv3pt5','1');quickAdd('sv3pt5','1');quickAdd('sv3pt5','1');quickAdd('sv8','10');persist()");pub(a);assert vit('Ana')==so
     a.evaluate("S.view='comm';CO.pag='';render();coVai('perfil',coEu().id)");assert 'É assim' in a.inner_text('#app') and a.locator('.hstats b').all_inner_texts()==['3','4','1'];assert a.evaluate("Object.keys(S.cards).length")==3
     # mostrar: as duas, separadas por nome; repetidas só contam dentro de cada coleção
-    a.click('[data-act=colsSheet]');c=a.locator('.colam input');assert [x.is_checked() for x in c.all()]==[True,False];foto(a,'escolher');c.nth(1).check();a.wait_for_timeout(900);v=vit('Ana');assert v.count('-c.')==2 and 'Trocas' not in v,v;a.evaluate('closeSheet()')
+    a.click('[data-act=colsSheet]');c=a.locator('.olho');assert [x.get_attribute('aria-pressed') for x in c.all()]==['true','false'];foto(a,'escolher');c.nth(1).click();a.wait_for_timeout(900);v=vit('Ana');assert v.count('-c.')==2 and 'Trocas' not in v,v;a.evaluate('closeSheet()')
     assert a.locator('.hstats b').all_inner_texts()==['6','9','2'],a.locator('.hstats b').all_inner_texts()
     def ve():
         puxa(r);r.evaluate(f"CO.hist=[];coVai('perfil','{cod(a)}')");r.wait_for_timeout(400);return r.inner_text('#app')
@@ -46,14 +46,14 @@ with P() as p:
     r.locator('[data-act=coSet][data-c="1"]').last.click();r.wait_for_selector('.cogrid');assert r.locator('.cog').count() in(1,2);r.evaluate('closeSheet()')
     r.click('[data-act=coTroca]');r.wait_for_selector('#tr-prop',state='attached');r.evaluate("S.view='comm';closeSheet();render()")
     # esconder a principal: sai logo do servidor
-    a.evaluate('colsSheet()');a.locator('.colam input').first.uncheck();a.wait_for_timeout(900);v=vit('Ana');assert 'base1' not in v and 'sv8' in v and '-c.' not in v;t=ve();r.click('[data-t=col]');assert not r.locator('.cocn').count() and r.locator('#catlist .item').count()==2
+    a.evaluate('colsSheet()');a.locator('.olho').first.click();a.wait_for_timeout(900);v=vit('Ana');assert 'base1' not in v and 'sv8' in v and '-c.' not in v;t=ve();r.click('[data-t=col]');assert not r.locator('.cocn').count() and r.locator('#catlist .item').count()==2
     # apagar a visível não põe outra à mostra sozinha
-    a.evaluate('colsSheet()');a.click('[data-act=delCol]');a.click('#cf-yes');a.wait_for_function('store.cols.length===1');pub(a);assert vit('Ana')=='' and a.evaluate('store.cols[0].am')==0;assert 'não tem cartas à mostra' in ve()
+    a.evaluate('colsSheet()');a.click('.colg.cur [data-act=delCol]');a.click('#cf-yes');a.wait_for_function('store.cols.length===1');pub(a);assert vit('Ana')=='' and a.evaluate('store.cols[0].am')==0;assert 'não tem cartas à mostra' in ve()
     a.evaluate("S.view='comm';CO.pag='perfil';CO.id=coEu().id;render()");assert 'Nenhuma coleção está à mostra' in a.inner_text('#app');foto(a,'nenhuma')
     # perfil todo escondido: a escolha fica parada, com a explicação
-    a.evaluate("coEu().mostra=false;colsSheet()");assert a.locator('.colam input').first.is_disabled() and 'Escondeste' in a.inner_text('#sheet');foto(a,'parado')
+    a.evaluate("coEu().mostra=false;colsSheet()");assert a.locator('.olho').first.get_attribute('aria-disabled')=='true' and 'Escondeste' in a.get_attribute('#sheet .inf','data-txt');a.evaluate("document.querySelector('#sheet .olho').click()");assert a.evaluate('store.cols[0].am')==0 and 'Escondeste' in a.inner_text('#toast');foto(a,'parado')
     # sem perfil na Comunidade não aparece nada disto
-    e=abre('eva@x.pt');e.evaluate('colsSheet()');assert not e.locator('.colam').count()
+    e=abre('eva@x.pt');e.evaluate('colsSheet()');assert not e.locator('.olho').count()
     # a escolha passa entre aparelhos e versões antigas (sem o campo) só mostram a primeira
     x=a.evaluate("""()=>{const e={cols:[{id:'col',name:'A'},{id:'b',name:'B',am:1}],docs:{col:{sets:{},cards:{}},b:{sets:{},cards:{}}},T:{},falta:[]},m=siMapa(e);siAplica(e,{'col/col':{name:'A2',am:0},'col/b':{name:'B'}});return[m['col/col'],m['col/b'],store.cols,store.cols.map(colAm)]}""")
     assert x==[{'name':'A'},{'name':'B','am':1},[{'id':'col','name':'A2','am':0},{'id':'b','name':'B'}],[False,False]],x

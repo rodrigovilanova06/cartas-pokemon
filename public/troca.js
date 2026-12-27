@@ -58,14 +58,13 @@ function trAbrir(){
   if(!CAT.ready)return toast('O catálogo ainda está a carregar. Tenta daqui a pouco.');
   const l=trMeus();TR.sets=new Set(l.map(s=>s.id));
   let extra=0;const linhas=l.map(s=>{const e=trEstado(s);extra+=e.reduce((t,x)=>t+x.extra,0);const f=e.filter(x=>x.falta).length;return`<label class="trset"><input type="checkbox" data-trset="${esc(s.id)}" checked><span class="t"><b>${esc(s.name)}</b><small>${f?(f===1?'Falta 1':'Faltam '+f):'Completo'}</small></span></label>`}).join('');
-  openSheet(`<h3>Trocar com alguém</h3>
+  openSheet(`${XF}<h3>Trocar com alguém</h3>
   <div class="btns trler"><button class="btn alt" data-act="trCam">📷 Ler QR</button><button class="btn alt" data-act="trColar">Colar link</button></div>
   ${l.length?`<h2>A minha lista ${info('Trocar com alguém','Mostra o QR ou envia o link. A outra pessoa abre-o e vê logo o que podem trocar.\nVai tudo dentro do link: quem o tiver consegue ver a lista.')}</h2><p class="note">Leva só o nome que puseres aqui, ${extra?(extra===1?'a tua carta repetida':'as tuas '+extra+' repetidas')+' com o valor, ':''}e o que te falta nos sets marcados.</p>
   <label class="fld"><span>O teu nome (opcional)</span><input id="tr-nome" maxlength="30" value="${esc(trNome())}" placeholder="ex.: João" autocomplete="off"></label>
   <div id="tr-qr" class="trqr"></div>
   <div class="btns"><button class="btn" data-act="trEnviar">Enviar link</button><button class="btn alt" data-act="trCopiar">Copiar link</button></div>
-  <h2>Procuro cartas destes sets</h2><div class="list">${linhas}</div>`:'<div class="empty"><p>Para partilhares a tua lista, regista primeiro as tuas cartas ou marca um set como favorito.</p></div>'}
-  <div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  <h2>Procuro cartas destes sets</h2><div class="list">${linhas}</div>`:'<div class="empty"><p>Para partilhares a tua lista, regista primeiro as tuas cartas ou marca um set como favorito.</p></div>'}`);
   if(l.length)trQr();
 }
 async function trQr(){
@@ -112,14 +111,14 @@ function trMostra(o,recebo,dou){
   Object.assign(TR,{o,recebo,dou});if(o.tf)TR.com=o.tf.id;
   const quem=o.nome||'a outra pessoa',vazio=!o.tf&&!owned().length;
   const lista=(l,k)=>l.map((x,i)=>{const p=trPos(x.s)[x.i];return`<label class="trrow"><input type="checkbox" data-trk="${k}" data-i="${i}">${cardMini(x.s,p.k.num,true,p.k.rarity)}<span class="t"><b>${esc(p.k.name)}</b><small>#${esc(p.k.num)} · ${esc(x.s.name)}${x.novo?' · set novo para ti':''}</small><small>${esc(p.f)}</small></span><span class="r">${x.cent?'≈ '+eur(x.cent/100):x.cent===undefined?'':'Sem valor'}</span></label>`}).join('');
-  openSheet(`<h3>Troca com ${esc(quem)}</h3>
+  openSheet(`${XF}<h3>Troca com ${esc(quem)}</h3>
   ${vazio?`<div class="card2"><p><b>Ainda não há cartas neste navegador</b></p><p class="note">Se tens a app no ecrã principal do telemóvel, as tuas cartas estão lá. Copia o link, abre a app e escolhe Comunidade → Trocas → Trocar com alguém → Colar link.</p><button class="btn wide" data-act="trCopiarRec">Copiar este link</button></div>`:''}
   ${o.outra?'<p class="note">Alguns sets não puderam ser comparados, porque as duas apps têm versões diferentes.</p>':''}
   <h2>Podes receber (${TR.recebo.length})</h2>${TR.recebo.length?`<div class="list">${lista(TR.recebo,'recebo')}</div>`:'<p class="note">Não tem repetida nenhuma carta que te falte.</p>'}
   <h2>Podes dar (${TR.dou.length})</h2>${TR.dou.length?`<div class="list">${lista(TR.dou,'dou')}</div>`:'<p class="note">Não tens repetida nenhuma carta das que procura.</p>'}
   <div class="trsoma" id="tr-soma"></div>
   ${TR.recebo.length+TR.dou.length?'<div class="btns"><button class="btn" id="tr-prop" data-act="trProposta">'+(o.tf&&!soAmigo(o.tf.id)?'Pedir amizade com esta proposta':'Enviar proposta')+'</button></div>':''}${o.tf?'<p class="note">Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.</p>':''}
-  <div class="btns">${o.tf?'<button class="btn alt" data-act="tfPerfil">Ver perfil</button>':vazio?'':'<button class="btn alt" data-act="trVolta">Enviar a minha lista</button>'}<button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  <div class="btns">${o.tf?'<button class="btn alt" data-act="tfPerfil">Ver perfil</button>':vazio?'':'<button class="btn alt" data-act="trVolta">Enviar a minha lista</button>'}</div>`);
   trSoma();
 }
 function trSoma(){

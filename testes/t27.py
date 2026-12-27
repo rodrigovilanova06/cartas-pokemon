@@ -79,8 +79,8 @@ with P() as p:
     # coleções: criar, renomear, apagar com carta nova do outro lado
     g.evaluate("(()=>{store.cols.push({id:'c2',name:'Do João'});switchCol('c2');quickAdd('base1','7')})()");sinc(g);sinc(h);assert h.evaluate("store.cols.map(c=>c.name).join()")=='A minha coleção,Do João' and h.evaluate('store.active')=='col'
     h.evaluate("switchCol('c2')");assert 'base1_7' in copias(h);h.evaluate("quickAdd('base1','8')")
-    g.click('#nav [data-v=more]');g.click('[data-act=colsSheet]');g.click('[data-act=delCol]');assert 'da conta' in g.inner_text('#sheet');g.click('#cf-yes');sinc(g);sinc(h);assert list(copias(h))==['base1_8'];sinc(g);assert g.evaluate("store.cols.length")==2 and h.evaluate("store.cols.length")==2
-    h.evaluate("A.delCol()");h.click('#cf-yes');sinc(h);sinc(g);assert g.evaluate("store.cols.length")==1 and h.evaluate('store.active')=='col'
+    g.click('#nav [data-v=more]');g.click('[data-act=colsSheet]');g.click('.colg.cur [data-act=delCol]');assert 'da conta' in g.inner_text('#sheet');g.click('#cf-yes');sinc(g);sinc(h);assert list(copias(h))==['base1_8'];sinc(g);assert g.evaluate("store.cols.length")==2 and h.evaluate("store.cols.length")==2
+    h.evaluate("colsSheet()");h.click('.colg.cur [data-act=delCol]');h.click('#cf-yes');sinc(h);sinc(g);assert g.evaluate("store.cols.length")==1 and h.evaluate('store.active')=='col'
     # com um registo aberto nada muda por baixo
     g.evaluate("quickAdd('base1','9')");sinc(g);h.evaluate("openAdd({setId:'base1'})");h.evaluate('siSinc()');assert 'base1_9' not in copias(h);h.evaluate('closeSheet()');sinc(h);assert 'base1_9' in copias(h)
     # duas janelas do mesmo aparelho: a que está atrasada não apaga o que chegou à outra

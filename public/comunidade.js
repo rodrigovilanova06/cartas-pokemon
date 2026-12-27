@@ -207,9 +207,9 @@ function coAddSheet(){
 async function coQrSheet(){
   const eu=coEu();if(!CAT.ready)return;
   const url=coLink(true);
-  openSheet(`<h3>O meu código de amigo ${info('Como usar o código','A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR ou escreve o código. Depois tens de aceitar o pedido dela.')}</h3><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
+  openSheet(`${XF}<h3>O meu código de amigo ${info('Como usar o código','A outra pessoa abre a app, vai a Comunidade → Amigos → Adicionar e lê este QR ou escreve o código. Depois tens de aceitar o pedido dela.')}</h3><div id="co-qr" class="trqr"></div><p class="cocodg">${coFmt(eu.id)}</p>
   <p class="note">Leva só o teu nome e o código. Não leva o email.</p>
-  <div class="btns"><button class="btn" id="co-env">Enviar link</button><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+  <div class="btns"><button class="btn" id="co-env">Enviar link</button></div>`);
   document.getElementById('co-env').onclick=()=>trPartilhar({title:'PKM Community',text:'Adiciona-me como amigo na PKM Community:',url},'Link copiado');
   trDesenhaQr('co-qr',url,'O meu código QR de amigo');
 }
@@ -243,9 +243,9 @@ Object.assign(A,{
   coPedir(t){const s=CAT.byId[t.dataset.s],x=trPos(s)[+t.dataset.i],id=CO.id,m=tx(`Olá! Tens repetida a carta ${x.k.name} #${x.k.num} (${s.name}, ${x.f}). Queres trocar?`);if(!soAmigo(id))return;CO.rasc[id]=m;coVai('dm',id);setTimeout(()=>{const i=document.getElementById('co-txt');if(i)i.focus()},50)},
   coSet(t){
     const p=coPessoa(CO.id),{s,q}=p.cols[+t.dataset.c].col[+t.dataset.i],pos=trPos(s),by=new Map();q.forEach((n,i)=>{if(n)by.set(pos[i].k,(by.get(pos[i].k)||0)+n)});
-    openSheet(`<h3>${esc(s.name)}</h3><p class="note">${by.size} cartas de ${esc(p.nome)}</p><div class="cogrid">${[...by].map(([k,n])=>`<span class="cog">${cardMini(s,k.num,true,k.rarity)}${n>1?`<i>×${n}</i>`:''}<small>#${esc(k.num)}</small></span>`).join('')}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+    openSheet(`${XF}<h3>${esc(s.name)}</h3><p class="note">${by.size} cartas de ${esc(p.nome)}</p><div class="cogrid">${[...by].map(([k,n])=>`<span class="cog">${cardMini(s,k.num,true,k.rarity)}${n>1?`<i>×${n}</i>`:''}<small>#${esc(k.num)}</small></span>`).join('')}</div>`);
   },
-  coMais(){const id=CO.id,am=soAmigo(id),p=coPessoa(id);openSheet(`<h3 data-cru>${esc(p.nome)}</h3><div class="list">${am?`<button class="item" data-act="coTira" data-id="${esc(id)}"><span class="t">Remover dos amigos</span></button>`:''}<button class="item" data-act="coBloq" data-id="${esc(id)}"><span class="t">Bloquear</span></button><button class="item" data-act="coDenP" data-id="${esc(id)}"><span class="t">Denunciar</span></button></div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`)},
+  coMais(){const id=CO.id,am=soAmigo(id),p=coPessoa(id);openSheet(`${XF}<h3 data-cru>${esc(p.nome)}</h3><div class="list">${am?`<button class="item" data-act="coTira" data-id="${esc(id)}"><span class="t">Remover dos amigos</span></button>`:''}<button class="item" data-act="coBloq" data-id="${esc(id)}"><span class="t">Bloquear</span></button><button class="item" data-act="coDenP" data-id="${esc(id)}"><span class="t">Denunciar</span></button></div>`)},
   coTira(t){const id=t.dataset.id,p=coPessoa(id);confirmSheet('Remover '+p.nome+'?','Deixam de ser amigos e a conversa sai do teu lado.','Remover',async()=>{closeSheet();if(await soFaz('co_remover',{p_codigo:id})){CO.pag='';CO.hist=[];render()}})},
   coBloq(t){coBloquear(t.dataset.id)},coDenP(t){coDenuncia(t.dataset.id)},
   async coDen(t){
@@ -256,7 +256,7 @@ Object.assign(A,{
   },
   coMsg(t){
     const o=t.dataset.o,m=coAcha(o,t.dataset.id);if(!m||m.x)return;const meu=m.de===coEu().id,b=(a,l)=>`<button class="item" data-act="${a}" data-o="${esc(o)}" data-id="${esc(m.id)}" data-p="${esc(m.de)}"><span class="t">${l}</span></button>`;
-    openSheet(`<h3>${meu?'A tua mensagem':esc((coPessoa(m.de)||{nome:'Mensagem'}).nome)}</h3><p class="cocit">${esc(m.t)}</p><div class="list">${m.erro?b('soOutra','Tentar outra vez'):''}${b('coCopia','Copiar texto')}${meu?b('coPart','Enviar por outra app')+(m.pend&&!m.erro?'':b('coApaga',m.erro?'Apagar':o==='chat'?'Apagar para todos':'Apagar para os dois')):(o==='chat'&&coEu().gere?b('coApaga','Apagar para todos'):'')+b('coDenM','Denunciar mensagem')}${meu?'':`<button class="item" data-act="coBloq" data-id="${esc(m.de)}"><span class="t">Bloquear pessoa</span></button>`}</div><div class="btns"><button class="btn alt" data-act="closeSheet">Fechar</button></div>`);
+    openSheet(`${XF}<h3>${meu?'A tua mensagem':esc((coPessoa(m.de)||{nome:'Mensagem'}).nome)}</h3><p class="cocit">${esc(m.t)}</p><div class="list">${m.erro?b('soOutra','Tentar outra vez'):''}${b('coCopia','Copiar texto')}${meu?b('coPart','Enviar por outra app')+(m.pend&&!m.erro?'':b('coApaga',m.erro?'Apagar':o==='chat'?'Apagar para todos':'Apagar para os dois')):(o==='chat'&&coEu().gere?b('coApaga','Apagar para todos'):'')+b('coDenM','Denunciar mensagem')}${meu?'':`<button class="item" data-act="coBloq" data-id="${esc(m.de)}"><span class="t">Bloquear pessoa</span></button>`}</div>`);
   },
   coCopia(t){copy(coAcha(t.dataset.o,t.dataset.id).t,'Copiado',true);closeSheet()},
   coPart(t){const x=coAcha(t.dataset.o,t.dataset.id).t;closeSheet();trPartilhar({text:x},'Mensagem copiada',true)},
