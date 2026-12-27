@@ -50,7 +50,7 @@ function casar(nome,fundo,sets){
   });
   out.sort((a,b)=>b.sc-a.sc||String(b.s.date).localeCompare(String(a.s.date)));
   const t=out[0],u=out[1];
-  return{lista:out.slice(0,16),certo:!!t&&t.par&&t.v>=.75&&(!u||t.sc-u.sc>=.8),bom:!!t&&(t.par||t.sc>=7)};
+  return{lista:out.slice(0,16),mais:out.slice(0,120),certo:!!t&&t.par&&t.v>=.75&&(!u||t.sc-u.sc>=.8),bom:!!t&&(t.par||t.sc>=7)};
 }
 /* ---------- imagem ---------- */
 let _tw=null,_prog=()=>{};
@@ -86,17 +86,20 @@ function faixa(src,x,y,w,h,larg,bin){
   g.putImageData(im,0,0);return c;
 }
 /* src: canvas já recortado à carta (ou foto inteira, se solta=true) */
-async function lerCartaFoto(src,sets,solta,aviso){
-  const w=await carregarLeitor(),nome=[],fundo=[];let psm='';
+/* onde costuma estar o número numa carta endireitada: faixas estreitas, lidas em centésimos de segundo */
+const ONDE=[[.13,.9,.24,.06],[.13,.922,.26,.06],[.03,.922,.3,.06],[.68,.922,.3,.06],[.68,.9,.3,.06]];
+async function lerCartaFoto(src,sets,solta,aviso,direita){
+  const w=await carregarLeitor(),nome=[],fundo=[],perto=[];/* perto não segue em `fundo`: as faixas sobrepõem-se e não valem como leituras independentes */let psm='';
   const oc=async(c,m)=>{if(psm!==m){await w.setParameters({tessedit_pageseg_mode:m});psm=m}return(await w.recognize(c)).data.text||''};
   let r={lista:[],certo:false,bom:false};
-  const ver=()=>{const q=casar(nome,fundo,sets);if(q.certo||!r.certo)r=q;return r.certo};
+  const ver=()=>{const q=casar(nome,fundo.concat(perto),sets);if(q.certo||!r.certo)r=q;return r.certo};
   const fim=()=>({...r,nome,fundo});
   if(!solta){
     /* faixas com folga: a carta pode estar um pouco descaída ou mais pequena do que a moldura */
     for(const b of[0,1,-1]){
       aviso&&aviso(b?'A confirmar…':'A ler a carta…');
       nome.push(await oc(faixa(src,.03,.03,.94,.13,1300,b),'6'));
+      if(direita&&!b)for(const v of[1,-1])for(const f of ONDE){const t=await oc(faixa(src,...f,700,v),'7');if(/\d/.test(t)){perto.push(t);if(ver())return fim()}}
       fundo.push(await oc(faixa(src,.02,.86,.5,.13,1500,b),b?'11':'6'));
       if(ver())return fim();
       fundo.push(await oc(faixa(src,.48,.86,.5,.13,1500,b),b?'11':'6'));

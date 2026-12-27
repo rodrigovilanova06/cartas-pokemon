@@ -50,7 +50,7 @@ with P() as p:
         # digitalizar e rever
         g.evaluate("scAbrir()");g.wait_for_timeout(500);ve('camara')
         g.evaluate("""()=>{const s=CAT.byId.sv3pt5,k=s.cards[0],b={lista:[],s:null,k:null,fin:'',conf:false,sin:null,A:null,url:'',st:'ok',lido:{}};
-          SC.q=[{...b,id:'a',s,k,fin:'Normal',conf:true,sin:{est:'alerta',raz:['O desenho não corresponde à imagem oficial desta carta.']}},{...b,id:'b',s,k,fin:'Normal',sin:{est:'ok',raz:[]}},{...b,id:'f',s,k,fin:'Normal',sin:{est:'nao',raz:[]}},{...b,id:'c',st:'erro'},{...b,id:'d'},{...b,id:'e',st:'ler'}];scRever()}""");ve('rever')
+          SC.q=[{...b,id:'a',s,k,fin:'Normal',conf:true,sin:{est:'alerta',raz:['O desenho não corresponde à imagem oficial desta carta.']}},{...b,id:'b',s,k,fin:'Normal',sin:{est:'ok',raz:[]}},{...b,id:'f',s,k,fin:'Normal',sin:{est:'nao',raz:[]}},{...b,id:'c',st:'erro'},{...b,id:'d'},{...b,id:'e',st:'ler'}];scRever()}""");ve('rever');g.evaluate("(()=>{const fl={id:'z',W:100,H:140,url:'',certas:1};SC.q.forEach((e,i)=>{e.fl=fl;e.n=i+1;e.F=[[1,1],[9,1],[9,9],[1,9]]});scLista()})()");ve('rever folha');[(g.locator('#sclista .inf').nth(n).click(),ve('rever info'),g.click('#inf-ok')) for n in(0,1)]
         t=g.inner_text('#sclista');assert not re.search(r'Confirma primeiro| é ',t),t
         g.evaluate("scEscolher(SC.q[0])");ve('escolher');g.evaluate("SC.q=[];scSair()")
         # comunidade

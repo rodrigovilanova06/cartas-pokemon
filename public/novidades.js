@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.9',d:'2026-12-27',
+   pt:['Digitaliza várias cartas de uma vez','Põe as cartas lado a lado, por exemplo 9, e tira uma só foto. A app recorta, identifica e analisa cada carta em separado. Na câmara, toca no símbolo da grelha. Na galeria, a app percebe sozinha.'],
+   en:['Scan several cards at once','Lay your cards side by side, for example 9, and take a single photo. The app crops, identifies and checks each card on its own. In the camera, tap the grid symbol. With gallery photos, the app works it out by itself.'],
+   es:['Digitaliza varias cartas a la vez','Pon las cartas una al lado de otra, por ejemplo 9, y haz una sola foto. La app recorta, identifica y analiza cada carta por separado. En la cámara, toca el símbolo de la cuadrícula. Con fotos de la galería, la app lo detecta sola.'],
+   fr:['Numérise plusieurs cartes à la fois','Pose les cartes côte à côte, par exemple 9, et prends une seule photo. L\'app recadre, identifie et analyse chaque carte séparément. Dans l\'appareil photo, touche le symbole de la grille. Avec une photo de la galerie, l\'app le détecte seule.']},
   {v:'2026-12-27.8',d:'2026-12-27',
    pt:['Trocas e registo das cópias mais limpos','No registo de uma cópia, a caneta edita, a seta volta à carta e o caixote do lixo apaga. Em Comunidade → Trocas, a roda dentada abre as opções e o símbolo ao lado das tuas repetidas copia a lista.'],
    en:['Cleaner trades and copy records','In a copy record, the pen edits, the arrow goes back to the card and the bin deletes. In Community → Trades, the gear opens the options and the symbol next to your duplicates copies the list.'],

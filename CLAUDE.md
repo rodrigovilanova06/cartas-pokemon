@@ -13,7 +13,7 @@ A Vercel publica `public/` a cada push na branch `main`. Não há build. As cont
 - Textos no código sempre em português de Portugal, a tratar por tu; traduções em `tools/textos.txt`.
 
 ## Ficheiros
-- `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/recorte.js`: cantos, endireitar e recortar com 2 mm, comparação com a imagem oficial. `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
+- `public/app.js`: app, contagens, coleção, cópias. `public/camara.js` e `public/ler.js`: digitalização (OCR local). `public/varias.js`: várias cartas numa foto. `public/recorte.js`: cantos, endireitar e recortar com 2 mm, comparação com a imagem oficial. `public/precos.js`: preços TCGdex. `public/troca.js`: trocas por link ou QR (bibliotecas em `public/qr/`).
 - `public/catalog.json`: gerado por `tools/build_catalog.py`; não editar à mão. `.github/workflows/catalogo.yml` atualiza-o todos os dias; `tools/verificar_catalogo.py` impede publicar um catálogo que perca sets, cartas ou versões. Estas publicações não mexem em `VERSAO`: a app lê o catálogo sempre que abre.
 
 ## Decisões do dono
@@ -61,4 +61,6 @@ A Vercel publica `public/` a cada push na branch `main`. Não há build. As cont
 - Os nomes das eras, sets, cartas e versões vêm sempre do catálogo (`nomesOficiais`) e não se editam. Só os sets pessoais antigos têm nomes livres.
 - Não há campo «Onde / com quem»; o que já estava escrito (`a.from`) mantém-se nos dados, na lista das cópias e na folha exportada.
 - Digitalizar é em série: as fotos todas primeiro, depois rever e escolher a versão de cada carta, e só então entram na coleção.
+- Várias cartas na mesma foto (`public/varias.js`, teste t40): na câmara escolhe-se com dois símbolos (uma carta, grelha); na galeria a app descobre sozinha. `acharVarias` encontra até 24 cartas e cada uma passa a ser uma entrada normal (`e.fl` = a foto, `e.n` = número nela), com recorte, leitura, análise e foto próprios. Em cima da lista fica a foto com os contornos numerados: verde certa, amarelo por confirmar, vermelho alerta; o + junta à mão uma que faltou. Se o número não se ler, compara-se o desenho com as imagens oficiais das cartas com o mesmo nome (`scImagem`).
+- Ao rever, só o alerta de carta falsa mostra o texto todo; nos outros casos a explicação está no (i).
 - O aviso de carta falsa mostra só sinais de alerta. Nunca escrever que uma carta é verdadeira: uma foto não o prova.

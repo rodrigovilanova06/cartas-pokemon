@@ -603,3 +603,15 @@ button.dfm::after{content:"";position:absolute;inset:0}button.dfm:focus-visible{
 .pfx.cpe{right:62px}.pfx.cpv{right:auto;left:12px}.pfx .simb{margin:auto}.cpe{color:var(--acc)!important}
 #sheet .cpl .cnome{padding:0 100px 0 48px}#sheet .cpl .rcarta,#sheet .cpl .cera{padding-left:48px}
 .cpb{align-items:center}.cpb .simbt{color:var(--warn);width:48px}.tfcab .simbt{margin-right:-8px;color:var(--acc)}.tfcab h1{margin:0}
+/* digitalizar várias cartas na mesma foto */
+.scframe{top:calc(50% - 22px)}
+.scframe.grade{width:min(90vw,calc((100dvh - 270px)*.716));background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(255,255,255,.6) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.6) 0 calc(66.66% + 1px),transparent 0),linear-gradient(transparent calc(33.33% - 1px),rgba(255,255,255,.6) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.6) 0 calc(66.66% + 1px),transparent 0)}
+.scmodo{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));z-index:2;display:flex;gap:2px;padding:2px;border-radius:99px;background:rgba(0,0,0,.55)}
+.scmodo button{width:48px;height:40px;display:grid;place-items:center;border:0;border-radius:99px;background:none;color:#fff}.scmodo [aria-pressed=true]{background:#fff;color:#111}
+.sctip{top:calc(66px + env(safe-area-inset-top));right:16px;font-size:14px;z-index:1}
+.scfl{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:8px 12px 12px;margin-bottom:12px}.scfh{display:flex;align-items:center;justify-content:space-between}.scfh .simbt{color:var(--acc);margin-right:-8px}
+.scfi{position:relative;margin:0 auto;border-radius:10px;overflow:hidden}.scfi img,.scfi svg{position:absolute;inset:0;width:100%;height:100%}
+.scfi g{cursor:pointer}.scfi polygon{fill:transparent;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}.scfi circle{fill:rgba(0,0,0,.72)}.scfi text{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.scfi .bom polygon{stroke:#35c46a}.scfi .duv polygon{stroke:#ffb020}.scfi .mau polygon{stroke:#ff3b2f}.scfi .bom circle{fill:#14743a}.scfi .duv circle{fill:#8a5300}.scfi .mau circle{fill:#b3261e}
+.scft{position:relative}.scn{position:absolute;left:4px;top:4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:rgba(0,0,0,.75);color:#fff;font:700 13px/22px inherit;font-style:normal;font-size:13px;line-height:22px;text-align:center}
+#scsum:empty{display:none}.scmf{color:var(--warn)}

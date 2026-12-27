@@ -1039,3 +1039,21 @@ Abre as aquisições numa folha de cálculo (CSV). Não leva as fotos.|Opens you
 O que os outros veem|What others see|Lo que ven los demás|Ce que voient les autres
 Os outros veem o teu nome na Comunidade e só as cartas que encaixam com as deles: repetidas tuas que lhes faltam, e cartas que te faltam e que eles têm repetidas.|Others see your Community name and only the cards that match theirs: duplicates of yours they are missing, and cards you are missing that they have as duplicates.|Los demás ven tu nombre en la Comunidad y solo las cartas que encajan con las suyas: repetidas tuyas que les faltan y cartas que te faltan y que ellos tienen repetidas.|Les autres voient ton nom dans la Communauté et seulement les cartes qui correspondent aux leurs : tes doubles qui leur manquent, et les cartes qui te manquent et qu'ils ont en double.
 Nunca veem o teu email, preços, notas ou fotos. Só te encontra quem também ligar. Podes desligar quando quiseres.|They never see your email, prices, notes or photos. Only people who also turn this on can find you. You can turn it off whenever you like.|Nunca ven tu correo, precios, notas ni fotos. Solo te encuentra quien también lo active. Puedes desactivarlo cuando quieras.|Ils ne voient jamais ton email, tes prix, tes notes ni tes photos. Seuls ceux qui l'activent aussi peuvent te trouver. Tu peux désactiver quand tu veux.
+Cartas por foto|Cards per photo|Cartas por foto|Cartes par photo
+Uma carta por foto|One card per photo|Una carta por foto|Une carte par photo
+Várias cartas na mesma foto|Several cards in one photo|Varias cartas en la misma foto|Plusieurs cartes sur une photo
+Põe as cartas lado a lado, sem se taparem, e tira a foto de cima.|Lay the cards side by side, without overlapping, and take the photo from above.|Pon las cartas una al lado de otra, sin taparse, y haz la foto desde arriba.|Pose les cartes côte à côte, sans chevauchement, et prends la photo du dessus.
+Não mexas o telemóvel…|Hold your phone still…|No muevas el móvil…|Ne bouge pas le téléphone…
+A procurar as cartas…|Looking for the cards…|Buscando las cartas…|Recherche des cartes…
+Não encontrei as cartas. Põe-nas direitas, com um pequeno espaço entre elas, num fundo liso.|I couldn't find the cards. Lay them straight, with a small gap between them, on a plain background.|No encontré las cartas. Ponlas rectas, con un pequeño espacio entre ellas, sobre un fondo liso.|Je n'ai pas trouvé les cartes. Pose-les droites, avec un petit espace entre elles, sur un fond uni.
+{n} cartas encontradas|{n} cards found|{n} cartas encontradas|{n} cartes trouvées
+1 carta nesta foto|1 card in this photo|1 carta en esta foto|1 carte sur cette photo
+{n} cartas nesta foto|{n} cards in this photo|{n} cartas en esta foto|{n} cartes sur cette photo
+Foto com várias cartas|Photo with several cards|Foto con varias cartas|Photo avec plusieurs cartes
+Juntar uma carta que faltou|Add a card that was missed|Añadir una carta que faltó|Ajouter une carte oubliée
+Carta {n}|Card {n}|Carta {n}|Carte {n}
+1 pode ser falsa|1 may be fake|1 puede ser falsa|1 est peut-être fausse
+{n} podem ser falsas|{n} may be fake|{n} pueden ser falsas|{n} sont peut-être fausses
+1 por confirmar|1 to confirm|1 por confirmar|1 à confirmer
+{n} por confirmar|{n} to confirm|{n} por confirmar|{n} à confirmer
+Para confirmares à mão:|To check by hand:|Para comprobarlo a mano:|Pour vérifier à la main :
