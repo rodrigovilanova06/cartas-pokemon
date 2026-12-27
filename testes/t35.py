@@ -28,10 +28,26 @@ with P() as p:
             g.wait_for_timeout(150);foto('roda');assert v('ry')>a+35 and v('rx')<0;T('touchEnd',[]);g.wait_for_timeout(200);e=v('ry');g.wait_for_timeout(200);assert v('ry')==e  # parou antes de largar: não desliza
             T('touchStart',[(cx-20,cy)]);T('touchStart',[(cx-20,cy),(cx+20,cy)])
             for i in range(1,9):T('touchMove',[(cx-20-6*i,cy),(cx+20+6*i,cy)]);g.wait_for_timeout(12)
-            assert v('z')>1.8 and v('ry')==e;foto('perto');T('touchEnd',[]);g.wait_for_timeout(500)
-            g.touchscreen.tap(cx,cy);g.touchscreen.tap(cx,cy);g.wait_for_timeout(1200);assert v('z')==1 and v('ry')%360==0 and v('rx')==0
+            assert v('z')>1.8 and g.locator('.perto').count()==1;T('touchEnd',[]);g.wait_for_timeout(900);assert v('ry')%180==0 and v('rx')==0  # ampliada fica direita
+            # percorre a carta toda: cada canto chega ao ecrã e não passa dele
+            def puxa(dx,dy):
+                for _ in range(6):
+                    T('touchStart',[(cx,cy)])
+                    for i in range(1,9):T('touchMove',[(cx+dx*i/8,cy+dy*i/8)])
+                    g.wait_for_timeout(120);T('touchEnd',[])
+                g.wait_for_timeout(300)
+            zz=v('z')
+            for sx,sy in((1,1),(-1,1),(-1,-1),(1,-1)):
+                puxa(sx*140,sy*140);r=g.locator('.c3c').bounding_box();foto(f'canto{sx}{sy}');assert abs((r['x'] if sx>0 else r['x']+r['width'])-(20 if sx>0 else w-20))<3 and abs((r['y'] if sy>0 else r['y']+r['height'])-(76 if sy>0 else h-28))<3,(sx,sy,r);assert v('z')==zz and v('ry')%180==0
+            assert g.evaluate("Math.abs(document.querySelector('.c3c').offsetWidth/document.querySelector('.c3c').getBoundingClientRect().width-1)<.02")  # nítida: tamanho verdadeiro, não esticada
+            g.touchscreen.tap(cx,cy);g.touchscreen.tap(cx,cy);g.wait_for_timeout(1200);assert v('z')==1 and v('px')==0 and v('py')==0 and v('rx')==0 and not g.locator('.perto').count()
+            # dois toques ampliam no sítio tocado, e o arrasto volta a rodar depois de reduzir
+            g.touchscreen.tap(cx+60,cy-60);g.touchscreen.tap(cx+60,cy-60);N=lambda k:(g.wait_for_function(f"document.querySelector('#c3d').dataset.z==='{k}'"),g.wait_for_timeout(450));N('2.00');assert v('px')<-20;foto('nivel1')
+            a=v('ry');p0=v('px');T('touchStart',[(cx,cy)]);[T('touchMove',[(cx-10*i,cy)]) for i in range(1,6)];g.wait_for_timeout(150);T('touchEnd',[]);g.wait_for_timeout(400);assert v('ry')==a and v('px')<p0  # com zoom desliza, não roda
+            g.touchscreen.tap(cx,cy);g.touchscreen.tap(cx,cy);N('4.00');assert v('ry')==a;foto('nivel2');g.touchscreen.tap(cx,cy);g.touchscreen.tap(cx,cy);N('1.00');assert v('px')==0 and v('py')==0
+            a=v('ry');T('touchStart',[(cx-40,cy)]);[T('touchMove',[(cx-40+10*i,cy)]) for i in range(1,9)];assert v('ry')>a+20;g.wait_for_timeout(150);T('touchEnd',[]);g.wait_for_timeout(300)
         else:
-            g.keyboard.press('ArrowRight');assert v('ry')==15;g.mouse.move(600,300);g.mouse.down();g.mouse.move(700,300);g.mouse.up();assert v('ry')>40;g.mouse.wheel(0,-300);g.wait_for_timeout(100);assert v('z')>1.2
+            g.keyboard.press('ArrowRight');assert v('ry')==15;g.mouse.move(600,300);g.mouse.down();g.mouse.move(700,300);g.mouse.up();assert v('ry')>40;g.mouse.wheel(0,-500);g.wait_for_timeout(300);assert v('z')>1.8 and v('ry')%180==0;a=v('py');g.keyboard.press('ArrowDown');assert v('py')<a;g.mouse.move(600,300);g.mouse.down();g.mouse.move(640,320);g.mouse.up();foto('perto');[g.keyboard.press('-') for _ in range(4)];assert v('z')==1 and v('px')==0
         g.click('[data-c3=vira]');g.wait_for_timeout(1300);assert v('ry')%360==180,v('ry');foto('verso');g.click('[data-c3=vira]');g.wait_for_timeout(1300);assert v('ry')%360==0
         assert g.locator('.cpag').count()==1
         if n==2:g.keyboard.press('Escape')
