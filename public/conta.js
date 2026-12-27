@@ -138,10 +138,6 @@ document.addEventListener('click',async e=>{
   });
 });
 /* cartão no separador Mais */
-function ctCartao(){
-  const c=ctLer(),on=c&&c.tipo==='conta';
-  return`<div class="card2"><p><b>Conta</b> ${info('Conta',on?'As cartas, os favoritos, as conquistas, o perfil e as cores da app passam sozinhos para os aparelhos onde entrares com o teu email.'+(siOn()&&fnOn()?'\nAs fotos também. No outro aparelho, cada uma aparece quando abres a carta.':''):'Com conta, as tuas cartas aparecem em qualquer aparelho onde entres.')}<br><span class="note">${on?'Entraste como <b data-cru>'+ctEsc(c.email)+'</b>.<br><span id="si-est">'+siTexto()+'</span>'+(siOn()?'<br><span id="fn-est">'+fnTexto()+'</span>':''):'Estás a usar a app sem conta.'}</span></p>${on&&!siOn()?'<button class="btn wide" data-act="siPede">Guardar as cartas na conta</button>':''}${on?'<div class="btns"><button class="btn alt" data-ct="mudar">Mudar palavra-passe</button><button class="btn alt" data-ct="sair">Sair</button></div>'+fnBotao()+'<button class="en-liga" data-ct="apagar">Apagar conta</button>':'<button class="btn alt wide" data-ct="abrir">Criar conta ou entrar</button>'}</div>`;
-}
 /* arranque */
 (()=>{
   const c=ctLer(),w=ctEspera();

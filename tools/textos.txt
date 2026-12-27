@@ -1028,3 +1028,10 @@ Se queres cartas de um set que ainda não começaste, marca-o como favorito.|If 
 Marca mais sets como favoritos para teres mais hipóteses.|Mark more sets as favourites for a better chance.|Marca más sets como favoritos para tener más posibilidades.|Marque plus de sets comme favoris pour avoir plus de chances.
 Ainda não tens repetidas: conta como repetida a mesma carta, na mesma versão, duas vezes ou mais.|You don't have any duplicates yet: a duplicate is the same card, in the same version, twice or more.|Todavía no tienes repetidas: cuenta como repetida la misma carta, en la misma versión, dos veces o más.|Tu n'as pas encore de doubles : un double, c'est la même carte, dans la même version, deux fois ou plus.
 Tens alterações por guardar. Guarda ou cancela.|You have unsaved changes. Save or cancel.|Tienes cambios sin guardar. Guarda o cancela.|Tu as des modifications non enregistrées. Enregistre ou annule.
+Aspeto|Appearance|Aspecto|Apparence
+Dados|Data|Datos|Données
+Fotos na conta|Photos in your account|Fotos en la cuenta|Photos dans le compte
+Exportar cópia|Export backup|Exportar copia|Exporter une copie
+Exportar folha de cálculo|Export spreadsheet|Exportar hoja de cálculo|Exporter un tableur
+Guarda tudo num ficheiro, incluindo as tuas fotos, para poderes repor mais tarde.|Saves everything to a file, including your photos, so you can restore it later.|Guarda todo en un archivo, incluidas tus fotos, para poder recuperarlo más tarde.|Enregistre tout dans un fichier, y compris tes photos, pour pouvoir tout restaurer plus tard.
+Abre as aquisições numa folha de cálculo (CSV). Não leva as fotos.|Opens your purchases in a spreadsheet (CSV). Photos are not included.|Abre las adquisiciones en una hoja de cálculo (CSV). No incluye las fotos.|Ouvre les acquisitions dans un tableur (CSV). Sans les photos.
