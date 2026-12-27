@@ -34,7 +34,7 @@ with P() as p:
     assert A('sv3pt5_25')==[[],['velha1','velha2']]
     g.click('.acbt[data-a=aaaa2]');g.wait_for_selector('#r-foto .ph img')
     # ordem: copia e versao, numero e nome, set e era, valor, e so depois os campos
-    y=[g.locator(q).first.bounding_box()['y'] for q in('.cnome','.rcarta','.cera','.acv','#r-foto','.acm','#r-notes','[data-act=editCopia]')];assert y==sorted(y),y
+    y=[g.locator(q).first.bounding_box()['y'] for q in('.cnome','.rcarta','.cera','.acv','#r-foto','.acm','#r-notes')];assert y==sorted(y),y
     assert [g.inner_text(q) for q in('.cnome','.rcarta','.cera')]==['2.ª cópia · Reverse Holo','#25 · Pikachu','151 · Scarlet & Violet']
     assert [e.inner_text().split('\n')[0] for e in g.locator('.rgrid .fld>span').all()]==['Data de aquisição','Versão','Estado','Como adquiri','Quanto me custou (€)'] and 'Onde' not in g.inner_text('.panel')
     f,v=g.locator('#r-foto').bounding_box(),g.locator('#r-fin').bounding_box();assert v['x']+v['width']<f['x']

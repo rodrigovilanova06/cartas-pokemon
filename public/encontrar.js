@@ -79,19 +79,19 @@ function tfHtml(){
   if(e.tf===undefined){if(!TF.sabe){TF.sabe=true;tfEstado().then(()=>{if(tfVisto()&&soLivre())keepY(render)},x=>{TF.est=tfErro(x)}).finally(()=>{TF.sabe=false})}return cx(frase,'<button class="btn wide" data-act="tfAjusta">Ligar</button>')}
   if(!e.tf)return cx(frase+' Está desligado: ninguém te encontra.','<button class="btn wide" data-act="tfAjusta">Ligar</button>');
   if(Date.now()-TF.h>6e4&&TF.est!=='vai')setTimeout(tfProcura,0);
-  return`<div class="tfcab"><h2>Encontrar trocas ${TFI()}</h2><button class="btn alt cosm" data-act="tfAjusta">Opções</button></div><input class="q" id="tf-q" type="search" placeholder="Set ou carta (DLR 1)" aria-label="Procurar trocas por set ou carta" value="${esc(TF.q)}" autocomplete="off"><div id="tf-res" aria-live="polite">${tfRes()}</div><h2>As tuas repetidas</h2>`;
+  return`<div class="tfcab"><h2>Encontrar trocas ${TFI()}</h2><button type="button" class="simbt" data-act="tfAjusta" aria-label="Opções">${simb('roda')}</button></div><input class="q" id="tf-q" type="search" placeholder="Set ou carta (DLR 1)" aria-label="Procurar trocas por set ou carta" value="${esc(TF.q)}" autocomplete="off"><div id="tf-res" aria-live="polite">${tfRes()}</div>`;
 }
 
 /* ---------- ligar e opções ---------- */
 function tfAjusta(){
   const e=coEu();if(!e||!CAT.ready)return;const on=!!e.tf,cfg=e.tf||{col:store.active,fora:[]},ini=on?tfCol():store.active;
-  openSheet(`<h3>Encontrar trocas</h3>
-  <p class="note"><b>Os outros veem</b> o teu nome na Comunidade e só as cartas que encaixam com as deles: repetidas tuas que lhes faltam, e cartas que te faltam e que eles têm repetidas.</p>
-  <p class="note"><b>Nunca veem</b> o teu email, preços, notas ou fotos. Só te encontra quem também ligar. Podes desligar quando quiseres.</p>
+  openSheet(`${XF}<h3>Encontrar trocas ${on?info('O que os outros veem','Os outros veem o teu nome na Comunidade e só as cartas que encaixam com as deles: repetidas tuas que lhes faltam, e cartas que te faltam e que eles têm repetidas.\nNunca veem o teu email, preços, notas ou fotos. Só te encontra quem também ligar. Podes desligar quando quiseres.'):''}</h3>
+  ${on?'':`<p class="note"><b>Os outros veem</b> o teu nome na Comunidade e só as cartas que encaixam com as deles: repetidas tuas que lhes faltam, e cartas que te faltam e que eles têm repetidas.</p>
+  <p class="note"><b>Nunca veem</b> o teu email, preços, notas ou fotos. Só te encontra quem também ligar. Podes desligar quando quiseres.</p>`}
   ${store.cols.length>1?`<label class="fld"><span>Coleção</span><select id="tf-col" data-cru>${store.cols.map(c=>`<option value="${esc(c.id)}" ${c.id===ini?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
   <h2>Procuro cartas destes sets</h2><div id="tf-sets"></div>
   <p class="note">Para trocar em mão, escolhe um sítio público. Se fores menor, vai com um adulto.</p>
-  <div class="btns"><button class="btn" id="tf-ok">${on?'Guardar':'Ligar'}</button></div><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button>${on?'<button class="btn danger" id="tf-nao">Desligar</button>':''}</div>`);
+  <div class="btns">${on?'<button class="btn danger" id="tf-nao">Desligar</button>':''}<button class="btn" id="tf-ok">${on?'Guardar':'Ligar'}</button></div>`);
   const fora=new Set(cfg.fora),col=()=>(document.getElementById('tf-col')||{value:ini}).value,ok=$('#tf-ok');
   const sets=()=>{
     const l=tfNa(col(),()=>trMeus().map(s=>[s,trEstado(s).filter(x=>x.falta).length]));

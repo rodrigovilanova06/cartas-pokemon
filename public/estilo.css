@@ -599,3 +599,7 @@ button.dfm::after{content:"";position:absolute;inset:0}button.dfm:focus-visible{
 .dfp .dfi,.dfp .dfm{color:var(--warn)}
 @media(max-width:350px){.df{padding-left:12px;padding-right:10px}.dfi{margin-right:6px}.dfc{gap:1px}.dfc button{width:30px}.dfc button::before{width:26px;height:26px;top:7px;left:2px}.dfc svg{width:15px;height:15px}.ids.dfid button{width:32px}}
 .dfm b:has(>[data-cru]){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* símbolos no registo da cópia e nas trocas */
+.pfx.cpe{right:62px}.pfx.cpv{right:auto;left:12px}.pfx .simb{margin:auto}.cpe{color:var(--acc)!important}
+#sheet .cpl .cnome{padding:0 100px 0 48px}#sheet .cpl .rcarta,#sheet .cpl .cera{padding-left:48px}
+.cpb{align-items:center}.cpb .simbt{color:var(--warn);width:48px}.tfcab .simbt{margin-right:-8px;color:var(--acc)}.tfcab h1{margin:0}

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.7';
+const VERSAO='2026-12-27.8';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -144,7 +144,7 @@ function switchCol(id){
   closeSheet();render();scrollTo(0,0);toast('Coleção: '+colName());cqVer();atualizarPrecos();
 }
 /* desenhos dos botões só com símbolo; cada botão leva sempre aria-label */
-const SIMB={olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',olhoNao:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4.5 3.5l15 17"/>',caneta:'<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.5 19 4 20Z"/><path d="M14.5 6l3.5 3.5"/>',xis:'<path d="M6 6l12 12M18 6L6 18"/>',certo:'<path d="M6 12.5l4 4 8-9"/>'};
+const SIMB={olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',olhoNao:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4.5 3.5l15 17"/>',caneta:'<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L8.5 19 4 20Z"/><path d="M14.5 6l3.5 3.5"/>',xis:'<path d="M6 6l12 12M18 6L6 18"/>',certo:'<path d="M6 12.5l4 4 8-9"/>',lixo:'<path d="M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5l1 13.5h9l1-13.5M10.3 10.5v6M13.7 10.5v6"/>',copiar:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/>',voltar:'<path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/>',roda:'<circle cx="12" cy="12" r="3.2"/><path d="M10.3 5.2L10.5 2.5L13.5 2.5L13.7 5.2L15.6 6.0L17.6 4.2L19.8 6.4L18.0 8.4L18.8 10.3L21.5 10.5L21.5 13.5L18.8 13.7L18.0 15.6L19.8 17.6L17.6 19.8L15.6 18.0L13.7 18.8L13.5 21.5L10.5 21.5L10.3 18.8L8.4 18.0L6.4 19.8L4.2 17.6L6.0 15.6L5.2 13.7L2.5 13.5L2.5 10.5L5.2 10.3L6.0 8.4L4.2 6.4L6.4 4.2L8.4 6.0Z"/>'};
 const simb=k=>`<svg class="simb" viewBox="0 0 24 24" aria-hidden="true">${SIMB[k]}</svg>`;
 /* fechar uma folha: ✕ no canto, sempre à vista. Vai antes do título */
 const XF=`<button type="button" class="xf" data-act="closeSheet" aria-label="Fechar">${simb('xis')}</button>`;
@@ -484,11 +484,12 @@ function statsHtml(s,x){
 }
 const dupTxt=(c,s)=>Object.entries(versoes(c,s).n).filter(([,n])=>n>1).map(([f,n])=>f+' ×'+n).join(', ');
 const dupRows=()=>mySets().map(s=>({s,cs:cardsOf(s.id).filter(c=>versoes(c,s).dup).sort(cmpNum)})).filter(g=>g.cs.length);
-function rDupes(){
+function rDupes(tit){/* tit: título com o símbolo de copiar, no separador Trocas */
   const g=dupRows();
-  if(!g.length)return`<h1>Repetidas</h1><div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.</p></div><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`;
+  if(!g.length)return`${tit?'':'<h1>Repetidas</h1>'}<div class="empty">${BALL}<h2>Ainda sem repetidas</h2><p>Quando tiveres duas cópias da mesma versão de uma carta, aparece aqui, ótimo para trocas. Normal e Reverse contam como cartas diferentes.</p></div><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`;
   let n=0;g.forEach(({s,cs})=>cs.forEach(c=>n+=versoes(c,s).dup));
-  return`<h1>Repetidas</h1><p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc(dupTxt(c,s))}</small></span><span class="r"><span class="badge">+${versoes(c,s).dup}</span></span></button>`).join('')}</div>`).join('')+`<div class="btns"><button class="btn alt" data-act="copyDupes">Copiar lista</button></div>`;
+  const cop=`<button type="button" class="simbt" data-act="copyDupes" aria-label="Copiar lista">${simb('copiar')}</button>`;
+  return`${tit?`<div class="tfcab"><h2>${tit}</h2>${cop}</div>`:`<div class="tfcab"><h1>Repetidas</h1>${cop}</div>`}<p class="sub">${n} ${n===1?'carta':'cartas'} a mais para trocar</p><button class="btn wide" data-act="trAbrir">🔄 Trocar com alguém</button>`+g.map(({s,cs})=>`<h2>${esc(s.name)}</h2><div class="list">${cs.map(c=>`<button class="item" data-act="openCard" data-id="${esc(c.id)}"><span class="n">#${esc(c.num)}</span><span class="t"><b>${esc(c.name||'Sem nome')}</b><small>${esc(dupTxt(c,s))}</small></span><span class="r"><span class="badge">+${versoes(c,s).dup}</span></span></button>`).join('')}</div>`).join('');
 }
 function rHistory(){
   let rows=[];Object.values(S.cards).forEach(c=>(c.acqs||[]).forEach(a=>rows.push({c,a})));
@@ -841,16 +842,16 @@ function openCard(id){
   if(fotosSoltas(c).length)photosRender();
 }
 /* registo de uma cópia: quem é a carta em cima (nunca se edita, vem do catálogo) e os campos da cópia por baixo.
-   Abre bloqueado; «Editar» desbloqueia os campos */
+   Abre bloqueado; a caneta desbloqueia os campos */
 function openCopia(id,aid,edit){
   const c=S.cards[id];if(!c)return;fotosArruma(c);const i=c.acqs.findIndex(a=>a.id===aid),a=c.acqs[i];if(!a)return openCard(id);
   const s=getSet(c.setId),k=s&&s.byNum&&s.byNum[c.num],fin=finOf(a,c,s),fl=variantsOf(s,k).slice();if(fin&&!fl.includes(fin))fl.unshift(fin);rfAbre(a);
   const da=`data-id="${esc(id)}" data-a="${esc(aid)}"`;
-  openSheet(`<button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><div id="mkt" ${da}>
+  openSheet(`<button type="button" class="pfx" data-act="closeSheet" aria-label="Fechar">✕</button><div id="mkt" class="${edit?'':'cpl'}" ${da}>
+  ${edit?'':`<button type="button" class="pfx cpv" data-act="openCard" data-id="${esc(id)}" aria-label="Voltar à carta">${simb('voltar')}</button><button type="button" class="pfx cpe" data-act="editCopia" ${da} aria-label="Editar">${simb('caneta')}</button>`}
   <h3 class="cnome">${i+1}.ª cópia · ${esc(fin)}</h3><p class="rcarta">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p><p class="note cera">${s?esc(s.name)+(s.catalog&&s.series?' · '+esc(s.series):''):''}</p>
   <form id="copform" class="${edit?'':'bloq'}" autocomplete="off">${camposCopia({fl,a,fin,edit})}
-  ${edit?`<div class="btns"><button class="btn" type="submit" id="r-ok">Guardar</button></div><div class="btns"><button type="button" class="btn alt" data-act="openCopia" ${da}>Cancelar</button><button type="button" class="btn danger" data-act="delAcq" ${da}>Apagar cópia</button></div>`
-  :`<div class="btns"><button type="button" class="btn alt" data-act="openCard" data-id="${esc(id)}">Voltar à carta</button><button type="button" class="btn" data-act="editCopia" ${da}>Editar</button></div>`}</form></div>`);
+  ${edit?`<div class="btns cpb"><button type="button" class="simbt" data-act="delAcq" ${da} aria-label="Apagar cópia">${simb('lixo')}</button><button type="button" class="btn alt" data-act="openCopia" ${da}>Cancelar</button><button class="btn" type="submit" id="r-ok">Guardar</button></div>`:''}</form></div>`);
   fotoEscolher();
   $('#copform').onsubmit=async e=>{
     e.preventDefault();if(!edit)return;

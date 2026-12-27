@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.8',d:'2026-12-27',
+   pt:['Trocas e registo das cópias mais limpos','No registo de uma cópia, a caneta edita, a seta volta à carta e o caixote do lixo apaga. Em Comunidade → Trocas, a roda dentada abre as opções e o símbolo ao lado das tuas repetidas copia a lista.'],
+   en:['Cleaner trades and copy records','In a copy record, the pen edits, the arrow goes back to the card and the bin deletes. In Community → Trades, the gear opens the options and the symbol next to your duplicates copies the list.'],
+   es:['Cambios y registro de copias más limpios','En el registro de una copia, el lápiz edita, la flecha vuelve a la carta y la papelera borra. En Comunidad → Cambios, la rueda abre las opciones y el símbolo junto a tus repetidas copia la lista.'],
+   fr:['Échanges et fiches plus clairs','Dans la fiche d\'un exemplaire, le stylo modifie, la flèche revient à la carte et la corbeille supprime. Dans Communauté → Échanges, la roue ouvre les options et le symbole à côté de tes doubles copie la liste.']},
   {v:'2026-12-27.7',d:'2026-12-27',
    pt:['Definições mais simples','As definições cabem agora em menos espaço, em quatro grupos: Conta, Aspeto, Cartas e Dados. As fotos na conta e as notificações ligam-se com um interruptor, e as explicações estão no (i).'],
    en:['Simpler settings','Settings now take up less space, in four groups: Account, Appearance, Cards and Data. Photos in your account and notifications have an on/off switch, and explanations are in the (i).'],

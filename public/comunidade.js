@@ -127,7 +127,7 @@ function rComm(){
   setTimeout(()=>{if(S.view!=='comm')return;coPonto();if(conv){const i=document.getElementById('co-txt');if(i){coAltura(i);if(foco){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}coFim()}},0);
   if(eu&&Date.now()-(SO.hora||0)>5000)soPuxa();
   const cab=t=>`<div class="stk cotop"><h1>Comunidade</h1>${coAbas()}${t||''}</div>`;
-  if(CO.aba==='trocas'&&!CO.pag)return cab()+tfHtml()+rDupes().replace(/<h1>.*?<\/h1>/,'');
+  if(CO.aba==='trocas'&&!CO.pag)return cab()+tfHtml()+rDupes('As tuas repetidas');
   if(!coEmail())return cab()+`<div class="empty">${COGENTE}<h2>Fala com outros colecionadores</h2><p>Cria uma conta para entrares no chat, adicionares amigos e combinares trocas.</p></div><button class="btn wide" data-act="coConta">Criar conta ou entrar</button>`;
   if(!eu){
     if(SO.sabe===coEmail())return cab()+coBoas();

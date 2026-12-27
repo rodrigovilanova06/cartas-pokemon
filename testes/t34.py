@@ -40,7 +40,7 @@ with P() as p:
     a.click('.tfcab .inf');assert 'favorito' in a.inner_text('#infp');foto(a,'info');a.click('#inf-ok')
     # sets diferentes não encaixam; ao marcar o set como favorito, passam a encaixar
     k=abre('kiko@x.pt','Kiko',c={'sv3pt5/25':1});liga(k);k.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda não tens repetidas')")
-    k.evaluate("S.sets.me6={id:'me6',catalog:true};persist()");k.click('[data-act=tfOutra]');k.wait_for_selector('.tfp');assert k.locator('.tfn b').all_inner_texts()==['Ana'];k.click('[data-act=tfAjusta]');k.click('#tf-nao');k.wait_for_selector('.tfcx')
+    k.evaluate("S.sets.me6={id:'me6',catalog:true};persist()");k.click('[data-act=tfOutra]');k.wait_for_selector('.tfp');assert k.locator('.tfn b').all_inner_texts()==['Ana'];k.click('[data-act=tfAjusta]');assert 'Nunca veem' not in k.inner_text('#sheet') and 'adulto' in k.inner_text('#sheet') and k.locator('#sheet .xf').count()==1;foto(k,'opcoes');k.click('#tf-nao');k.wait_for_selector('.tfcx')
     liga(r);liga(e);a.evaluate('tfProcura()');a.wait_for_selector('.tfp');foto(a,'lista')
     assert a.locator('.tfn b').all_inner_texts()==['Rui','Eva'],a.inner_text('#tf-res')
     assert a.evaluate("[...document.querySelectorAll('.tfp small')].every(e=>e.scrollWidth<=e.clientWidth)");l=a.locator('.tfp').first.inner_text();assert 'Tem 2 que te faltam' in l and 'Faltam-lhe 2 das tuas repetidas' in l and 'Dá para os dois' in l,l
