@@ -37,6 +37,7 @@ with P() as p:
     a.click('[data-act=tfAjusta]');t=a.inner_text('#sheet');assert 'Nunca veem' in t and 'Delta Reign' in t and 'adulto' in t;foto(a,'ligar');a.click('#tf-ok');a.wait_for_selector('#tf-q');a.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda ninguém encaixa')")
     d=s.b.sql('select tem::text,quer::text from social.trocas')[0];assert 'segredo' not in d[0]+d[1] and d[0].count('me6.')==3 and '.77' not in d[0],d[0]
     n=a.locator('#tf-res .strow b').all_inner_texts();assert n[0]=='3' and n[2]=='1' and int(n[1])>100,n;foto(a,'vazio')
+    a.click('.tfcab .inf');assert 'favorito' in a.inner_text('#infp');foto(a,'info');a.click('#inf-ok')
     # sets diferentes não encaixam; ao marcar o set como favorito, passam a encaixar
     k=abre('kiko@x.pt','Kiko',c={'sv3pt5/25':1});liga(k);k.wait_for_function("document.querySelector('#tf-res').innerText.includes('Ainda não tens repetidas')")
     k.evaluate("S.sets.me6={id:'me6',catalog:true};persist()");k.click('[data-act=tfOutra]');k.wait_for_selector('.tfp');assert k.locator('.tfn b').all_inner_texts()==['Ana'];k.click('[data-act=tfAjusta]');k.click('#tf-nao');k.wait_for_selector('.tfcx')

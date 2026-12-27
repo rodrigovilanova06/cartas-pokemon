@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.5';
+const VERSAO='2026-12-27.6';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -529,8 +529,8 @@ function infAbre(t){
 function infFecha(){const d=$('#infp');if(!d)return;d.remove();if(infDe&&infDe.isConnected)infDe.focus({preventScroll:true});infDe=null}
 /* antes dos outros: Escape fecha só a mensagem */
 document.addEventListener('keydown',e=>{if(!$('#infp'))return;if(e.key==='Escape'){e.stopImmediatePropagation();infFecha()}else if(e.key==='Tab'){e.preventDefault();$('#inf-ok').focus()}},true);
-function openSheet(html){const p=$('#sheet .panel');p.innerHTML=html;$('#sheet').hidden=false;document.body.classList.add('lock');p.scrollTop=0}
-function closeSheet(){$('#sheet').hidden=true;$('#sheet .panel').innerHTML='';document.body.classList.remove('lock')}
+function openSheet(html){const p=$('#sheet .panel');if(typeof flEntra==='function')flEntra();p.innerHTML=html;$('#sheet').hidden=false;document.body.classList.add('lock');p.scrollTop=0}
+function closeSheet(){if(typeof flSai==='function')flSai();$('#sheet').hidden=true;$('#sheet .panel').innerHTML='';document.body.classList.remove('lock')}
 function confirmSheet(title,text,yes,fn){
   openSheet(`<h3>${esc(title)}</h3><p class="note">${esc(text)}</p><div class="btns"><button class="btn alt" data-act="closeSheet">Cancelar</button><button class="btn" id="cf-yes">${esc(yes)}</button></div>`);
   $('#cf-yes').onclick=()=>{closeSheet();fn()};
