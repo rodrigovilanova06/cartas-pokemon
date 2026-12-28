@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-28.1',d:'2026-12-28',
+   pt:['A app já pode aparecer no Google','A página da PKM Community passa a poder ser encontrada nas pesquisas. A tua coleção, as tuas fotos e a tua conta continuam privadas.'],
+   en:['The app can now appear on Google','The PKM Community page can now be found in searches. Your collection, your photos and your account stay private.'],
+   es:['La app ya puede aparecer en Google','La página de PKM Community ya se puede encontrar en las búsquedas. Tu colección, tus fotos y tu cuenta siguen siendo privadas.'],
+   fr:['L\'app peut maintenant apparaître sur Google','La page de PKM Community peut désormais être trouvée dans les recherches. Ta collection, tes photos et ton compte restent privés.']},
   {v:'2026-12-27.10',d:'2026-12-27',
    pt:['Digitalizar várias cartas funciona melhor','Afinado com uma fotografia verdadeira: a app já não corta ao meio as cartas brilhantes e lê melhor os nomes. Há dois sets novos no catálogo: McDonald\'s 2023 e 2024.'],
    en:['Scanning several cards works better','Tuned with a real photo: the app no longer cuts shiny cards in half and reads names better. Two new sets in the catalogue: McDonald\'s 2023 and 2024.'],
