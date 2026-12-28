@@ -15,7 +15,7 @@ function flTira(){if(FL.cop){FL.cop.remove();FL.cop=null}}
 /* ao abrir: se for só trocar o conteúdo de uma folha que acabou de fechar, não volta a subir */
 function flEntra(){
   const s=$('#sheet'),p=s.querySelector('.panel'),b=s.querySelector('.bd'),segue=!!FL.cop&&performance.now()-FL.t<60;FL.sujo=false;
-  p.style.transform=p.style.transition=b.style.opacity=b.style.transition='';if(s.hidden)p.style.animation=b.style.animation=segue?'none':'';flTira();
+  p.style.transform=p.style.transition=b.style.opacity=b.style.transition='';if(s.hidden){p.style.animation=b.style.animation=segue?'none':'';p.style.removeProperty('--psalt')}flTira();
 }
 (()=>{
   const s=$('#sheet'),p=s.querySelector('.panel'),b=s.querySelector('.bd');let d=null;

@@ -615,3 +615,6 @@ button.dfm::after{content:"";position:absolute;inset:0}button.dfm:focus-visible{
 .scfi .bom polygon{stroke:#35c46a}.scfi .duv polygon{stroke:#ffb020}.scfi .mau polygon{stroke:#ff3b2f}.scfi .bom circle{fill:#14743a}.scfi .duv circle{fill:#8a5300}.scfi .mau circle{fill:#b3261e}
 .scft{position:relative}.scn{position:absolute;left:4px;top:4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:rgba(0,0,0,.75);color:#fff;font:700 13px/22px inherit;font-style:normal;font-size:13px;line-height:22px;text-align:center}
 #scsum:empty{display:none}.scmf{color:var(--warn)}
+/* passar de carta com o dedo (passar.js) */
+#sheet .panel:has(.cpag){overflow-x:hidden;min-height:var(--psalt,0)}
+.pssai{position:absolute;top:26px;left:16px;overflow:hidden;pointer-events:none}

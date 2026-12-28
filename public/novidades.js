@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-28.3',d:'2026-12-28',
+   pt:['Passa de carta em carta com o dedo','Ao abrir uma carta num set, desliza o dedo para a esquerda para ver a seguinte e para a direita para ver a anterior. Se tiveres um filtro ligado, passas só por essas cartas.'],
+   en:['Swipe from card to card','When you open a card in a set, swipe left for the next one and right for the previous one. If a filter is on, you only go through those cards.'],
+   es:['Pasa de carta en carta con el dedo','Al abrir una carta en un set, desliza el dedo hacia la izquierda para ver la siguiente y hacia la derecha para ver la anterior. Si tienes un filtro activo, pasas solo por esas cartas.'],
+   fr:['Passe d\'une carte à l\'autre du doigt','Quand tu ouvres une carte dans un set, glisse vers la gauche pour la suivante et vers la droite pour la précédente. Avec un filtre actif, tu ne parcours que ces cartes.']},
   {v:'2026-12-28.2',d:'2026-12-28',
    pt:['Preços do 30th Celebration e aviso de carta falsa','As cartas do set 30th Celebration já mostram o valor. Ao digitalizar, a app volta a avisar quando o nome impresso não é o da carta com aquele número.'],
    en:['30th Celebration prices and fake card alert','Cards from the 30th Celebration set now show their value. When scanning, the app once again warns you when the printed name does not match the card with that number.'],

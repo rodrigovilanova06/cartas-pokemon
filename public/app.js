@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-28.2';
+const VERSAO='2026-12-28.3';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -431,9 +431,10 @@ function chipH(r,s){
   const c=r.card,own=c&&c.acqs.length,V=own?versoes(c,s):null;
   return`<button class="chip ${own?(V.miss.length?'half':'own'):''}" data-act="chip" data-num="${esc(r.num)}" title="${esc(dn(r))}" aria-label="Carta ${esc(r.num)} ${esc(dn(r))} (${own?'tenho '+V.have.length+' de '+V.slots.length+' versões':'falta'})">${esc(r.num)}${own&&V.dup?`<span class="x">+${V.dup}</span>`:''}</button>`;
 }
-function setListHtml(s){
+/* as cartas da lista do set, com o filtro e a pesquisa ativos */
+function setRows(s){
   const f=S.filter,qs=semTotal(S.q),nq=nrm(qs),dir=nq?numDoSet(s,qs):'';
-  const rows=rowsFor(s).filter(r=>{
+  return rowsFor(s).filter(r=>{
     const nn=r.card?r.card.acqs.length:0;
     if(f!=='all'){const V=nn?versoes(r.card,s):null;if(!((f==='have'&&nn>0)||(f==='miss'&&(!nn||V.miss.length))||(f==='dup'&&nn&&V.dup)))return false}
     if(!nq)return true;
@@ -441,6 +442,9 @@ function setListHtml(s){
     if(/^\d+$/.test(qs))return r.num===String(+qs)||nrm(dn(r)).includes(nq);
     return nrm(dn(r)+' '+r.num).includes(nq);
   });
+}
+function setListHtml(s){
+  const f=S.filter,nq=nrm(semTotal(S.q)),rows=setRows(s);
   if(!rows.length)return`<div class="empty">${f==='miss'&&!nq&&s.total?'Não te falta nenhuma carta. 🎉':'Nada para mostrar aqui.'}</div>`;
   const main=rows.filter(r=>!r.extra),ext=rows.filter(r=>r.extra);
   const draw=l=>S.mode==='grid'?`<div class="grid">${l.map(r=>chipH(r,s)).join('')}</div>`:`<div class="list">${l.map(r=>rowH(r,s)).join('')}</div>`;
@@ -940,7 +944,7 @@ const A={
   newSet(){openSetSheet()},
   editSet(){openSetSheet(S.sets[S.setId])},
   follow(){const s=getSet(S.setId);if(!s)return;if(S.sets[s.id]){delete S.sets[s.id];toast('Removido dos favoritos')}else{S.sets[s.id]={id:s.id,name:s.name,total:s.total,catalog:true,createdAt:Date.now()};toast('Adicionado aos favoritos')}persist();keepY(render)},
-  chip(t){const s=getSet(S.setId),num=t.dataset.num,id=s.id+'_'+num;if(S.cards[id]||cartaDe(id))openCard(id);else openAdd({setId:s.id,num})/* set pessoal: a carta ainda não tem nome */},
+  chip(t){const s=getSet(S.setId),num=t.dataset.num,id=s.id+'_'+num;if(S.cards[id]||cartaDe(id)){const l=setRows(s);psAbre(l.filter(r=>!r.extra).concat(l.filter(r=>r.extra)).map(r=>s.id+'_'+r.num));openCard(id);psPrepara()}else openAdd({setId:s.id,num})/* set pessoal: a carta ainda não tem nome */},
   quick(t){quickAdd(S.setId,t.dataset.num)},
   openCard(t){openCard(t.dataset.id)},
   filter(t){S.filter=t.dataset.f;keepY(render)},
