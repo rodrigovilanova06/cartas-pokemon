@@ -15,7 +15,9 @@ function tpVal(tp,keys){
 }
 function precoDe(card,fin){
   const has=(v,k)=>(v.stamp||[]).includes(k);
-  const all=(card.variants_detailed||[]).filter(v=>!v.size||v.size==='standard');
+  let all=(card.variants_detailed||[]).filter(v=>!v.size||v.size==='standard');
+  /* no 30th Celebration todas as cartas trazem o carimbo dos 30 anos: faz parte da carta, não é uma versão especial */
+  const T30='30th-anniversary';if(all.length&&all.every(v=>has(v,T30)))all=all.map(v=>({...v,stamp:v.stamp.filter(x=>x!==T30)}));
   const pr=v=>(v&&v.pricing)||{};
   const plain=all.filter(v=>!v.foil&&!(v.stamp||[]).length&&v.subtype!=='shadowless');
   const eur=(r,cm,note)=>r&&{price:Math.round(r.price*100)/100,currency:'EUR',basis:r.basis,source:'Cardmarket',url:'',note:note||'',at:String(cm.updated||'').slice(0,10)};

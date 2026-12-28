@@ -154,10 +154,13 @@ async function sinais(e){
   }
   /* o nome é desta carta, mas o número impresso é de outra; só conta se foi lido igual em duas leituras */
   if(par&&!par.par&&par.v>=.75&&e.lido.fundo){
+    /* com o nome lido sem dúvidas, umas letras em comum com o outro nome («Charizard» e «Raichu») não chegam para o desculpar;
+       «Raichu» e «Alolan Raichu» sim, porque a primeira palavra pode ter ficado por ler */
+    const lim=par.v>=.9?.55:.3,eu=semAc(semEx(e.k.name)),outra=k=>{const m=semAc(k.name);return!m.includes(eu)&&!eu.includes(semAc(semEx(k.name)))&&nomeSim(m,L)<lim};
     const n=new Map();e.lido.fundo.forEach(t=>pistas([],[t]).pares.forEach(([q,w])=>{if(w===1)n.set(q,(n.get(q)||0)+1)}));
     for(const[q,v]of n){
       const[x,y]=q.split('/');if(v<2||+y<60)continue;const ac=CAT.sets.filter(s=>String(s.total)===y).map(s=>s.cards.find(k=>canon(k.num)===x)).filter(Boolean);
-      if(ac.length&&ac.every(k=>nomeSim(semAc(k.name),L)<.3)){raz.push('O nome lido é '+e.k.name+', mas o número '+q+' é de '+ac[0].name+'.');break}
+      if(ac.length&&ac.every(outra)){raz.push('O nome lido é '+e.k.name+', mas o número '+q+' é de '+ac[0].name+'.');break}
     }
   }
   if(e.sig){const o=await imagemOficial(e.s,e.k.num);if(o)sim=parecenca(e.sig,o)}

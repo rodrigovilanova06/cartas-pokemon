@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-28.1';
+const VERSAO='2026-12-28.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -178,7 +178,7 @@ function mktOf(c,s,fin){
 function cardValue(c,s){let v=0,n=0;(c.acqs||[]).forEach(a=>{const m=mktOf(c,s,finOf(a,c,s));if(m&&m.currency==='EUR'){v+=m.price;n++}});return{v,n}}
 function collValue(){let v=0,n=0;Object.values(S.cards).forEach(c=>{if(!c.acqs||!c.acqs.length)return;const r=cardValue(c,getSet(c.setId));if(r.n){v+=r.v;n++}});return{v,n}}
 const pidOf=c=>{const s=CAT.byId[c.setId],k=s&&s.byNum[c.num];return(k&&k.pid)||''};
-const chavePr=(c,s)=>'v2|'+finsOf(c,s).join('|');
+const chavePr=(c,s)=>'v3|'+finsOf(c,s).join('|');
 const owned=()=>Object.values(S.cards).filter(c=>c.acqs&&c.acqs.length);
 /* fica por ver se ainda não foi consultada hoje, ou se entrou uma versão nova desde então */
 const porVer=c=>c.pc!==today()||chavePr(c,getSet(c.setId))!==c.pf;

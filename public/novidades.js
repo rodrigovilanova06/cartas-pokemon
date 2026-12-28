@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-28.2',d:'2026-12-28',
+   pt:['Preços do 30th Celebration e aviso de carta falsa','As cartas do set 30th Celebration já mostram o valor. Ao digitalizar, a app volta a avisar quando o nome impresso não é o da carta com aquele número.'],
+   en:['30th Celebration prices and fake card alert','Cards from the 30th Celebration set now show their value. When scanning, the app once again warns you when the printed name does not match the card with that number.'],
+   es:['Precios de 30th Celebration y aviso de carta falsa','Las cartas del set 30th Celebration ya muestran su valor. Al digitalizar, la app vuelve a avisar cuando el nombre impreso no es el de la carta con ese número.'],
+   fr:['Prix de 30th Celebration et alerte de fausse carte','Les cartes du set 30th Celebration affichent maintenant leur valeur. À la numérisation, l\'app prévient de nouveau quand le nom imprimé ne correspond pas à la carte qui porte ce numéro.']},
   {v:'2026-12-28.1',d:'2026-12-28',
    pt:['A app já pode aparecer no Google','A página da PKM Community passa a poder ser encontrada nas pesquisas. A tua coleção, as tuas fotos e a tua conta continuam privadas.'],
    en:['The app can now appear on Google','The PKM Community page can now be found in searches. Your collection, your photos and your account stay private.'],
