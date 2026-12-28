@@ -46,6 +46,15 @@ for s in sets:
     if tid:o['t']=tid;o['sr']=ts[tid]['serie']
     if 'scrydex' in cs[0]['images']['large']:o['h']=1
     out.append(o)
+# sets que só existem na TCGdex; se um dia entrarem na outra fonte com este id, fica essa. 'x' = as imagens vêm só da TCGdex
+SO_TCGDEX={'2023sv':('mcd23','M23','2023-08-01'),'2024sv':('mcd24','M24','')}
+for tid,(i,cod,data) in SO_TCGDEX.items():
+    if tid not in ts or not ts[tid]['cards'] or any(o['id']==i for o in out):continue
+    f=next(f for f in glob.glob(T+'/data/*/*.ts') if re.search(r'\bid: *["\']'+tid+'["\']',open(f).read()));x=open(f).read()
+    data=(re.search(r'releaseDate: *["\'](\d{4}-\d\d-\d\d)',x) or [0,data])[1];of=re.search(r'official: *(\d+)',x)
+    c=[[nn(k),v,'',k]+([ts[tid]['vers'][k]] if ts[tid]['vers'][k] else []) for k,v in ts[tid]['cards'].items() if v]
+    if data and c:out.append(dict(id=i,name=ts[tid]['name'],series='Other',pt=int(of[1]) if of else len(c),n=len(c),code=cod,date=data,c=c,t=tid,sr=ts[tid]['serie'],x=1));tot+=len(c);hit+=len(c)
+out.sort(key=lambda o:o['date'],reverse=True)
 def srt(k):return (0,int(k[0])) if k[0].isdigit() else (1,0)
 for o in out:o['c'].sort(key=lambda r:(srt(r),r[0]))
 open(OUT,'w').write('[\n'+',\n'.join(json.dumps(o,ensure_ascii=False,separators=(',',':')) for o in out)+'\n]\n')

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-27.9';
+const VERSAO='2026-12-27.10';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -123,7 +123,7 @@ async function loadCatalog(){
     (await r.json()).forEach(x=>{
       const cards=x.c.map(k=>({num:normNum(k[0]),name:k[1],rarity:k[2],pid:x.t&&k[3]?x.t+'-'+k[3]:'',vs:k[4]?decVers(k[4],k[2],x.date):null}));
       const byNum={};cards.forEach(k=>{byNum[k.num]=k});
-      const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',t:x.t||'',cards,byNum,catalog:true};
+      const s={id:x.id,name:x.name,series:x.series,total:x.pt||x.n,count:x.n,code:x.code||'',date:x.date,scry:!!x.h,sr:x.sr||'',t:x.t||'',soT:!!x.x,cards,byNum,catalog:true};
       CAT.sets.push(s);CAT.byId[s.id]=s;
     });
     CAT.series=[...new Set(CAT.sets.map(s=>s.series))];CAT.ready=true;nomesOficiais();
@@ -283,7 +283,7 @@ const codeIcon=s=>{
 const BALL='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="18" y="14" width="44" height="62" rx="7" transform="rotate(-8 40 45)"/><rect x="34" y="20" width="44" height="62" rx="7" transform="rotate(8 56 51)" fill="var(--card)"/><path d="M44 46h24M44 56h16" stroke-linecap="round"/></svg>';
 const MESES=idMeses(['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']);
 const whenOf=s=>{if(!s.date)return'';const m=+s.date.slice(5,7);return(MESES[m-1]?MESES[m-1]+'/':'')+s.date.slice(0,4)};
-const imgUrl=(s,num,small)=>s&&s.catalog&&s.byNum&&s.byNum[num]?(s.scry?'https://images.scrydex.com/pokemon/'+s.id+'-'+num+(small?'/small':'/large'):'https://images.pokemontcg.io/'+s.id+'/'+num+(small?'.png':'_hires.png')):'';
+const imgUrl=(s,num,small)=>s&&s.catalog&&s.byNum&&s.byNum[num]?(s.soT?'https://assets.tcgdex.net/en/'+s.sr+'/'+s.t+'/'+(s.byNum[num].pid.split('-').pop()||num)+(small?'/low':'/high')+'.webp':s.scry?'https://images.scrydex.com/pokemon/'+s.id+'-'+num+(small?'/small':'/large'):'https://images.pokemontcg.io/'+s.id+'/'+num+(small?'.png':'_hires.png')):'';
 function homeSetBtn(s,star){
   const x=setStats(s),col=serCol(s.series||s.name);
   let v=0;cardsOf(s.id).forEach(c=>v+=cardValue(c,s).v);

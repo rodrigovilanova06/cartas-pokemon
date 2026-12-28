@@ -146,7 +146,8 @@ async function sinais(e){
   /* o nome impresso é o de outra carta */
   const L=((e.lido&&e.lido.nome)||[]).map(semAc).filter(x=>x.length>2).map(x=>({s:x,g:bigr(x)}));
   const nm=semAc(e.k.name),par=e.lido&&e.lido.lista.find(o=>o.s===e.s&&o.k===e.k);
-  if(par&&par.par&&L.length&&nomeSim(nm,L)<.3){
+  /* nos sets pequenos (promoções) o mesmo número repete-se em muitos: não prova nada */
+  if(par&&par.par&&e.s.total>=60&&L.length&&nomeSim(nm,L)<.3){
     const vistos=new Set();let outro='';
     for(const s of CAT.sets)for(const k of s.cards||[]){const n=semAc(k.name);if(n.length<6||vistos.has(n))continue;vistos.add(n);if(L.some(t=>t.s.includes(n))&&n.length>semAc(outro).length)outro=k.name}
     if(outro)raz.push('O número é de '+e.k.name+', mas o nome lido na carta é '+outro+'.');
@@ -155,7 +156,7 @@ async function sinais(e){
   if(par&&!par.par&&par.v>=.75&&e.lido.fundo){
     const n=new Map();e.lido.fundo.forEach(t=>pistas([],[t]).pares.forEach(([q,w])=>{if(w===1)n.set(q,(n.get(q)||0)+1)}));
     for(const[q,v]of n){
-      if(v<2)continue;const[x,y]=q.split('/'),ac=CAT.sets.filter(s=>String(s.total)===y).map(s=>s.cards.find(k=>canon(k.num)===x)).filter(Boolean);
+      const[x,y]=q.split('/');if(v<2||+y<60)continue;const ac=CAT.sets.filter(s=>String(s.total)===y).map(s=>s.cards.find(k=>canon(k.num)===x)).filter(Boolean);
       if(ac.length&&ac.every(k=>nomeSim(semAc(k.name),L)<.3)){raz.push('O nome lido é '+e.k.name+', mas o número '+q+' é de '+ac[0].name+'.');break}
     }
   }

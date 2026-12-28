@@ -86,7 +86,8 @@ function acharVarias(cv){
     for(const[nx,ny]of op){
       const w=r.w/nx,h=r.h/ny;if(Math.abs(Math.log(Math.max(w,h)/Math.min(w,h)/VR))>.08||w*h<min)continue;
       let pior=1,s=0,n=0;const f=Math.max(2,Math.round(Math.min(w,h)*.035)),lim=Math.max(9,T*.8),pt=(u,v)=>den(r.F,u,v);
-      const ve=(a,b,z)=>{const q=linha(...a,...b,f,lim);if(z){if(q<.7)pior=0;return}pior=Math.min(pior,q);s+=q;n++};
+      /* no meio de um desenho cheio de contraste qualquer reta parece uma linha: a separação tem de se destacar do que está ao lado */
+      const ve=(a,b,z)=>{let q=linha(...a,...b,f,lim);if(!z){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),X=-(b[1]-a[1])/l,Y=(b[0]-a[0])/l;let v=0;for(const d of[-3,-2,2,3]){const e=d*f*.9;v+=linha(a[0]+X*e,a[1]+Y*e,b[0]+X*e,b[1]+Y*e,0,lim)/4}if(q-v<.3)q=0}if(z){if(q<.7)pior=0;return}pior=Math.min(pior,q);s+=q;n++};
       const eu=.05*Math.min(w,h)/r.w,ev=.05*Math.min(w,h)/r.h;
       for(let i=1;i<nx;i++){for(let j=0;j<ny;j++)ve(pt(i/nx,(j+.06)/ny),pt(i/nx,(j+.94)/ny));ve(pt(i/nx,ev*.15),pt(i/nx,ev),1);ve(pt(i/nx,1-ev),pt(i/nx,1-ev*.15),1)}
       for(let j=1;j<ny;j++){for(let i=0;i<nx;i++)ve(pt((i+.06)/nx,j/ny),pt((i+.94)/nx,j/ny));ve(pt(eu*.15,j/ny),pt(eu,j/ny),1);ve(pt(1-eu,j/ny),pt(1-eu*.15,j/ny),1)}
@@ -102,17 +103,32 @@ function acharVarias(cv){
     let out=[];
     for(const p of pecas(reg,T,prof===1?3:Math.round(Math.min(W,H)*.012))){
       const r=p.r,grande=p.px.length>N*.03;let l=null;
-      if(p.ench>.86)l=bloco(r,T);
-      if(!l&&grande&&prof<4){const d=parecidas(abre(p,T,prof+1));if(d.length>1&&d.reduce((s,x)=>s+x.w*x.h,0)>p.px.length*.2)l=d}
+      /* um bloco com a forma de uma carta também pode ser uma só: decide-se no fim, comparando com as outras */
+      if(p.ench>.86){l=bloco(r,T);if(l)l.forEach(q=>{q.bl=1});const a=vaAlto(r);if(l&&vaCarta(a))l=[a,...l]}
+      if(!l&&grande&&prof<4){const t=abre(p,T,prof+1),d=parecidas(t);if(d.length>1&&d.reduce((s,x)=>s+x.w*x.h,0)>p.px.length*.2)l=t}
       if(!l){const a=vaAlto(r);if(p.ench>.86&&vaCarta(a))l=[a]}
+      if(l)l.forEach(q=>{if(q.e===undefined)q.e=p.ench});
       if(l)out=out.concat(l);
     }
     return out;
   };
   const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
-  /* limiar baixo apanha também a sombra; alto demais entra na moldura da carta. Fica o mais alto que não encolha as cartas */
-  const op=[8,12,18,26,38].map(T=>{const l=parecidas(abre(null,T,0));return{T,l,a:l.length?med(l.map(r=>r.w*r.h)):0}}),mx=Math.max(...op.map(o=>o.l.length));if(mx<2)return[];
-  const bons=op.filter(o=>o.l.length===mx),am=Math.max(...bons.map(o=>o.a)),{T:bT,l:best}=bons.filter(o=>o.a>=.9*am).pop();
+  /* junta o que se viu com vários limiares: cada lugar fica com uma só carta */
+  const lug=[];
+  for(const T of[8,12,18,26,38])for(const r of abre(null,T,0)){
+    r.T=T;const z=lug.find(l=>l.some(m=>Math.hypot(m.x-r.x,m.y-r.y)<.25*Math.min(m.w,r.w)&&Math.abs(Math.log(m.w*m.h/(r.w*r.h)))<.3));if(z)z.push(r);else lug.push([r]);
+  }
+  /* limiar baixo apanha também a sombra; alto demais entra na moldura da carta. Fica o mais alto que não encolha a carta */
+  /* uma carta vista por inteiro vale mais do que o pedaço de um bloco dividido */
+  const um=lug.map(l=>{const so=l.filter(r=>!r.bl);if(so.length)l=so;const m=Math.max(...l.map(r=>r.w*r.h));/* e que seja um retângulo tão limpo como os outros */const z=l.filter(r=>r.w*r.h>=.9*m),e=Math.max(...z.map(r=>r.e||0));return z.filter(r=>(r.e||0)>=e-.012).pop()});
+  /* o tamanho que cobre mais área: pedaços de cartas e quadros do desenho cobrem menos do que as cartas inteiras */
+  let best=[],ba=0;
+  const pri=(a,b)=>(a.bl||0)-(b.bl||0)||b.w*b.h-a.w*a.h;um.sort(pri);
+  for(const a of um){
+    const z=[];for(const b of um.filter(b=>Math.abs(Math.log(a.w*a.h/(b.w*b.h)))<.35).sort(pri))if(!z.some(c=>Math.hypot(c.x-b.x,c.y-b.y)<.6*b.w))z.push(b);
+    const s=z.reduce((t,c)=>t+c.w*c.h,0);if(z.length>1&&s>ba*1.02){ba=s;best=z}
+  }
+  if(best.length<2)return[];const bT=med(best.map(r=>r.T));
   /* quanto desenho há dentro da carta: um lugar vazio não tem */
   const cheia=r=>{const C=Math.cos(r.a),Z=Math.sin(r.a);let n=0,s=0;for(let v=-.4;v<=.4;v+=.02)for(let u=-.4;u<=.4;u+=.025){const x=Math.round(r.x+u*r.w*C-v*r.h*Z),y=Math.round(r.y+u*r.w*Z+v*r.h*C);n++;if(x>0&&y>0&&x<W&&y<H&&G[y*W+x]>bT)s++}return s/n};
   const mw=med(best.map(r=>r.w)),mh=med(best.map(r=>r.h)),mc=med(best.map(cheia));

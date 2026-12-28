@@ -149,11 +149,11 @@ async function scTratar(e){
   let solto=carta&&e.fl?carta:cv;if(solto!==carta&&!e.solta&&(!carta||!e.manual)){const m=.03,q=e.q,x=Math.max(0,(q.x-q.w*m)*cv.width),y=Math.max(0,(q.y-q.h*m)*cv.height),w=Math.min(cv.width-x,q.w*(1+2*m)*cv.width),h=Math.min(cv.height-y,q.h*(1+2*m)*cv.height);solto=scNova(w,h);solto.getContext('2d').drawImage(cv,x,y,w,h,0,0,solto.width,solto.height)}
   e.direita=!!carta;e.sig=carta?assinatura(carta,true):null;await scFoto(e,carta||solto);if(e.fora)return;
   if(!(e.manual&&e.conf&&e.k)){
-    let r=await lerCartaFoto(carta||solto,CAT.sets,e.solta&&!carta,null,!!carta);
+    let r=await lerCartaFoto(carta||solto,CAT.sets,e.solta&&!carta,null,!!carta,!!e.fl);
     /* folha fotografada de lado ou de pernas para o ar: tenta ao contrário, até se saber para que lado estão */
     const nm=x=>Math.max(0,...x.lista.map(o=>o.v));
     if(e.fl&&carta&&!r.bom&&nm(r)<.75&&!e.fl.certas&&!e.fora){
-      const B=[2,3,0,1].map(i=>A[i]),c2=endireitar(cv,B),r2=c2&&await lerCartaFoto(c2,CAT.sets,false,null,true);
+      const B=[2,3,0,1].map(i=>A[i]),c2=endireitar(cv,B),r2=c2&&await lerCartaFoto(c2,CAT.sets,false,null,true,true);
       if(r2&&(r2.bom||nm(r2)>=.75)){r=r2;carta=c2;e.A=[2,3,0,1].map(i=>e.A[i]);e.sig=assinatura(c2,true);await scFoto(e,c2);
         SC.q.forEach(x=>{if(x!==e&&x.fl===e.fl&&x.st==='fila'&&x.A&&!x.manual)x.A=[2,3,0,1].map(i=>x.A[i])});
         /* a primeira passa a ser a que fica em cima à esquerda, vista direita */
@@ -169,17 +169,18 @@ async function scTratar(e){
 }
 /* o número não se leu bem: entre as cartas com esse nome, a que tem o desenho igual ao oficial. Só dá por certa se nenhuma outra for parecida */
 async function scImagem(e,r){
-  const t0=r.lista[0]?r.lista[0].v:0,l=(r.mais||[]).filter(o=>o.par||o.v>=Math.max(.55,t0-.1)),v=[];if(!l.length)return;
+  const t0=r.lista[0]?r.lista[0].v:0,l=(r.mais||[]).filter(o=>o.par||o.v>=Math.max(.55,t0-.15)),v=[];if(!l.length)return;
   for(let i=0;i<l.length;i+=12){
     const t=await Promise.all(l.slice(i,i+12).map(async o=>{const g=await imagemOficial(o.s,o.k.num);return g&&{o,p:parecenca(e.sig,g)}}));if(e.fora)return;
     t.forEach(x=>x&&v.push(x));if(!v.length&&i>=24)return;/* sem internet */
   }
   if(!v.length)return;const so2=x=>x.p.des+x.p.toda,top=Math.max(...v.map(so2));
   /* desenhos iguais (reedições): manda o que se leu na carta */
-  v.sort((a,b)=>(so2(b)>top-.12)-(so2(a)>top-.12)||(so2(a)>top-.12?b.o.sc-a.o.sc:so2(b)-so2(a)));const a=v[0];if(a.p.des<.55)return;
-  const so=v.every(x=>x===a||so2(a)-so2(x)>=.25);
-  e.lista=[...v.filter(x=>x.p.des>=.4).map(x=>x.o),...r.lista].filter((o,i,z)=>z.findIndex(y=>y.k===o.k&&y.s===o.s)===i).slice(0,16);
-  e.s=a.o.s;e.k=a.o.k;e.conf=so&&a.o.v>=.75;e.fin=scFalta(e);
+  v.sort((a,b)=>(so2(b)>top-.12)-(so2(a)>top-.12)||(so2(a)>top-.12?b.o.sc-a.o.sc:so2(b)-so2(a)));const a=v[0],lon=m=>v.every(x=>x===a||so2(a)-so2(x)>=m),so=a.p.des>=.55&&lon(.25);
+  e.lista=[...v.filter(x=>x.p.des>=.2).slice(0,12).map(x=>x.o),...r.lista].filter((o,i,z)=>z.findIndex(y=>y.k===o.k&&y.s===o.s)===i).slice(0,16);
+  /* reflexos e brilhos baixam a parecença: propõe a mais parecida, por confirmar, se se destacar */
+  if(a.p.des<.55&&!(a.p.des>=.35&&lon(.12)))return;
+  e.s=a.o.s;e.k=a.o.k;e.conf=so&&(a.o.v>=.75||(a.o.par&&a.p.des>=.6));/* noutra língua o nome não bate certo, mas o número e o desenho sim */e.fin=scFalta(e);
 }
 async function scSinais(e){const k=e.k;const r=await sinais(e);if(e.k===k)e.sin=r}
 /* primeira versão que falta, contando com as que já estão neste bloco */
@@ -222,6 +223,8 @@ function scCarta(e){
   if(e.st==='fila'||e.st==='ler')return`<div class="scc">${foto}<div class="t"><b>A ler…</b><div class="bar scgo"><i></i></div></div>${tira}</div>`;
   if(e.st==='erro')return`<div class="scc falta">${foto}<div class="t"><b>A leitura falhou</b><small>Verifica a ligação à internet. A leitura é descarregada na primeira vez.</small><div class="scl"><button class="lnk" data-act="scDeNovo" ${id}>Tentar de novo</button><button class="lnk" data-act="scNao" ${id}>Escolher à mão</button></div></div>${tira}</div>`;
   const aj=`<button class="lnk" data-act="scAjuste" ${id}>Ajustar recorte</button>`;
+  const nl=e.lista&&e.lista[0]&&e.lista[0].v>=.9?e.lista[0].k.name:'';
+  if(!e.k&&nl)return`<div class="scc falta">${foto}<div class="t"><b>${esc(nl)}</b><small>Há várias cartas com este nome. Escolhe a tua.</small><div class="scl"><button class="lnk" data-act="scNao" ${id}>Escolher a carta</button>${aj}</div></div>${tira}</div>`;
   if(!e.k)return`<div class="scc falta">${foto}<div class="t"><b>Não reconheci esta carta</b><small>${e.direita?'':'Também não encontrei os cantos. '}Escolhe-a à mão ou tira outra foto.</small><div class="scl"><button class="lnk" data-act="scNao" ${id}>Escolher a carta</button>${aj}</div></div>${tira}</div>`;
   const s=e.s,k=e.k,vs=variantsOf(s,k),c=S.cards[s.id+'_'+k.num],V=c&&c.acqs.length?versoes(c,s):null;
   return`<div class="scc${e.conf?'':' falta'}">${foto}<div class="t"><b>${esc(k.name)}</b><small>${esc(s.name)} · ${esc(k.num)}${isNum(k.num)&&s.total?'/'+s.total:''}</small><small>${esc(rarPt(k.rarity))}</small>${V?`<small>Já tens: ${esc(Object.entries(V.n).map(([f,n])=>f+(n>1?' ×'+n:'')).join(', '))}</small>`:''}</div><img class="scofi" src="${esc(imgUrl(s,k.num,true))}" alt="Imagem oficial" onerror="this.remove()">${tira}

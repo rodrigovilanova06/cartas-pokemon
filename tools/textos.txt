@@ -1057,3 +1057,4 @@ Carta {n}|Card {n}|Carta {n}|Carte {n}
 1 por confirmar|1 to confirm|1 por confirmar|1 à confirmer
 {n} por confirmar|{n} to confirm|{n} por confirmar|{n} à confirmer
 Para confirmares à mão:|To check by hand:|Para comprobarlo a mano:|Pour vérifier à la main :
+Há várias cartas com este nome. Escolhe a tua.|There are several cards with this name. Pick yours.|Hay varias cartas con este nombre. Elige la tuya.|Plusieurs cartes portent ce nom. Choisis la tienne.

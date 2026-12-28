@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-27.10',d:'2026-12-27',
+   pt:['Digitalizar várias cartas funciona melhor','Afinado com uma fotografia verdadeira: a app já não corta ao meio as cartas brilhantes e lê melhor os nomes. Há dois sets novos no catálogo: McDonald\'s 2023 e 2024.'],
+   en:['Scanning several cards works better','Tuned with a real photo: the app no longer cuts shiny cards in half and reads names better. Two new sets in the catalogue: McDonald\'s 2023 and 2024.'],
+   es:['Digitalizar varias cartas funciona mejor','Ajustado con una foto real: la app ya no corta por la mitad las cartas brillantes y lee mejor los nombres. Hay dos sets nuevos en el catálogo: McDonald\'s 2023 y 2024.'],
+   fr:['La numérisation de plusieurs cartes marche mieux','Réglée avec une vraie photo : l\'app ne coupe plus les cartes brillantes en deux et lit mieux les noms. Deux nouveaux sets au catalogue : McDonald\'s 2023 et 2024.']},
   {v:'2026-12-27.9',d:'2026-12-27',
    pt:['Digitaliza várias cartas de uma vez','Põe as cartas lado a lado, por exemplo 9, e tira uma só foto. A app recorta, identifica e analisa cada carta em separado. Na câmara, toca no símbolo da grelha. Na galeria, a app percebe sozinha.'],
    en:['Scan several cards at once','Lay your cards side by side, for example 9, and take a single photo. The app crops, identifies and checks each card on its own. In the camera, tap the grid symbol. With gallery photos, the app works it out by itself.'],

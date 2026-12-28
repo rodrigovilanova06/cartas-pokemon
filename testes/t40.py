@@ -23,8 +23,20 @@ def folha(cs,W=2400,H=3200,gap=4,mm=11,fd=(96,70,52),cols=3):
         if c is None:continue
         k=c.convert('RGBA').resize((63*mm,88*mm),Image.LANCZOS).rotate(r.uniform(-1.5,1.5)if gap else 0,expand=True,resample=Image.BICUBIC);im.paste(k,(int(x0+(i%cols)*(63+gap)*mm-(k.width-63*mm)/2),int(y0+(i//cols)*(88+gap)*mm-(k.height-88*mm)/2)),k)
     return im.filter(ImageFilter.GaussianBlur(.8))
+def brilho(c,s):
+    # carta brilhante numa fotografia a sério: grão forte, riscos de luz e moldura prateada, que enganavam a divisão de cartas encostadas
+    c=c.copy();r=random.Random(s);n=Image.effect_noise((315,440),90).resize(c.size).convert('RGB');m=Image.new('L',c.size,95);d=ImageDraw.Draw(m);d.rectangle((0,0,1260,175),fill=25);d.rectangle((0,1600,1260,1760),fill=25);c=Image.composite(n,c,m)
+    d=ImageDraw.Draw(c)
+    for _ in range(14):x=r.randint(-600,1200);d.line((x,1500,x+700,250),fill=(235,240,245),width=r.randint(3,12))
+    d.rectangle((0,0,1259,1759),outline=(186,190,194),width=45);return c
+def mesa(im):
+    # folha branca numa mesa escura com reflexos
+    W,H=2700,3700;f=Image.effect_noise((W//3,H//3),60).resize((W,H)).convert('RGB');b=Image.blend(Image.new('RGB',(W,H),(62,50,42)),f,.16);d=ImageDraw.Draw(b)
+    for x,y in((60,700),(2560,650),(40,2200),(2590,2300)):d.rounded_rectangle((x,y,x+90,y+90),20,fill=(255,250,240))
+    b.paste(im,((W-im.width)//2,(H-im.height)//2));return b.rotate(1.5,resample=Image.BICUBIC,fillcolor=(62,50,42)).filter(ImageFilter.GaussianBlur(.6))
 L=[1,4,7,25,39,52,94,130,150];nove=folha([carta(n,777 if n==39 else None) for n in L]);D='/tmp/t40_';nove.save(D+'9.jpg',quality=92)
 nove.rotate(90,expand=True).save(D+'lado.jpg',quality=92);folha([carta(n) for n in L[:6]],gap=0).save(D+'enc.jpg',quality=92);folha([carta(25)],mm=26,cols=1).save(D+'uma.jpg',quality=92);folha([None]).save(D+'nada.jpg')
+mesa(folha([brilho(carta(n),n) if n not in(25,130) else carta(n) for n in L],W=2210,H=3050,gap=6,mm=10,fd=(226,224,222))).save(D+'mesa.jpg',quality=88)
 subprocess.run(f'ffmpeg -y -loglevel error -loop 1 -i {D}9.jpg -t 1 -r 3 -vf scale=2400:3200 -pix_fmt yuvj420p -c:v mjpeg -q:v 2 {D}v.mjpeg',shell=True,check=True)
 OF={}
 def oficial(r):
@@ -64,7 +76,7 @@ with P() as p:
     c=g.evaluate("Object.values(S.cards).map(c=>[+c.num,c.acqs.length,(c.acqs[0].fotos||[])[0]])");assert sorted(i[0] for i in c)==L and all(i[1]==1 and i[2] for i in c) and len({i[2] for i in c})==9,c
     tam=g.evaluate("(async()=>{const i=await createImageBitmap(await ftVer(S.cards.sv3pt5_25.acqs[0].fotos[0]));return i.width/i.height})()");assert abs(tam-67/92)<.01,tam
     # galeria, sem mudar de modo: descobre sozinha se são várias; uma só continua a ser uma; folha de lado e cartas encostadas
-    for f,n,l in(('uma',1,[25]),('enc',6,L[:6]),('lado',9,L)):
+    for f,n,l in(('uma',1,[25]),('enc',6,L[:6]),('lado',9,L),('mesa',9,L)):
         g.evaluate("scAbrir();SC.modo='uma';scModo()");g.wait_for_timeout(200);t=time.time();g.set_input_files('#scfile',f'{D}{f}.jpg');espera(n);v=ve();print(f,round(time.time()-t),'s',v);assert [i[1] for i in v]==l,(f,v);g.evaluate('scSair()')
     # nada na foto: diz o que fazer e não junta nada
     g.evaluate("SC.modo='varias';scAbrir()");g.wait_for_timeout(200);g.set_input_files('#scfile',D+'nada.jpg');g.wait_for_function("document.querySelector('#scres').textContent.includes('Não encontrei as cartas')");assert g.evaluate('SC.q.length')==0;g.evaluate('scSair()')
