@@ -37,18 +37,33 @@ function ctErro(e){
     email_address_invalid:'Este email não é aceite. Confirma se está bem escrito.',email_address_not_authorized:'Ainda não é possível enviar emails para este endereço.',signup_disabled:'De momento não é possível criar contas.',
     user_banned:'Esta conta está bloqueada.'})[c]||(e&&e.status===429?'Muitas tentativas seguidas. Espera uns minutos.':'Algo correu mal. Tenta de novo daqui a pouco.');
 }
-function ctMostrar(aviso){
+/* ao abrir a app: o símbolo ao centro, em grande; encolhe e o nome aparece por baixo; depois sobe o resto. Um toque salta para o fim */
+function ctAbre(d){
+  const q=s=>d.querySelector(s),m=q('.en-marca'),l=q('.en-leque'),n=q('.en-nome'),f=q('.en-folha');if(!m.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const T=2400,a=m.getBoundingClientRect(),b={h:l.offsetHeight,fim:a.top+l.offsetHeight},W=innerWidth,H=innerHeight,g=Math.min(1.9,W*.62/(l.offsetWidth*1.9)),p=1+(g-1)*.35;
+  const x=W/2-(a.left+a.width/2),y1=H/2-(b.fim-g*b.h/2),y2=H/2-(a.top+a.height/2)+(p-1)*b.h/2,lado=f.getBoundingClientRect().left>W*.3,t=(x,y)=>`translate(${x}px,${y}px)`,E='cubic-bezier(.45,0,.2,1)',o={duration:T,fill:'backwards'};
+  d.classList.add('abre');const A=[
+    m.animate([{transform:t(x,y1),offset:0},{transform:t(x,y1),offset:.42,easing:E},{transform:t(x,y2),offset:.62},{transform:t(x,y2),offset:.76,easing:E},{transform:'none',offset:1}],o),
+    l.animate([{transform:`scale(${g})`,offset:0},{transform:`scale(${g})`,offset:.42,easing:E},{transform:`scale(${p})`,offset:.62},{transform:`scale(${p})`,offset:.76,easing:E},{transform:'none',offset:1}],o),
+    n.animate([{opacity:0,transform:'translateY(14px)',offset:0},{opacity:0,transform:'translateY(14px)',offset:.52,easing:'ease-out'},{opacity:1,transform:'none',offset:.68},{opacity:1,transform:'none',offset:1}],o),
+    f.animate([{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:0},{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:.76,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'none',offset:1}],o)];
+  const salta=()=>A.forEach(z=>z.finish());d.addEventListener('pointerdown',salta,{once:true});d.addEventListener('keydown',salta,{once:true});
+  A[0].finished.then(()=>d.classList.remove('abre'),()=>{});
+}
+function ctMostrar(aviso,abre){
   let d=document.getElementById('entrada');
   if(!d){d=document.createElement('div');d.id='entrada';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','en-t');document.body.append(d)}
   d.classList.remove('sai');document.documentElement.classList.add('fechada');
-  d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')+CT_SELO}</div></div><div class="en-folha" id="en-c"></div>`;
-  ctModo(CT.modo,aviso);
+  d.innerHTML=`<div class="en-topo"><div class="en-marca"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')+CT_SELO}</div><div class="en-nome"></div></div></div><div class="en-folha" id="en-c"></div>`;
+  ctModo(CT.modo,aviso);if(abre)ctAbre(d);
 }
 function ctModo(m,aviso){
   const antes=document.getElementById('en-mail');if(antes)CT.email=antes.value.trim();CT.modo=m;
   const abas=m==='criar'||m==='entrar',mail=m!=='codigo'&&m!=='novo',pass=m!=='codigo'&&m!=='recuperar',cod=m==='codigo'||(m==='novo'&&!CT.ok),nova=m==='criar'||m==='novo',em='<b data-cru>'+ctEsc(CT.email)+'</b>';
-  document.getElementById('en-c').innerHTML=`<h1 id="en-t">${m==='codigo'?'Vê o teu email':m==='recuperar'?'Recuperar palavra-passe':m==='novo'?'Palavra-passe nova':'PKM Community'}</h1>
-  <p class="en-sub">${m==='codigo'?'Enviámos um código para '+em+'. Se não o vires, procura no spam.':m==='recuperar'?'Enviamos-te um código para escolheres uma palavra-passe nova.':m==='novo'?(CT.ok?'Escolhe a tua palavra-passe nova.':'Se houver uma conta com '+em+', chega lá um código. Procura também no spam.'):'A tua coleção Pokémon, carta a carta.'}</p>
+  /* o nome fica por baixo do símbolo; nos outros passos, o título da página é o do passo */
+  document.querySelector('.en-nome').innerHTML=abas?'<h1 id="en-t">PKM Community</h1><p>A tua coleção Pokémon, carta a carta.</p>':'<b>PKM Community</b>';
+  document.getElementById('en-c').innerHTML=`${abas?'':`<h1 id="en-t">${m==='codigo'?'Vê o teu email':m==='recuperar'?'Recuperar palavra-passe':'Palavra-passe nova'}</h1>
+  <p class="en-sub">${m==='codigo'?'Enviámos um código para '+em+'. Se não o vires, procura no spam.':m==='recuperar'?'Enviamos-te um código para escolheres uma palavra-passe nova.':(CT.ok?'Escolhe a tua palavra-passe nova.':'Se houver uma conta com '+em+', chega lá um código. Procura também no spam.')}</p>`}
   ${abas?`<div class="en-abas" role="tablist" data-m="${m}"><button type="button" role="tab" data-ct="criar" aria-selected="${m==='criar'}">Criar conta</button><button type="button" role="tab" data-ct="entrar" aria-selected="${m==='entrar'}">Entrar</button><i></i></div>`:''}
   <p class="en-geral${aviso?' av':''}" id="en-e0" role="alert">${ctEsc(aviso||'')}</p>
   <form id="en-f" novalidate>
@@ -75,7 +90,7 @@ const ctGrava=o=>{try{localStorage.setItem(LSU,JSON.stringify({...o,desde:new Da
 /* depois de criar conta: escolher um inicial, que dá as cores à app. A escolha vê-se logo */
 function ctInicial(){
   const d=document.getElementById('entrada'),c=corLer();
-  d.querySelector('.en-folha').innerHTML=`<h1 id="en-t" tabindex="-1">Escolhe o teu inicial</h1><p class="en-sub">A app fica com as cores dele. Podes mudar quando quiseres em Mais → Definições.</p>
+  d.querySelector('.en-nome').innerHTML='<b>PKM Community</b>';d.querySelector('.en-folha').innerHTML=`<h1 id="en-t" tabindex="-1">Escolhe o teu inicial</h1><p class="en-sub">A app fica com as cores dele. Podes mudar quando quiseres em Mais → Definições.</p>
   <div class="en-ini" role="group" aria-label="Pokémon inicial">${['planta','fogo','agua'].map(k=>`<button type="button" class="corv ${k}" data-ct="ini" data-k="${k}" aria-pressed="${c===k}">${corSimb(k)}<b>${CORES[k][0]}</b><span>${CORES[k][1]}</span></button>`).join('')}</div>
   <button type="button" class="en-ir" data-ct="comecar" ${CORES[c][1]?'':'disabled'}>Começar</button><button type="button" class="en-sem" data-ct="semini">Ficar com o azul</button>`;
   d.scrollTop=0;d.querySelector('#en-t').focus({preventScroll:true});
@@ -151,5 +166,5 @@ document.addEventListener('click',async e=>{
   }
   if(w){CT.email=w.email;CT.modo=w.modo;CT.env=w.h;return ctMostrar()}
   if(c&&c.tipo==='demo'){CT.email=c.email;CT.modo='criar';return ctMostrar('As contas agora são a sério. Cria a tua para continuares. As tuas cartas estão guardadas.')}
-  if(!c)ctMostrar();
+  if(!c)ctMostrar('',true);
 })();

@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-29.2',d:'2026-12-29',
+   pt:['Página de entrada animada','Ao abrir a página de entrada aparece primeiro o símbolo da app. Depois encolhe e o nome surge por baixo. Um toque no ecrã salta a animação.'],
+   en:['Animated welcome page','The welcome page now opens with the app symbol. It then shrinks and the name appears below. Tap the screen to skip the animation.'],
+   es:['Página de entrada animada','Al abrir la página de entrada aparece primero el símbolo de la app. Después se encoge y el nombre surge debajo. Un toque en la pantalla salta la animación.'],
+   fr:['Page d\'accueil animée','La page d\'accueil s\'ouvre maintenant avec le symbole de l\'app. Il rétrécit ensuite et le nom apparaît en dessous. Touche l\'écran pour passer l\'animation.']},
   {v:'2026-12-29.1',d:'2026-12-29',
    pt:['Ícone novo','O ícone da app tem agora as cartas dos três iniciais: folha, chama e gota. No telemóvel pode demorar alguns dias a mudar.'],
    en:['New icon','The app icon now shows the cards of the three starters: leaf, flame and drop. It may take a few days to change on your phone.'],

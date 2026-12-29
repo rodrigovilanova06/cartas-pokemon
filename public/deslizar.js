@@ -12,10 +12,11 @@
     d=null;const t=e.touches[0],r=raiz(),a=e.target;
     if(e.touches.length!==1||!r||!r.contains(a)||a.closest(FORA)||rola(a,r)||!listas(r).length)return;
     if(t.clientX<20||t.clientX>innerWidth-20)return;/* o bordo é do gesto de voltar do telemóvel */
-    d={x:t.clientX,y:t.clientY,h:Date.now()};
+    d={x:t.clientX,y:t.clientY,h:Date.now(),ts:e.timeStamp};
   },{passive:true});
   document.addEventListener('touchmove',e=>{
-    if(!d)return;const t=e.touches[0],x=Math.abs(t.clientX-d.x),y=Math.abs(t.clientY-d.y);
+    if(!d||e.timeStamp<d.ts)return;/* às vezes o navegador entrega tarde o último ponto do gesto anterior */
+    const t=e.touches[0],x=Math.abs(t.clientX-d.x),y=Math.abs(t.clientY-d.y);
     if(e.touches.length!==1||(y>12&&y>x))d=null;/* está a deslizar a lista */
   },{passive:true});
   document.addEventListener('touchcancel',()=>{d=null},{passive:true});

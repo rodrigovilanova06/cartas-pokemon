@@ -31,10 +31,10 @@ function psPrepara(){const id=psId();if(id)for(const d of[1,-1]){const n=psViz(i
   const pag=()=>p.querySelector('.cpag:not(.pssai)'),volta=()=>{const e=pag();if(e){e.style.transition='transform .22s ease-out';e.style.transform=''}};
   p.addEventListener('touchstart',e=>{
     if(d&&d.on)volta();d=null;const t=e.touches[0];if(e.touches.length!==1||!psId()||t.clientX<20||t.clientX>innerWidth-20)return;/* o bordo é do gesto de voltar do telemóvel */
-    d={x:t.clientX,y:t.clientY,u:t.clientX,uh:performance.now(),v:0,m:0,on:false};
+    d={x:t.clientX,y:t.clientY,u:t.clientX,uh:performance.now(),v:0,m:0,on:false,ts:e.timeStamp};
   },{passive:true});
   p.addEventListener('touchmove',e=>{
-    if(!d)return;if(e.touches.length!==1){if(d.on)volta();d=null;return}
+    if(!d||e.timeStamp<d.ts)return;if(e.touches.length!==1){if(d.on)volta();d=null;return}
     const t=e.touches[0],x=t.clientX-d.x,y=Math.abs(t.clientY-d.y),n=performance.now(),g=pag();if(!g){d=null;return}
     if(!d.on){if(Math.abs(x)<8&&y<8)return;if(Math.abs(x)<y*1.2){d=null;return}d.on=true;d.x=t.clientX;g.style.transition='none'}
     if(e.cancelable)e.preventDefault();

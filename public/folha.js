@@ -25,10 +25,10 @@ function flEntra(){
     d=null;if(e.touches.length!==1||e.target.closest('input[type=range],textarea,select'))return;
     /* se a lista não está no cimo, o dedo está a deslizar a lista */
     for(let x=e.target;x&&x!==s;x=x.parentElement)if(x.scrollTop>0)return;
-    const t=e.touches[0];d={x:t.clientX,y:t.clientY,h:performance.now(),u:t.clientY,uh:performance.now(),v:0,on:false};
+    const t=e.touches[0];d={x:t.clientX,y:t.clientY,h:performance.now(),u:t.clientY,uh:performance.now(),v:0,on:false,ts:e.timeStamp};
   },{passive:true});
   p.addEventListener('touchmove',e=>{
-    if(!d)return;if(e.touches.length!==1){if(d.on)volta();d=null;return}
+    if(!d||e.timeStamp<d.ts)return;if(e.touches.length!==1){if(d.on)volta();d=null;return}
     const t=e.touches[0],y=t.clientY-d.y,x=Math.abs(t.clientX-d.x),n=performance.now();
     if(!d.on){if(Math.abs(y)<6&&x<6)return;if(y<=0||x>y){d=null;return}d.on=true;d.y=t.clientY;p.style.animation=b.style.animation='none';p.style.transition=b.style.transition='none'}
     if(e.cancelable)e.preventDefault();
