@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-29.4';
+const VERSAO='2026-12-29.5';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -334,7 +334,7 @@ document.addEventListener('error',e=>{
 },true);
 function setRow(s){
   const T=totalDe(s),n=cardsOf(s.id).length?setStats(s).inRange:0,pc=T?Math.min(100,n/T*100):0,fill=n?Math.max(pc,1.5):0;
-  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${whenOf(s)}</small><span class="meta"><span>${n?`<b>${n}</b>`:n} de ${T}</span></span><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
+  return`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><span class="meta um">${whenOf(s)?`<span>${whenOf(s)}</span><i aria-hidden="true">·</i>`:''}<span>${n?`<b>${n}</b>`:n} de ${T}</span></span><span class="sbar sm" aria-hidden="true"><i style="width:${fill.toFixed(1)}%"></i></span></span>${setLogo(s)}</button>`;
 }
 function cardIco(num,own,rar){
   const t=String(num),fs=t.length<=2?17:t.length===3?14:t.length===4?11:9;
@@ -406,13 +406,13 @@ function catListHtml(){
   return(ac.cod?cs:'')+CAT.series.map(se=>{
     const it=list.filter(s=>s.series===se);if(!it.length)return'';
     const isOpen=!!nq||(S.openSer||[]).includes(se),x=sumSets(CAT.sets.filter(s=>s.series===se));
-    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small><span class="meta"><span>${x.own?`<b>${x.own}</b>`:x.own} de ${x.tot}</span></span></span>${setLogo(CAT.byId[serLogo(se)])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
+    return`<div class="ser"><button class="shead" data-act="toggleSer" data-s="${esc(se)}" aria-expanded="${isOpen}"><span class="sx"><b>${esc(se)}</b><small>${x.per}</small></span>${setLogo(CAT.byId[serLogo(se)])}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${isOpen?`<div class="list">${it.map(setRow).join('')}</div>`:''}</div>`;
   }).join('')+(ac.cod?'':cs);
 }
 function rCatalog(){
   const custom=Object.values(S.sets).filter(s=>!s.catalog&&!CAT.byId[s.id]);
-  return`<div class="stk cstk"><div class="hero"><h1>Eras &amp; Sets</h1>
-  <input class="q" id="cq" type="search" placeholder="Set, era ou carta (DLR 1)" value="${esc(S.cq)}" autocomplete="off"></div></div>
+  return`<div class="stk cstk"><div class="hero"><h1>Sets &amp; Cartas</h1>
+  <input class="q" id="cq" type="search" placeholder="Pesquisa por Sets e Cartas" value="${esc(S.cq)}" autocomplete="off"></div></div>
   ${custom.length?`<h2>Personalizados</h2><div class="list">${custom.map(s=>`<button class="item" data-act="openSet" data-id="${esc(s.id)}">${codeIcon(s)}<span class="t"><b>${esc(s.name)}</b><small>${s.total?s.total+' cartas':'sem total'}</small></span></button>`).join('')}</div>`:''}
   <div id="catlist">${catListHtml()}</div>`;
 }

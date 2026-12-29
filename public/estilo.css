@@ -347,13 +347,16 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 .en-aviso{margin-top:12px}
 [data-tema=escuro] .en-abas i{background:color-mix(in srgb,var(--ink) 24%,var(--bg))}
 /* logótipos dos sets */
-.slogo{flex:none;width:104px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.slogo img{width:92px;height:46px;object-fit:contain;display:block}
+.slogo{flex:none;width:104px;height:56px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.slogo img{width:92px;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(20,40,80,.32))}
+/* no escuro, um fio de luz à volta: há logótipos com letras pretas */
+:root[data-tema=escuro] .slogo img{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1.5px rgba(255,255,255,.7)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 #catlist .item{gap:10px;padding-right:12px}
 #catlist .slogo~.chev{margin-left:-4px}
 #catlist .item .t b,#catlist .shead b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word}
 #catlist .item .t small,#catlist .shead small{white-space:normal}
 @media(max-width:370px){.slogo{width:84px;height:48px}.slogo img{width:74px;height:40px}}
+@media(max-width:350px){#catlist .item .slogo{width:66px;height:42px}#catlist .item .slogo img{width:58px;height:34px}#catlist .meta.um{font-size:12px;gap:0 4px}}
 @media(min-width:700px){.slogo{width:138px;height:70px}.slogo img{width:122px;height:58px}}
 /* comunidade */
 #nav [data-v=comm]{position:relative;font-size:10.5px}
@@ -466,7 +469,7 @@ h2 .inf{margin:-14px -12px}
 .cstk .hero{margin-bottom:0}
 .cstk .hero .q{position:relative;z-index:1;margin:12px 0 0;border:0;box-shadow:none}
 /* quantas cartas tenho num set ou numa era: igual a Os meus sets */
-#catlist .meta{margin-top:2px}
+#catlist .meta{margin-top:2px}#catlist .meta.um{gap:0 5px;font-variant-numeric:tabular-nums}.meta.um i{font-style:normal}.meta.um span{white-space:nowrap}
 #catlist .item .meta b,#catlist .shead .meta b{display:inline;font:inherit;font-weight:700}
 /* detalhes da carta: valor e fotos dentro de cada cópia */
 .acv{margin:0}

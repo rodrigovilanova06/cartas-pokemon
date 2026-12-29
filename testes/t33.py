@@ -1,7 +1,7 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
-# Pesquisar cartas em Eras & Sets e dentro de um set: codigo e numero, nome do set e numero, numero com letras e nome.
+# Pesquisar cartas em Sets & Cartas e dentro de um set: codigo e numero, nome do set e numero, numero com letras e nome.
 import http.server,threading,re
 from playwright.sync_api import sync_playwright as P
 class H(http.server.SimpleHTTPRequestHandler):

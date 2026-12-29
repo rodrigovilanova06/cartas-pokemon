@@ -105,8 +105,8 @@ Não foi possível carregar a lista de sets.|The list of sets couldn't be loaded
 A carregar o catálogo…|Loading the catalogue…|Cargando el catálogo…|Chargement du catalogue…
 Nenhum set ou carta encontrado.|No sets or cards found.|No se ha encontrado ningún set ni carta.|Aucun set ni carte trouvé.
 sem total|no total|sin total|sans total
-Set, era ou carta (DLR 1)|Set, era or card (DLR 1)|Set, era o carta (DLR 1)|Set, ère ou carte (DLR 1)
-Eras & Sets|Eras & Sets|Eras y Sets|Ères et Sets
+Sets & Cartas|Sets & Cards|Sets y Cartas|Sets et Cartes
+Pesquisa por Sets e Cartas|Search Sets and Cards|Busca por Sets y Cartas|Recherche par Sets et Cartes
 {n} eras|{n} eras|{n} eras|{n} ères
 {n} repetida|{n} duplicate|{n} repetida|{n} double
 {n} repetidas|{n} duplicates|{n} repetidas|{n} doubles

@@ -15,7 +15,7 @@ assert antes==[open(f'{RAIZ}/public/idiomas/{i}.js').read() for i in('en','es','
 PT=re.compile(r'[ãõ]|ção\b|\b(não|uma|dos|das|tua|teu|meu|minha|ainda|apagar|escolhe|preço|versão|já|só|às|é|se|primeiro|repetidas? [ae]|faltam?|tens|tenho|podes|obtive)\b',re.I)
 with P() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None);erros=[];falta={}
-    for w,h,i,sets,mais in((390,844,'en','Eras & Sets','More'),(340,640,'fr','Ères et Sets','Plus'),(1280,800,'es','Eras y Sets','Más')):
+    for w,h,i,sets,mais in((390,844,'en','Sets & Cards','More'),(340,640,'fr','Sets et Cartes','Plus'),(1280,800,'es','Sets y Cartas','Más')):
         x=ctx(b,viewport={'width':w,'height':h},service_workers='block',reduced_motion='reduce');x.route(re.compile('https://'),lambda r:r.abort());cs=comunidade(x)
         x.add_init_script("""window.IDFALTA=new Set();try{if(localStorage.getItem('cartas-pokemon-conta')==='{"tipo":"sem"}')localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'conta',uid:'u1',email:'ana@gmail.com'}));
           localStorage.setItem('cartas-pokemon-sessao',JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.c',refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:'u1',email:'ana@gmail.com'}}))}catch(e){}""")

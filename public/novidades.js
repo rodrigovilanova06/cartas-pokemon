@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-29.5',d:'2026-12-29',
+   pt:['Sets & Cartas','A página Eras & Sets chama-se agora Sets & Cartas e está mais simples. As imagens deixaram de ter fundo branco, as eras mostram só o período e cada set tem a data e as cartas na mesma linha. A pesquisa funciona como antes.'],
+   en:['Sets & Cards','The Eras & Sets page is now called Sets & Cards and looks simpler. Images no longer have a white background, eras show only their dates, and each set has its date and cards on one line. Search works as before.'],
+   es:['Sets y Cartas','La página Eras y Sets ahora es Sets y Cartas y es más sencilla. Las imágenes ya no tienen fondo blanco, las eras muestran solo el período y cada set tiene la fecha y las cartas en la misma línea. La búsqueda funciona como antes.'],
+   fr:['Sets et Cartes','La page Ères et Sets est maintenant Sets et Cartes, en plus simple. Les images ont perdu leur fond blanc, les ères montrent seulement leur période et chaque set a sa date et ses cartes sur la même ligne. La recherche marche comme avant.']},
   {v:'2026-12-29.4',d:'2026-12-29',
    pt:['Muda a cor na página da coleção','Toca no símbolo do canto superior direito da Coleção para mudar o tema e a cor. No telemóvel, as janelas fecham-se a deslizar para baixo ou a tocar fora delas, por isso o ✕ saiu. Tocar em texto já não o seleciona.'],
    en:['Change the colour from your collection','Tap the symbol at the top right of Collection to change the theme and colour. On your phone, panels close by swiping down or tapping outside them, so the ✕ is gone. Tapping text no longer selects it.'],
