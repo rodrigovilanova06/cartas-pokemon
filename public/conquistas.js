@@ -95,7 +95,6 @@ const LST='cartas-pokemon-tema',tmLer=()=>{try{const t=localStorage.getItem(LST)
 /* cores da app: azul por defeito */
 const CORES={azul:['Azul','','#173f98'],vermelho:['Vermelho','','#b9121d'],planta:['Bulbasaur','Planta','#14603a'],fogo:['Charmander','Fogo','#b23a08'],agua:['Squirtle','Água','#0a5568']};
 /* símbolos nossos (folha, chama, gota): não são os das cartas */
-const COR_SIMB={planta:'<path d="M20 4C10 4 5 8.5 5 14.500c0 1.700.6 3.200 1.500 4.300C10.500 20 20 17 20 4Z"/><path d="M4 21c2-5 5.500-8.500 10-11"/>',fogo:'<path d="M12 3c.8 3.600 5.500 5.800 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2.200-5 .3 1.500 1 2.300 1.900 2.600C10.200 8.500 10.600 5.500 12 3Z"/>',agua:'<path d="M12 3.500c3 4 5.800 7.200 5.800 10.700a5.800 5.800 0 0 1-11.600 0C6.200 10.700 9 7.500 12 3.500Z"/><path d="M9.300 14.500a2.800 2.800 0 0 0 2.500 2.700"/>'};
 const corSimb=k=>COR_SIMB[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${COR_SIMB[k]}</svg>`:'';
 function corMuda(k){try{k!=='azul'&&CORES[k]?localStorage.setItem(LSCOR,k):localStorage.removeItem(LSCOR)}catch(e){}tmAplica();siAviso()}
 const LSCOR='cartas-pokemon-cor',corLer=()=>{try{const c=localStorage.getItem(LSCOR);return CORES[c]?c:'azul'}catch(e){return'azul'}};

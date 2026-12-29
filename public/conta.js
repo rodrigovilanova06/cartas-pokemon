@@ -8,11 +8,14 @@ const ctLer=()=>{try{const j=JSON.parse(localStorage.getItem(LSU)||'null');retur
 const ctEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctAberto=()=>!!document.getElementById('entrada');
 const CT_OLHO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg>';
-/* as três cartas do ícone da app (tools/icone.svg): cor, cor, com setas de troca */
-const CT_CARTAS=[['#ff5a50','#cf1f27'],['#173f98','#2b6cdc',1],['#ffe04d','#ffc400']];
-function ctCarta([a,b,setas],i){
-  i++;return`<div class="ec ec${i}"><svg viewBox="0 0 126 176" aria-hidden="true"><defs><linearGradient id="ec${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="126" height="176" rx="14" fill="#fff"/><rect x="9.5" y="9.5" width="107" height="157" rx="7.5" fill="url(#ec${i})"/>${setas?'<path d="M32 67h60M75 49l19 18-19 18M94 109H34M51 91l-19 18 19 18" fill="none" stroke="#fff" stroke-width="12.3" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg></div>`;
+/* folha, chama e gota: os nossos símbolos dos três iniciais */
+const COR_SIMB={planta:'<path d="M20 4C10 4 5 8.5 5 14.500c0 1.700.6 3.200 1.500 4.300C10.500 20 20 17 20 4Z"/><path d="M4 21c2-5 5.500-8.500 10-11"/>',fogo:'<path d="M12 3c.8 3.600 5.500 5.800 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2.200-5 .3 1.500 1 2.300 1.900 2.600C10.200 8.500 10.600 5.500 12 3Z"/>',agua:'<path d="M12 3.500c3 4 5.800 7.200 5.800 10.700a5.800 5.800 0 0 1-11.600 0C6.200 10.700 9 7.500 12 3.500Z"/><path d="M9.300 14.500a2.800 2.800 0 0 0 2.500 2.700"/>'};
+/* o desenho do ícone da app (tools/icone.svg): as cartas dos três iniciais, com o símbolo de cada um, e as setas de troca num selo */
+const CT_CARTAS=[['#4cc26f','#1a7a42','planta'],['#ffa13d','#dd4f0c','fogo'],['#45c9dc','#0d7f96','agua']];
+function ctCarta([a,b,k],i){
+  i++;return`<div class="ec ec${i}"><svg viewBox="0 0 126 176" aria-hidden="true"><defs><linearGradient id="ec${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="126" height="176" rx="14" fill="#fff"/><rect x="9.5" y="9.5" width="107" height="157" rx="7.5" fill="url(#ec${i})"/><g transform="translate(${[11,22.5,65][i-1]} ${i===2?26:46}) scale(${i===2?3.4:2.1})" fill="none" stroke="#fff" stroke-width="${i===2?2.7:3.2}" stroke-linecap="round" stroke-linejoin="round">${COR_SIMB[k]}</g></svg></div>`;
 }
+const CT_SELO='<div class="ec ecs"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M22 35.5h52M58 18l17 17.5L58 53M78 67H26M42 49.5 25 67l17 17.5" fill="none" stroke="#1f56bb" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
 /* a biblioteca só é carregada quando faz falta */
 let _sb;
 function ctSb(){
@@ -38,7 +41,7 @@ function ctMostrar(aviso){
   let d=document.getElementById('entrada');
   if(!d){d=document.createElement('div');d.id='entrada';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','en-t');document.body.append(d)}
   d.classList.remove('sai');document.documentElement.classList.add('fechada');
-  d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')}</div></div><div class="en-folha" id="en-c"></div>`;
+  d.innerHTML=`<div class="en-topo"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')+CT_SELO}</div></div><div class="en-folha" id="en-c"></div>`;
   ctModo(CT.modo,aviso);
 }
 function ctModo(m,aviso){

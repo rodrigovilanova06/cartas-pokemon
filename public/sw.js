@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
 /* notificações (public/avisos.js e supabase/functions/avisos) */
 self.addEventListener('push',e=>{
   let d={};try{d=e.data.json()}catch(x){}
-  e.waitUntil(self.registration.showNotification(d.t||'PKM Community',{body:d.b||'',tag:d.g||'geral',renotify:true,icon:'/icone-trocas-192.png',badge:'/aviso-96.png',lang:d.l||'pt',data:{u:/^\/#ir=[\w-]+$/.test(d.u)?d.u:'/'}}));
+  e.waitUntil(self.registration.showNotification(d.t||'PKM Community',{body:d.b||'',tag:d.g||'geral',renotify:true,icon:'/icone-iniciais-192.png',badge:'/aviso-96.png',lang:d.l||'pt',data:{u:/^\/#ir=[\w-]+$/.test(d.u)?d.u:'/'}}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();const u=e.notification.data&&e.notification.data.u||'/';

@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-29.1',d:'2026-12-29',
+   pt:['Ícone novo','O ícone da app tem agora as cartas dos três iniciais: folha, chama e gota. No telemóvel pode demorar alguns dias a mudar.'],
+   en:['New icon','The app icon now shows the cards of the three starters: leaf, flame and drop. It may take a few days to change on your phone.'],
+   es:['Icono nuevo','El icono de la app tiene ahora las cartas de los tres iniciales: hoja, llama y gota. En el móvil puede tardar unos días en cambiar.'],
+   fr:['Nouvelle icône','L\'icône de l\'app montre maintenant les cartes des trois starters : feuille, flamme et goutte. Sur ton téléphone, le changement peut prendre quelques jours.']},
   {v:'2026-12-28.3',d:'2026-12-28',
    pt:['Passa de carta em carta com o dedo','Ao abrir uma carta num set, desliza o dedo para a esquerda para ver a seguinte e para a direita para ver a anterior. Se tiveres um filtro ligado, passas só por essas cartas.'],
    en:['Swipe from card to card','When you open a card in a set, swipe left for the next one and right for the previous one. If a filter is on, you only go through those cards.'],
