@@ -18,6 +18,9 @@ function dfL(o){
 }
 const dfG=(t,l)=>`<h2 class="dfh">${t}</h2><div class="dfg">${l.filter(Boolean).join('')}</div>`;
 const dfB=(s,a,l)=>`<button type="button" class="simbt" ${a} aria-label="${l}">${dfS(s)}</button>`;
+/* tema e cor: em Definições e no símbolo do cabeçalho da Coleção */
+const dfTema=()=>dfL({s:'tema',t:'Tema',it:'Tema',i:'Automático segue o tema do teu telemóvel ou computador.',d:`<div class="dft" role="group" aria-label="Tema">${[['auto','Automático','tema'],['claro','Claro','sol'],['escuro','Escuro','lua']].map(([k,l,s])=>`<button type="button" data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}" aria-label="${l}">${dfS(s)}</button>`).join('')}</div>`});
+const dfCor=()=>dfL({s:'paleta',t:'Cor',b:CORES[corLer()][0],d:`<div class="dfc" role="group" aria-label="Cores">${Object.entries(CORES).map(([k,[l]])=>`<button type="button" class="${k}" data-act="cor" data-t="${k}" aria-pressed="${corLer()===k}" aria-label="${l}">${corSimb(k)}</button>`).join('')}</div>`});
 function rDef(){
   const c=ctLer(),on=!!c&&c.tipo==='conta',av=on?avEstado():'',eu=coEu(),cor=corLer();
   const conta=on?[
@@ -29,8 +32,7 @@ function rDef(){
     eu&&eu.gere&&dfL({s:'bandeira',t:'Denúncias',a:'data-act="goDenuncias"',d:(eu.den?`<span class="dfn">${eu.den}</span>`:'')+dfS('seta','dfs')})
   ]:[dfL({s:'pessoa',t:'Criar conta ou entrar',a:'data-ct="abrir"',it:'Conta',i:'Com conta, as tuas cartas aparecem em qualquer aparelho onde entres.'})];
   return dfG('Conta',conta)+dfG('Aspeto',[
-    dfL({s:'tema',t:'Tema',it:'Tema',i:'Automático segue o tema do teu telemóvel ou computador.',d:`<div class="dft" role="group" aria-label="Tema">${[['auto','Automático','tema'],['claro','Claro','sol'],['escuro','Escuro','lua']].map(([k,l,s])=>`<button type="button" data-act="tema" data-t="${k}" aria-pressed="${tmLer()===k}" aria-label="${l}">${dfS(s)}</button>`).join('')}</div>`}),
-    dfL({s:'paleta',t:'Cor',b:CORES[cor][0],d:`<div class="dfc" role="group" aria-label="Cores">${Object.entries(CORES).map(([k,[l]])=>`<button type="button" class="${k}" data-act="cor" data-t="${k}" aria-pressed="${cor===k}" aria-label="${l}">${corSimb(k)}</button>`).join('')}</div>`}),
+    dfTema(),dfCor(),
     dfL({s:'mundo',t:'Idioma',i:'Os nomes das cartas e dos sets ficam em inglês, como no catálogo oficial.',d:`<div class="ids dfid" role="group" aria-label="Idioma">${Object.entries(IDS).map(([k,l])=>`<button type="button" data-idi="${k}" lang="${k}" data-cru aria-pressed="${k===IDI}" aria-label="${l}">${k.toUpperCase()}</button>`).join('')}</div>`})
   ])+dfG('Cartas',[
     dfL({s:'cartas',t:'Coleções',b:`<span data-cru>${esc(colName())}</span>`,a:'data-act="colsSheet"'}),

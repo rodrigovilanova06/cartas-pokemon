@@ -15,6 +15,8 @@ html,body{margin:0}
 body{background:var(--bg) linear-gradient(180deg,var(--accsoft),transparent 300px) no-repeat;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body.lock{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
+/* tocar ou carregar em texto não o seleciona; nos campos de escrever, sim */
+body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(170px + env(safe-area-inset-bottom))}
 h1,h2,.hf{font-family:var(--hf)}
@@ -107,9 +109,9 @@ body.cat{background:var(--bg)}
 .done{display:inline-block;background:#fff;color:#1c8a4e;font-weight:700;font-size:12px;border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
 .q{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:48px;margin:0 0 10px;box-shadow:var(--shadow)}
 .q:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
-.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 -10px;padding:2px 10px 12px;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 15px;font-size:14px;min-height:40px;transition:transform .12s}
+.seg button{flex:none;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--acc)));box-shadow:0 3px 8px rgba(20,40,80,.09);border-radius:99px;padding:8px 15px;font-size:14px;min-height:40px;transition:transform .12s}
 .mver{border-top:1px solid var(--line);padding:10px 0}
 .mvh{display:flex;justify-content:space-between;font-size:15px}.mvh span{color:var(--mute);font-size:13px}
 .vers{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
@@ -123,7 +125,7 @@ body.cat{background:var(--bg)}
 .strow span{color:var(--mute)}.strow b{white-space:nowrap}
 .rr{padding:7px 0}.rh{display:flex;justify-content:space-between;font-size:14px}
 .bar.sm2{height:6px;margin:6px 0 0}
-.seg button[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--sel) 74%,#fff),var(--sel));color:var(--selink);border-color:transparent;background-origin:border-box;box-shadow:0 4px 10px var(--hsh)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
 .chip{position:relative;aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--line);background:var(--card);color:var(--mute);font-family:var(--hf);font-weight:600;font-size:15px;display:grid;place-items:center;padding:0;transition:transform .12s}
 .chip.own{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accink);border:0;box-shadow:0 4px 10px var(--hsh)}
@@ -537,10 +539,11 @@ h2 .inf{margin:-14px -12px}
 .en-ini [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px;transform:translateY(-4px)}
 .en-ir:disabled{opacity:.45;box-shadow:none}#en-t:focus{outline:0}
 /* símbolo do inicial no canto do resumo da Coleção */
-.hsimb{position:absolute;top:14px;right:16px;z-index:1;width:42px;height:42px;pointer-events:none}.hsimb:empty{display:none}
+.hsimb{position:absolute;top:12px;right:14px;z-index:1;width:46px;height:46px;padding:8px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff}.hsimb:active{transform:scale(.94)}
 .hsimb svg{display:block;width:100%;height:100%;fill:rgba(255,255,255,.16);stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-:root:is([data-cor=planta],[data-cor=fogo],[data-cor=agua]) .hstk .colbtn{max-width:calc(100% - 56px)}
-@media(max-height:740px){.hsimb{top:9px;right:14px;width:34px;height:34px}}
+.hstk .colbtn{max-width:calc(100% - 56px)}
+@media(max-height:740px){.hsimb{top:4px;right:12px;width:44px;height:44px;padding:9px}}
+.colbtn .simb{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:6px}
 .coapa{font-style:italic;opacity:.75}.comal{color:var(--warn);font-size:12.5px;margin:3px 6px 0}.cotu{font-style:normal}
 .cofr>.t{flex:1;min-width:0}.cofr>.t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cofr>.cosm{padding:8px 11px}
 .coeu small{white-space:nowrap}.cotop .stabs button{white-space:nowrap}.cotop .conv{min-width:18px;height:18px;font-size:11px;padding:0 5px}
@@ -624,3 +627,9 @@ button.dfm::after{content:"";position:absolute;inset:0}button.dfm:focus-visible{
 /* passar de carta com o dedo (passar.js) */
 #sheet .panel:has(.cpag){overflow-x:hidden;min-height:var(--psalt,0)}
 .pssai{position:absolute;top:26px;left:16px;overflow:hidden;pointer-events:none}
+/* no telemóvel as janelas fecham a deslizar para baixo ou a tocar fora: o ✕ não se vê, mas continua lá para quem usa leitor de ecrã. Com rato, aparece */
+@media(hover:none) and (pointer:coarse){
+#sheet .xf,#sheet .pfe,.folhasai .xf,.folhasai .pfe{position:absolute;float:none;top:0;right:0;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);box-shadow:none}
+#sheet .cnome,.folhasai .cnome{padding-right:0}#sheet .cpl .cnome{padding-right:52px}.pfx.cpe{right:12px}
+#sheet .panel::before,.folhasai .panel::before{background:color-mix(in srgb,var(--mute) 55%,transparent)}
+}

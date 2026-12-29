@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-29.4',d:'2026-12-29',
+   pt:['Muda a cor na página da coleção','Toca no símbolo do canto superior direito da Coleção para mudar o tema e a cor. No telemóvel, as janelas fecham-se a deslizar para baixo ou a tocar fora delas, por isso o ✕ saiu. Tocar em texto já não o seleciona.'],
+   en:['Change the colour from your collection','Tap the symbol at the top right of Collection to change the theme and colour. On your phone, panels close by swiping down or tapping outside them, so the ✕ is gone. Tapping text no longer selects it.'],
+   es:['Cambia el color desde la colección','Toca el símbolo de arriba a la derecha en Colección para cambiar el tema y el color. En el móvil, las ventanas se cierran deslizando hacia abajo o tocando fuera, por eso ya no está la ✕. Tocar un texto ya no lo selecciona.'],
+   fr:['Change la couleur depuis ta collection','Touche le symbole en haut à droite de Collection pour changer le thème et la couleur. Sur ton téléphone, glisse vers le bas ou touche à côté pour fermer les fenêtres : la ✕ a disparu. Toucher un texte ne le sélectionne plus.']},
   {v:'2026-12-29.3',d:'2026-12-29',
    pt:['A app abre com animação','Ao abrir a app, mesmo com a sessão iniciada, aparece o símbolo, que depois encolhe e mostra o nome. A tua coleção carrega entretanto. Um toque no ecrã salta a animação.'],
    en:['The app opens with an animation','When you open the app, even when signed in, the symbol appears, then shrinks and shows the name. Your collection loads in the meantime. Tap the screen to skip the animation.'],

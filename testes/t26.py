@@ -30,8 +30,8 @@ with P() as p:
         for k in('azul','vermelho','planta','fogo','agua'):
             g.click('#nav [data-v=more]');g.click(f'[data-act=cor][data-t={k}]');g.click(f'[data-act=tema][data-t={t}]');assert cor(g)==k
             if k not in('azul','vermelho'):assert not g.evaluate(CT),(k,t,g.evaluate(CT))
-            g.click('#nav [data-v=home]');v=g.locator('.hsimb').is_visible();assert v==(k not in('azul','vermelho'));S[k]=g.inner_html('.hsimb');g.wait_for_timeout(150);g.screenshot(path=f'/tmp/ini_{k}_{t}.png')
-    assert len({S['planta'],S['fogo'],S['agua']})==3 and S['azul']==''
+            g.click('#nav [data-v=home]');assert g.locator('.hsimb svg').is_visible();S[k]=g.inner_html('.hsimb');g.wait_for_timeout(150);g.screenshot(path=f'/tmp/ini_{k}_{t}.png')
+    assert len({S['planta'],S['fogo'],S['agua']})==3 and S['azul']==S['vermelho'] and S['azul'] not in(S['planta'],S['fogo'],S['agua'])
     # o simbolo nao tapa o nome da colecao, mesmo comprido, nem os quadros; tambem em ecras baixos e estreitos
     g.evaluate("store.cols[0].name='Uma coleção com um nome mesmo muito comprido';render()")
     for w,h in((375,844),(320,640)):
@@ -39,7 +39,7 @@ with P() as p:
         q=g.evaluate("['.hero','.hsimb','.colbtn','.hero .hstats'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]})");H_,s,c,k=q
         assert s[2]<=H_[2]-10 and s[1]>=H_[1] and c[2]<=s[0] and s[3]<=k[1]+1,(w,h,q);g.screenshot(path=f'/tmp/ini_{w}.png')
     # ficar com o azul; sem conta e entrar nao perguntam
-    g=abre();cria(g);g.click('[data-k=agua]');g.click('[data-ct=semini]');g.wait_for_selector('#entrada',state='detached');assert cor(g)=='azul' and not g.locator('.hsimb').is_visible()
+    g=abre();cria(g);g.click('[data-k=agua]');g.click('[data-ct=semini]');g.wait_for_selector('#entrada',state='detached');assert cor(g)=='azul' and g.locator('.hsimb').is_visible()
     g=abre();g.click('[data-ct=sem]');g.wait_for_selector('#entrada',state='detached');assert cor(g)=='azul'
     g=abre();g.click('[data-ct=entrar]');cria(g);g.wait_for_selector('#entrada',state='detached')
     # traduzido

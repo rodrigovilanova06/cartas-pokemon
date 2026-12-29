@@ -96,14 +96,17 @@ const LST='cartas-pokemon-tema',tmLer=()=>{try{const t=localStorage.getItem(LST)
 const CORES={azul:['Azul','','#173f98'],vermelho:['Vermelho','','#b9121d'],planta:['Bulbasaur','Planta','#14603a'],fogo:['Charmander','Fogo','#b23a08'],agua:['Squirtle','Água','#0a5568']};
 /* símbolos nossos (folha, chama, gota): não são os das cartas */
 const corSimb=k=>COR_SIMB[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${COR_SIMB[k]}</svg>`:'';
+/* no cabeçalho da Coleção: o símbolo do inicial, ou uma paleta nas cores sem símbolo */
+const corIcone=k=>corSimb(k)||'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.5 0 2-1 1.7-2.2-.4-1.5.5-2.8 2-2.8h2.3a2.5 2.5 0 0 0 2.5-2.5C20.5 7.5 16.7 3.5 12 3.5Z"/><path d="M7.8 11.5h.01M10.5 7.8h.01M15 8.3h.01" stroke-width="2.8"/></svg>';
 function corMuda(k){try{k!=='azul'&&CORES[k]?localStorage.setItem(LSCOR,k):localStorage.removeItem(LSCOR)}catch(e){}tmAplica();siAviso()}
 const LSCOR='cartas-pokemon-cor',corLer=()=>{try{const c=localStorage.getItem(LSCOR);return CORES[c]?c:'azul'}catch(e){return'azul'}};
 const tmMQ=matchMedia('(prefers-color-scheme:dark)');
 function tmAplica(){const t=tmLer(),e=t==='escuro'||(t==='auto'&&tmMQ.matches);document.documentElement.dataset.tema=e?'escuro':'claro';
   const c=corLer();document.documentElement.dataset.cor=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=CORES[c][2];const f=document.querySelector('link[rel=manifest]'),u='/manifest'+(c==='azul'?'':'-'+c)+'.webmanifest';if(f&&f.getAttribute('href')!==u)f.setAttribute('href',u); /* a barra de baixo do Android usa a cor da ficha de instalação */
-  const h=document.querySelector('.hsimb');if(h)h.innerHTML=corSimb(c)}
+  const h=document.querySelector('.hsimb');if(h)h.innerHTML=corIcone(c);const g=document.getElementById('corg');if(g)g.innerHTML=dfTema()+dfCor()}
 tmMQ.addEventListener('change',tmAplica);window.addEventListener('storage',e=>{if(e.key===LST||e.key===LSCOR)tmAplica()});tmAplica();
 Object.assign(A,{
+  corSheet(){openSheet(`${XF}<h3>Tema e cor</h3><div class="dfg" id="corg">${dfTema()+dfCor()}</div>`)},
   tema(t){try{t.dataset.t==='auto'?localStorage.removeItem(LST):localStorage.setItem(LST,t.dataset.t)}catch(e){}tmAplica();keepY(render)},
   cor(t){corMuda(t.dataset.t);keepY(render)},
   mtab(t){S.mtab=t.dataset.t;render();scrollTo(0,0)},

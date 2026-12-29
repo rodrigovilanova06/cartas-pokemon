@@ -27,7 +27,7 @@ with P() as p:
     # set: Cartas e Estatísticas; tocar numa carta continua a abrir; com a página da carta aberta não muda
     g.evaluate("A.openSet({dataset:{id:'sv3pt5'}})");g.wait_for_timeout(200);assert ativo()=='cards'
     dedo(200,650,195,250);assert g.evaluate('scrollY')>100;esq();assert ativo()=='stats' and g.locator('#sheet').is_hidden();dir_();assert ativo()=='cards'
-    g.locator('[data-act=chip]').first.tap();g.wait_for_selector('.cpag');esq(600);assert g.evaluate('S.stab')=='cards';g.click('.pfx')
+    g.locator('[data-act=chip]').first.tap();g.wait_for_selector('.cpag');esq(600);assert g.evaluate('S.stab')=='cards';g.evaluate('closeSheet()')
     # não apanha a caixa de pesquisa
     y=g.evaluate("(r=>r.y+r.height/2)(document.querySelector('#q').getBoundingClientRect())");dedo(250,y,60,y);assert ativo()=='cards'
     # Mais

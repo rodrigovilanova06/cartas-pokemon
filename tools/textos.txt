@@ -36,8 +36,10 @@ Cancelar|Cancel|Cancelar|Annuler
 Guardar|Save|Guardar|Enregistrer
 Dá um nome à coleção|Give the collection a name|Ponle un nombre a la colección|Donne un nom à la collection
 A atualizar preços… {n} de {m}|Updating prices… {n} of {m}|Actualizando precios… {n} de {m}|Mise à jour des prix… {n} sur {m}
-Preços vistos hoje|Prices checked today|Precios vistos hoy|Prix vérifiés aujourd'hui
-Preços vistos a {a}|Prices checked on {a}|Precios vistos el {a}|Prix vérifiés le {a}
+Preços atualizados hoje|Prices updated today|Precios actualizados hoy|Prix mis à jour aujourd'hui
+Preços atualizados a {a}|Prices updated on {a}|Precios actualizados el {a}|Prix mis à jour le {a}
+Mudar o tema e a cor|Change theme and colour|Cambiar el tema y el color|Changer le thème et la couleur
+Tema e cor|Theme and colour|Tema y color|Thème et couleur
 Preços por atualizar|Prices not updated yet|Precios sin actualizar|Prix à mettre à jour
 Não há cartas com preço para consultar|There are no cards with a price to look up|No hay cartas con precio para consultar|Aucune carte avec un prix à consulter
 Sem ligação à internet|No internet connection|Sin conexión a internet|Pas de connexion internet
