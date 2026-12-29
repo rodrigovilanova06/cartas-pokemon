@@ -24,5 +24,19 @@ with P() as p:
     g=abre(375,760,reduced_motion='reduce');assert not g.evaluate(M)['abre'] and g.evaluate(M)['o']==1
     # quem volta à página de entrada mais tarde não espera pela animação
     g.click('[data-ct=sem]');g.wait_for_selector('#entrada',state='detached');g.emulate_media(reduced_motion='no-preference');g.evaluate('ctMostrar()');assert not g.evaluate(M)['abre']
+    # com sessão, ou sem conta por escolha: a mesma abertura por cima da coleção, que já carrega por trás; no fim desaparece
+    def dentro(w=375,h=760,tipo='conta',url='',ses=True,**k):
+        x=b.new_context(viewport={'width':w,'height':h},service_workers='block',**k);x.route(re.compile('https://'),lambda r:r.abort());x.add_init_script("localStorage.setItem('cartas-pokemon-conta',JSON.stringify({tipo:'%s',uid:'u1',email:'ana@x.pt'}))"%tipo);ses and x.add_init_script("localStorage.setItem('cartas-pokemon-sessao',JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.c',refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:'u1',email:'ana@x.pt'}}))");g=x.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.goto(U+url,wait_until='commit');return g
+    for w,h,tipo in((375,760,'conta'),(320,568,'sem'),(1100,700,'conta')):
+        g=dentro(w,h,tipo);g.wait_for_selector('#abertura');g.evaluate("window.AN=document.getAnimations().filter(a=>a.effect.getTiming().duration===2400);AN.forEach(a=>a.pause())");assert g.evaluate('AN.length')==4
+        Q="t=>{AN.forEach(a=>{a.currentTime=t});const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return[b.left+b.width/2,b.top,b.bottom,b.width]};return[r('.en-leque'),r('.en-nome'),+getComputedStyle(document.querySelector('.en-nome')).opacity,+getComputedStyle(document.querySelector('#abertura')).opacity]}"
+        l,n,o,c=g.evaluate(Q,900);assert abs(l[0]-w/2)<2 and abs((l[1]+l[2])/2-h/2)<3 and o==0 and c==1,(l,o,c);l2,n2,o,c=g.evaluate(Q,1700);assert l2[3]<l[3]*.85 and o==1 and c==1 and n2[1]>l2[2] and abs(n2[0]-w/2)<2,(l2,n2,o,c)
+        F=os.environ.get('FOTOS');F and g.screenshot(path=f'{F}/abre_{w}.png');g.wait_for_function("typeof CAT!=='undefined'&&CAT.ready");assert g.locator('.hero').count()==1;g.evaluate('AN.forEach(a=>a.finish())');g.wait_for_selector('#abertura',state='detached',timeout=1000)
+    # corre sozinha; um toque salta; ao recarregar (atualização da app), por link ou com menos movimento não aparece
+    g=dentro();g.wait_for_selector('#abertura');g.wait_for_selector('#abertura',state='detached',timeout=6000);g.reload();g.wait_for_function("typeof CAT!=='undefined'&&CAT.ready");assert g.locator('#abertura').count()==0
+    g=dentro();g.wait_for_selector('#abertura');g.wait_for_function("typeof CAT!=='undefined'&&CAT.ready");g.mouse.click(180,700);g.wait_for_selector('#abertura',state='detached',timeout=1000);assert g.evaluate('S.view')=='home'
+    for k in({'url':'#ir=chat'},{'reduced_motion':'reduce'}):g=dentro(**k);g.wait_for_function("typeof CAT!=='undefined'&&CAT.ready");assert g.locator('#abertura').count()==0,k
+    # sessão terminada: a página de entrada toma logo o lugar da animação
+    g=dentro(ses=False);g.wait_for_selector('#entrada');assert g.locator('#abertura').count()==0 and 'sessão terminou' in g.inner_text('#en-e0')
     assert not E,E
 print('ok entrada animada')

@@ -300,6 +300,7 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 .en-marca{display:grid;justify-items:center}
 .en-leque{position:relative;width:88px;height:123px;transform-origin:50% 100%}
 .en-nome{margin-top:24px;text-align:center;color:#fff}.en-nome h1,.en-nome b{display:block;margin:0;font-size:32px;font-weight:700;line-height:1.2;color:#fff}.en-nome p{margin:2px 0 0;font-size:16px;color:#fff;opacity:.9}
+#abertura{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,var(--h1),var(--h2))}
 #entrada.abre{overflow:hidden}.abre .en-topo{overflow:visible}
 .ec{position:absolute;inset:0;transform-origin:50% 128%;transform:rotate(var(--a)) translateY(var(--y));filter:drop-shadow(0 10px 14px rgba(70,5,0,.32));animation:abre .75s cubic-bezier(.2,.9,.3,1.12) both}
 .ec svg{display:block;width:100%;height:100%}

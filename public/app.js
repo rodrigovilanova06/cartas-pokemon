@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-29.2';
+const VERSAO='2026-12-29.3';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -1020,6 +1020,7 @@ async function verVersao(){
   try{
     const r=await fetch('/versao.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const v=String((await r.json()).v||'');if(!v||v===VERSAO)return;
+    if(document.getElementById('abertura')){setTimeout(verVersao,900);return}/* não corta a animação de abertura */
     /* não interrompe quem está a escrever ou a digitalizar */
     if(ctAberto()||!$('#sheet').hidden||($('#scan')&&!$('#scan').hidden)||PR.run){setTimeout(verVersao,20000);return}
     if(sessionStorage.getItem('v-tentada')===v)return;sessionStorage.setItem('v-tentada',v);

@@ -37,20 +37,29 @@ function ctErro(e){
     email_address_invalid:'Este email não é aceite. Confirma se está bem escrito.',email_address_not_authorized:'Ainda não é possível enviar emails para este endereço.',signup_disabled:'De momento não é possível criar contas.',
     user_banned:'Esta conta está bloqueada.'})[c]||(e&&e.status===429?'Muitas tentativas seguidas. Espera uns minutos.':'Algo correu mal. Tenta de novo daqui a pouco.');
 }
-/* ao abrir a app: o símbolo ao centro, em grande; encolhe e o nome aparece por baixo; depois sobe o resto. Um toque salta para o fim */
+/* ao abrir a app: o símbolo ao centro, em grande; encolhe e o nome aparece por baixo; depois sobe o resto. Um toque salta para o fim.
+   Com sessão iniciada é igual, mas no fim, em vez do formulário, a cortina desaparece e fica a coleção (ctCortina) */
 function ctAbre(d){
   const q=s=>d.querySelector(s),m=q('.en-marca'),l=q('.en-leque'),n=q('.en-nome'),f=q('.en-folha');if(!m.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const T=2400,a=m.getBoundingClientRect(),b={h:l.offsetHeight,fim:a.top+l.offsetHeight},W=innerWidth,H=innerHeight,g=Math.min(1.9,W*.62/(l.offsetWidth*1.9)),p=1+(g-1)*.35;
-  const x=W/2-(a.left+a.width/2),y1=H/2-(b.fim-g*b.h/2),y2=H/2-(a.top+a.height/2)+(p-1)*b.h/2,lado=f.getBoundingClientRect().left>W*.3,t=(x,y)=>`translate(${x}px,${y}px)`,E='cubic-bezier(.45,0,.2,1)',o={duration:T,fill:'backwards'};
+  const x=W/2-(a.left+a.width/2),y1=H/2-(b.fim-g*b.h/2),y2=H/2-(a.top+a.height/2)+(p-1)*b.h/2,lado=!!f&&f.getBoundingClientRect().left>W*.3,t=(x,y)=>`translate(${x}px,${y}px)`,E='cubic-bezier(.45,0,.2,1)',o={duration:T,fill:'backwards'};
   d.classList.add('abre');const A=[
     m.animate([{transform:t(x,y1),offset:0},{transform:t(x,y1),offset:.42,easing:E},{transform:t(x,y2),offset:.62},{transform:t(x,y2),offset:.76,easing:E},{transform:'none',offset:1}],o),
     l.animate([{transform:`scale(${g})`,offset:0},{transform:`scale(${g})`,offset:.42,easing:E},{transform:`scale(${p})`,offset:.62},{transform:`scale(${p})`,offset:.76,easing:E},{transform:'none',offset:1}],o),
-    n.animate([{opacity:0,transform:'translateY(14px)',offset:0},{opacity:0,transform:'translateY(14px)',offset:.52,easing:'ease-out'},{opacity:1,transform:'none',offset:.68},{opacity:1,transform:'none',offset:1}],o),
-    f.animate([{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:0},{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:.76,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'none',offset:1}],o)];
+    n.animate([{opacity:0,transform:'translateY(14px)',offset:0},{opacity:0,transform:'translateY(14px)',offset:.52,easing:'ease-out'},{opacity:1,transform:'none',offset:.68},{opacity:1,transform:'none',offset:1}],o)];
+  if(f)A.push(f.animate([{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:0},{transform:lado?'translateX(110%)':`translateY(${H}px)`,offset:.76,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'none',offset:1}],o));
+  else A.push(d.animate([{opacity:1,offset:0},{opacity:1,offset:.8,easing:'ease-in'},{opacity:0,offset:.94},{opacity:0,offset:1}],o));
   const salta=()=>A.forEach(z=>z.finish());d.addEventListener('pointerdown',salta,{once:true});d.addEventListener('keydown',salta,{once:true});
-  A[0].finished.then(()=>d.classList.remove('abre'),()=>{});
+  return A[0].finished.then(()=>d.classList.remove('abre'),()=>{});
+}
+/* quem já entrou: a mesma abertura por cima da app, que carrega por trás. Não aparece ao recarregar, nem ao abrir por uma notificação ou por um link de troca ou de amigo */
+function ctCortina(){
+  const nv=performance.getEntriesByType('navigation')[0];if(window.semAbertura||location.hash||(nv&&nv.type!=='navigate')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const d=document.createElement('div');d.id='abertura';d.setAttribute('aria-hidden','true');d.innerHTML=`<div class="en-marca"><div class="en-leque">${CT_CARTAS.map(ctCarta).join('')+CT_SELO}</div><div class="en-nome"><b>PKM Community</b><p>A tua coleção Pokémon, carta a carta.</p></div></div>`;
+  document.body.append(d);const fim=()=>d.remove(),p=ctAbre(d);if(!p)return fim();p.then(fim);setTimeout(fim,5000);/* nunca tapa a app */
 }
 function ctMostrar(aviso,abre){
+  const ab=document.getElementById('abertura');if(ab)ab.remove();
   let d=document.getElementById('entrada');
   if(!d){d=document.createElement('div');d.id='entrada';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','en-t');document.body.append(d)}
   d.classList.remove('sai');document.documentElement.classList.add('fechada');
@@ -160,11 +169,13 @@ document.addEventListener('click',async e=>{
 (()=>{
   const c=ctLer(),w=ctEspera();
   if(c&&c.tipo==='conta'){
+    ctCortina();
     /* confirma a sessão sem bloquear a app; sem internet fica tudo como está */
     ctSb().then(s=>s.auth.getSession()).then(r=>{if(r.error&&/Retryable|fetch/i.test(r.error.name+r.error.message))return;if(!r.data.session&&navigator.onLine!==false&&(ctLer()||{}).tipo==='conta'&&!ctAberto())ctFora('A tua sessão terminou. Entra outra vez.')}).catch(()=>{});
     return;
   }
   if(w){CT.email=w.email;CT.modo=w.modo;CT.env=w.h;return ctMostrar()}
   if(c&&c.tipo==='demo'){CT.email=c.email;CT.modo='criar';return ctMostrar('As contas agora são a sério. Cria a tua para continuares. As tuas cartas estão guardadas.')}
-  if(!c)ctMostrar('',true);
+  if(!c)return ctMostrar('',true);
+  ctCortina();
 })();

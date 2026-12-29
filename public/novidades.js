@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-29.3',d:'2026-12-29',
+   pt:['A app abre com animação','Ao abrir a app, mesmo com a sessão iniciada, aparece o símbolo, que depois encolhe e mostra o nome. A tua coleção carrega entretanto. Um toque no ecrã salta a animação.'],
+   en:['The app opens with an animation','When you open the app, even when signed in, the symbol appears, then shrinks and shows the name. Your collection loads in the meantime. Tap the screen to skip the animation.'],
+   es:['La app se abre con animación','Al abrir la app, incluso con la sesión iniciada, aparece el símbolo, que después se encoge y muestra el nombre. Tu colección se carga mientras tanto. Un toque en la pantalla salta la animación.'],
+   fr:['L\'app s\'ouvre avec une animation','À l\'ouverture de l\'app, même en étant connecté, le symbole apparaît, puis rétrécit et montre le nom. Ta collection charge pendant ce temps. Touche l\'écran pour passer l\'animation.']},
   {v:'2026-12-29.2',d:'2026-12-29',
    pt:['Página de entrada animada','Ao abrir a página de entrada aparece primeiro o símbolo da app. Depois encolhe e o nome surge por baixo. Um toque no ecrã salta a animação.'],
    en:['Animated welcome page','The welcome page now opens with the app symbol. It then shrinks and the name appears below. Tap the screen to skip the animation.'],
