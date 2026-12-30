@@ -37,7 +37,7 @@ function rDef(){
   ])+dfG('Cartas',[
     dfL({s:'cartas',t:'Coleções',b:`<span data-cru>${esc(colName())}</span>`,a:'data-act="colsSheet"'}),
     dfL({s:'relogio',t:'Histórico',a:'data-act="nav" data-v="history"'}),
-    dfL({s:'euro',t:'Valor das cartas',b:`<span class="prline">${priceLine()}</span>`,i:'Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.',d:dfB('outra','data-act="mktAll"','Atualizar agora')})
+    dfL({s:'euro',t:'Valor das cartas',b:`<span class="prline">${priceLine()}</span>`,i:'Atualiza sozinho na primeira vez que abres a app em cada dia.\nO Top 16 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.',d:dfB('outra','data-act="mktAll"','Atualizar agora')})
   ])+dfG('Dados',[
     dfL({s:'baixar',t:'Exportar cópia',a:'data-act="exportJson"',d:'',i:'Guarda tudo num ficheiro, incluindo as tuas fotos, para poderes repor mais tarde.'}),
     dfL({s:'subir',t:'Importar cópia',a:'data-act="importSheet"',d:'',i:'Repõe uma cópia exportada antes, desta app ou da versão no Claude. Junta aos dados atuais.'}),

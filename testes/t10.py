@@ -1,7 +1,7 @@
 import os
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys;sys.path.insert(0,RAIZ+'/testes');from apoio import ctx
-# Arranque: abre no Top 10, com ou sem favoritos; sem cartas nem favoritos mostra as boas-vindas.
+# Arranque: abre no Top 16, com ou sem favoritos; sem cartas nem favoritos mostra as boas-vindas.
 import functools,http.server,threading,re
 from playwright.sync_api import sync_playwright as P
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory=RAIZ+'/public');H.log_message=lambda *a:None

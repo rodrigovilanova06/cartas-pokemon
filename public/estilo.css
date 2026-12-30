@@ -426,8 +426,6 @@ html.fechada body>*:not(#entrada):not(script){visibility:hidden}
 #cqf.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}
 #cqf .t{min-width:0}#cqf small{display:block;color:var(--acc);font-weight:700;font-size:12.5px}#cqf b{font-family:var(--hf);font-weight:600;font-size:17px;line-height:1.2}
 /* top 10 da coleção */
-.toppos{flex:none;width:22px;text-align:center;font-family:var(--hf);font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
-.item .topval{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .htabs button{flex:1 0 auto;white-space:nowrap;padding:8px 9px;font-size:13.5px}
 /* resumo e separadores fixos na Coleção */
 .hstk{padding-bottom:0}
@@ -459,9 +457,18 @@ h2 .inf{margin:-14px -12px}
 .corv.vermelho{background:linear-gradient(135deg,#b9121d,#e02f34);border-bottom-color:#1b2f63}
 .corv i{width:18px;height:18px;border-radius:50%;background:#ffcb05}
 .card2 .tmsub{margin:16px 0 10px;font-weight:700}
-/* título do Top 10 com o estado dos preços */
-.toph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.toph .prline{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px;color:var(--mute);text-align:right}
+/* Top em grelha: 4 × 4 cartas entre os separadores e a barra de baixo; em ecrãs baixos a carta não encolhe mais do que isto e desliza-se */
+.tg{--g:7px;--h:max(84px,calc((100dvh - var(--stkh,250px) - 108px - env(safe-area-inset-bottom) - 3*var(--g))/4));display:grid;grid-template-columns:repeat(4,min(calc((100% - 3*var(--g))/4),calc(var(--h)*245/342)));gap:var(--g);justify-content:space-between}
+.tgc{position:relative;padding:0;border:0;background:none;border-radius:6px;box-shadow:0 2px 6px rgba(20,40,80,.22);transition:transform .12s}
+.tgc:active{transform:scale(.96)}
+.tgc .mini,.tgc .cico{display:block;width:100%;height:auto;border-radius:6px}
+.tgp{position:absolute;left:-3px;top:-3px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:var(--acc);color:var(--card);font-family:var(--hf);font-size:12.5px;font-weight:700;border:2px solid var(--card)}
+.tgv{position:absolute;left:3px;right:3px;bottom:3px;padding:2px 1px;border-radius:5px;background:rgba(10,16,32,.82);color:#fff;font-size:12px;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tgl{text-align:center;margin:112px 0 -60px}/* só se vê ao deslizar: no ecrã ficam apenas as cartas */
+@media(max-width:350px){.tgv{font-size:11px;letter-spacing:-.2px}}
+/* registo aberto pelo Top */
+#sheet .cpl.ctp .cnome,#sheet .cpl.ctp .cera{padding-left:0}.tci{width:100%}.tci .cimg{width:100%;height:auto;max-width:none}
+.tcs{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 -6px;font-size:14px;color:var(--mute)}.tcs button{width:44px;height:40px;border:0;background:none;color:var(--acc)}.tcs button:disabled{opacity:.3}.tcs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* os três separadores com a mesma largura */
 .htabs button{flex:1 1 0;min-width:0;padding:8px 4px}
 @media(max-width:374px){.hstk .hstats{gap:6px}.hstk .hstats div{gap:3px;padding:5px 2px}.hstk .hstats div b{font-size:15.5px;line-height:1.45}.hstk .hstats div span{font-size:10.5px}.hstk .hstats .hval{font-size:12px}}

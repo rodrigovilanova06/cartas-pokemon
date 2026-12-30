@@ -84,11 +84,10 @@ diferentes|different|diferentes|différentes
 no total|in total|en total|au total
 Total|Total|Total|Total
 Ainda sem preços|No prices yet|Aún sin precios|Pas encore de prix
-As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.|Your 10 most valuable cards will appear here once there are prices.|Tus 10 cartas más valiosas aparecerán aquí en cuanto haya precios.|Tes 10 cartes les plus chères apparaîtront ici dès qu'il y aura des prix.
+As tuas cartas mais valiosas aparecem aqui assim que houver preços.|Your most valuable cards show up here as soon as prices are available.|Tus cartas más valiosas aparecen aquí en cuanto haya precios.|Tes cartes les plus précieuses apparaissent ici dès que les prix sont disponibles.
 Sem nome|No name|Sin nombre|Sans nom
 tens {n}|you have {n}|tienes {n}|tu en as {n}
 já tens {n}|you already have {n}|ya tienes {n}|tu en as déjà {n}
-As mais valiosas|Most valuable|Las más valiosas|Les plus chères
 {n} carta com preço|{n} card with a price|{n} carta con precio|{n} carte avec prix
 {n} cartas com preço|{n} cards with a price|{n} cartas con precio|{n} cartes avec prix
 Mudar de coleção|Switch collection|Cambiar de colección|Changer de collection
@@ -179,7 +178,7 @@ Definições|Settings|Ajustes|Réglages
 Conquistas|Achievements|Logros|Succès
 Valor das cartas|Card values|Valor de las cartas|Valeur des cartes
 Atualiza sozinho na primeira vez que abres a app em cada dia.|Updates by itself the first time you open the app each day.|Se actualiza solo la primera vez que abres la app cada día.|Se met à jour tout seul la première fois que tu ouvres l'app chaque jour.
-O Top 10 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.|The Top 10 shows the price of one copy of each version. Duplicates aren't added up and cards without a price aren't included.|El Top 10 muestra el precio de una copia de cada versión. Las repetidas no suman y las cartas sin precio no entran.|Le Top 10 montre le prix d'un exemplaire de chaque version. Les doubles ne s'additionnent pas et les cartes sans prix ne comptent pas.
+O Top 16 mostra o preço de uma cópia de cada versão. As repetidas não somam e as cartas sem preço não entram.|The Top 16 shows the price of one copy of each version. Duplicates aren't added up and cards without a price aren't included.|El Top 16 muestra el precio de una copia de cada versión. Las repetidas no suman y las cartas sin precio no entran.|Le Top 16 montre le prix d'un exemplaire de chaque version. Les doubles ne s'additionnent pas et les cartes sans prix ne comptent pas.
 Todas as aquisições, da mais recente para a mais antiga.|All acquisitions, from newest to oldest.|Todas las adquisiciones, de la más reciente a la más antigua.|Toutes les acquisitions, de la plus récente à la plus ancienne.
 Coleções|Collections|Colecciones|Collections
 Podes ter várias coleções, cada uma com as suas cartas.|You can have several collections, each with its own cards.|Puedes tener varias colecciones, cada una con sus cartas.|Tu peux avoir plusieurs collections, chacune avec ses cartes.
@@ -1060,3 +1059,5 @@ Carta {n}|Card {n}|Carta {n}|Carte {n}
 {n} por confirmar|{n} to confirm|{n} por confirmar|{n} à confirmer
 Para confirmares à mão:|To check by hand:|Para comprobarlo a mano:|Pour vérifier à la main :
 Há várias cartas com este nome. Escolhe a tua.|There are several cards with this name. Pick yours.|Hay varias cartas con este nombre. Elige la tuya.|Plusieurs cartes portent ce nom. Choisis la tienne.
+Cópia anterior|Previous copy|Copia anterior|Exemplaire précédent
+Cópia seguinte|Next copy|Copia siguiente|Exemplaire suivant

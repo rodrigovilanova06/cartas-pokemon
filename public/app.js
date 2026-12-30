@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-29.5';
+const VERSAO='2026-12-30.1';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -289,21 +289,22 @@ function homeSetBtn(s,star){
   let v=0;cardsOf(s.id).forEach(c=>v+=cardValue(c,s).v);
   return`<button class="set" data-act="openSet" data-id="${esc(s.id)}">${x.total?ring(x.pct,56,6,col):`<span class="cnt">${x.owned}</span>`}<span class="sx"><strong>${star?'<span class="fstar">★</span> ':''}${esc(s.name)}</strong><small>${s.catalog?esc(s.series)+' · '+whenOf(s):'Set personalizado'}</small><span class="meta">${x.total?`<span><b>${x.inRange}</b> de ${x.total}</span><span><b>${x.missing}</b> em falta</span>`:`<span><b>${x.owned}</b> cartas</span>`}${x.dupes?`<span><b>${x.dupes}</b> repetidas</span>`:''}${v?`<span>≈ <b>${eur(v)}</b></span>`:''}</span></span></button>`;
 }
-/* as 10 mais valiosas: cada versão é uma carta, pelo preço de uma cópia; as repetidas não somam */
+const TOPN=16;/* 4 × 4 enche o ecrã de um telemóvel de 6 polegadas */
+/* as mais valiosas: cada versão é uma carta, pelo preço de uma cópia; as repetidas não somam */
 function topCartas(){
   const l=[];owned().forEach(c=>{const s=getSet(c.setId),n=versoes(c,s).n;finsOf(c,s).forEach(f=>{const m=mktOf(c,s,f);if(m&&m.currency==='EUR'&&m.price>0)l.push({c,s,f,p:m.price,n:n[f]||1})})});
-  return l.sort((a,b)=>b.p-a.p||String(a.c.name).localeCompare(String(b.c.name),'pt')||cmpNum(a.c,b.c)).slice(0,10);
+  return l.sort((a,b)=>b.p-a.p||String(a.c.name).localeCompare(String(b.c.name),'pt')||cmpNum(a.c,b.c)).slice(0,TOPN);
 }
 function topH(){
   const l=topCartas();
-  if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas 10 cartas mais valiosas aparecem aqui assim que houver preços.</p><p class="prline">${priceLine()}</p></div>`;
-  return`<h2 class="toph">As mais valiosas <small class="prline">${priceLine()}</small></h2><div class="list">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num];return`<button class="item own" data-act="openCard" data-id="${esc(x.c.id)}"><span class="toppos">${i+1}</span>${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="t"><b>${esc(x.c.name||'Sem nome')}</b><small>#${esc(x.c.num)} · ${esc(x.s?x.s.name:'')}</small><small>${esc(x.f)}${x.n>1?' · tens '+x.n:''}</small></span><span class="r topval">≈ ${eur(x.p)}</span></button>`}).join('')}</div>`;
+  if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas cartas mais valiosas aparecem aqui assim que houver preços.</p><p class="prline">${priceLine()}</p></div>`;
+  return`<div class="tg">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num],v=x.p<1000?eur(x.p):new Intl.NumberFormat(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x.p);return`<button type="button" class="tgc" data-act="openTop" data-id="${esc(x.c.id)}" data-f="${esc(x.f)}" aria-label="${i+1}. ${esc(x.c.name||'Sem nome')}, ${esc(x.f)}, ${v}">${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="tgp">${i+1}</span><span class="tgv">${v}</span></button>`}).join('')}</div><p class="note prline tgl">${priceLine()}</p>`;
 }
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
   const sets=mySets().sort(byDate),t=totals(),cv=collValue(),favs=favSets().sort(byDate);
   const hero=`<div class="hero"><button type="button" class="hsimb" data-act="corSheet" aria-label="Mudar o tema e a cor">${typeof corIcone==='undefined'?'':corIcone(corLer())}</button><button class="eyebrow colbtn" data-act="colsSheet" aria-label="Mudar de coleção">${simb('cartas')}${esc(colName())} ▾</button><h1>As minhas cartas</h1><div class="hstats"><div class="hdif"><b>${t.owned}</b><span>${t.owned===1?'diferente':'diferentes'}</span></div><div><b>${t.dupes}</b><span>${t.dupes===1?'repetida':'repetidas'}</span></div><div><b>${t.copies}</b><span>no total</span></div>${cv.n?`<p class="hval">Valor estimado ≈ <b>${eur(cv.v)}</b><small>${cv.n} ${cv.n===1?'carta com preço':'cartas com preço'}</small></p>`:''}</div></div>`;
-  const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top 10'],['mine','Os meus sets'],['fav','★ Favoritos']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg stabs htabs" role="tablist">${[['top','Top '+TOPN],['mine','Os meus sets'],['fav','★ Favoritos']].map(([k,l])=>`<button role="tab" data-act="htab" data-t="${k}" aria-pressed="${S.htab===k}">${l}</button>`).join('')}</div>`;
   let body;
   if(S.htab==='fav'&&(favs.length||sets.length))body=favs.length?favs.map(s=>homeSetBtn(s,true)).join(''):`<div class="empty">${BALL}<h2>Ainda sem favoritos</h2><p>No separador Sets, abre um set e toca na estrela ☆ para o marcar como favorito.</p></div>`;
   else if(S.htab==='top'&&sets.length)body=topH();
@@ -693,7 +694,7 @@ async function photosRender(){
    Cópias antigas podem ter mais fotos: ficam em «outras», para nada se perder, e pode escolher-se qual fica */
 const RF={id:'',blob:null,mais:[],del:[],urls:[]};
 function rfAbre(a){const f=a.fotos||[];Object.assign(RF,{id:f[0]||'',blob:null,mais:f.slice(1),del:[]})}
-async function rfDesenha(edit){
+async function rfDesenha(edit,of){/* of: sem foto da pessoa, mostra a imagem oficial desta carta */
   const run=++ftRun,box=$('#r-foto'),mb=$('#r-mais');if(!box)return;const urls=[];
   const ur=async id=>{try{const b=await ftVer(id);if(b){const u=URL.createObjectURL(b);urls.push(u);return u}}catch(e){}return''};
   if(RF.id&&!RF.blob&&!box.querySelector('img'))box.innerHTML='<div class="phsem">A carregar…</div>';
@@ -701,7 +702,8 @@ async function rfDesenha(edit){
   const M=[];for(const id of RF.mais){const x=await ur(id);if(x)M.push([id,x])}
   if(run!==ftRun||!box.isConnected){urls.forEach(x=>URL.revokeObjectURL(x));return}
   RF.urls.forEach(x=>URL.revokeObjectURL(x));RF.urls=urls;
-  box.innerHTML=(u?`<div class="ph"><a href="${u}" target="_blank"><img src="${u}" alt="Foto desta cópia"></a>${edit?'<button type="button" class="phx" data-act="rfTira" aria-label="Retirar a foto">✕</button>':''}</div>`:RF.id?'<div class="phsem">Foto noutro aparelho</div>':edit?'<button type="button" class="phadd" data-act="rfTroca">＋<span>Foto</span></button>':'<div class="phsem">Sem foto</div>')+(edit&&(u||RF.id)?'<button type="button" class="btn alt wide rftr" data-act="rfTroca">Trocar foto</button>':'');
+  box.innerHTML=(u?`<div class="ph"><a href="${u}" target="_blank"><img src="${u}" alt="Foto desta cópia"></a>${edit?'<button type="button" class="phx" data-act="rfTira" aria-label="Retirar a foto">✕</button>':''}</div>`:RF.id?'<div class="phsem">Foto noutro aparelho</div>':edit?'<button type="button" class="phadd" data-act="rfTroca">＋<span>Foto</span></button>':of&&imgUrl(getSet(of.setId),of.num,true)?`<button type="button" class="cimb tci" data-act="c3d" data-id="${esc(of.id)}" aria-label="Ver a carta em 3D"><img class="cimg" src="${esc(imgUrl(getSet(of.setId),of.num,true))}" alt="Imagem da carta ${esc(of.name)}"></button>`:'<div class="phsem">Sem foto</div>')+(edit&&(u||RF.id)?'<button type="button" class="btn alt wide rftr" data-act="rfTroca">Trocar foto</button>':'');
+  const oi=box.querySelector('.tci img');if(oi)oi.onerror=()=>{oi.parentNode.outerHTML='<div class="phsem">Sem foto</div>'};
   mb.innerHTML=M.length?`<p class="note">${M.length===1?'Esta cópia tem outra foto antiga.':'Esta cópia tem mais '+M.length+' fotos antigas.'}${edit?' Toca numa para a usares como imagem.':''}</p><div class="rfl">${M.map(([id,x])=>edit?`<div class="ph"><button type="button" class="rfu" data-act="rfUsa" data-id="${esc(id)}" aria-label="Usar esta foto"><img src="${x}" alt="Outra foto"></button><button type="button" class="phx" data-act="rfApaga" data-id="${esc(id)}" aria-label="Apagar esta foto">✕</button></div>`:`<div class="ph"><a href="${x}" target="_blank"><img src="${x}" alt="Outra foto"></a></div>`).join('')}</div>`:'';
 }
 /* a imagem atual sai: a guardada fica para apagar quando se guardar */
@@ -836,7 +838,7 @@ function cartaDe(id){
   return k?{id,setId,num,name:k.name,acqs:[]}:null;
 }
 function openCard(id){
-  const c=cartaDe(id);if(!c)return;fotosArruma(c);
+  const c=cartaDe(id);if(!c)return;TOPC='';fotosArruma(c);
   const s=getSet(c.setId),im=imgUrl(s,c.num,true);
   openSheet(`<div class="cpag"><div class="cfix"><button type="button" class="pfx pfe" data-act="closeSheet" aria-label="Fechar">✕</button><h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3><p class="note cera">${s?(s.catalog&&s.series?esc(s.series)+' · ':'')+esc(s.name):''}</p>
   ${im?`<button type="button" class="cimb" data-act="c3d" data-id="${esc(id)}" aria-label="Ver a carta em 3D"><img class="cimg" src="${esc(im)}" alt="Imagem da carta ${esc(c.name)}"></button>`:''}
@@ -847,13 +849,22 @@ function openCard(id){
 }
 /* registo de uma cópia: quem é a carta em cima (nunca se edita, vem do catálogo) e os campos da cópia por baixo.
    Abre bloqueado; a caneta desbloqueia os campos */
+/* aberta pelo Top: vai direta ao registo da cópia, sem passar pela página da carta nem mostrar as outras versões */
+let TOPC='';
+const topCopias=(c,s,f)=>c.acqs.filter(a=>finOf(a,c,s)===f);
+function openTop(id,f){const c=S.cards[id],l=c?topCopias(c,getSet(c.setId),f):[];if(!l.length)return openCard(id);TOPC=id;openCopia(id,l[0].id)}
+function topSetas(c,s,a,fin){
+  const l=topCopias(c,s,fin),i=l.indexOf(a);if(l.length<2)return'';
+  const b=(d,t,r)=>`<button type="button" class="tcb" data-act="openCopia" data-id="${esc(c.id)}" data-a="${esc((l[i+d]||a).id)}" aria-label="${t}" ${l[i+d]?'':'disabled'}><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="${r}"/></svg></button>`;
+  return`<div class="tcs">${b(-1,'Cópia anterior','m15 6-6 6 6 6')}<span>Cópia ${i+1} de ${l.length}</span>${b(1,'Cópia seguinte','m9 6 6 6-6 6')}</div>`;
+}
 function openCopia(id,aid,edit){
   const c=S.cards[id];if(!c)return;fotosArruma(c);const i=c.acqs.findIndex(a=>a.id===aid),a=c.acqs[i];if(!a)return openCard(id);
   const s=getSet(c.setId),k=s&&s.byNum&&s.byNum[c.num],fin=finOf(a,c,s),fl=variantsOf(s,k).slice();if(fin&&!fl.includes(fin))fl.unshift(fin);rfAbre(a);
-  const da=`data-id="${esc(id)}" data-a="${esc(aid)}"`;
-  openSheet(`<button type="button" class="pfx pfe" data-act="closeSheet" aria-label="Fechar">✕</button><div id="mkt" class="${edit?'':'cpl'}" ${da}>
-  ${edit?'':`<button type="button" class="pfx cpv" data-act="openCard" data-id="${esc(id)}" aria-label="Voltar à carta">${simb('voltar')}</button><button type="button" class="pfx cpe" data-act="editCopia" ${da} aria-label="Editar">${simb('caneta')}</button>`}
-  <h3 class="cnome">${i+1}.ª cópia · ${esc(fin)}</h3><p class="rcarta">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p><p class="note cera">${s?esc(s.name)+(s.catalog&&s.series?' · '+esc(s.series):''):''}</p>
+  const tp=TOPC===id,da=`data-id="${esc(id)}" data-a="${esc(aid)}"`;
+  openSheet(`<button type="button" class="pfx pfe" data-act="closeSheet" aria-label="Fechar">✕</button><div id="mkt" class="${edit?'':'cpl'}${tp?' ctp':''}" ${da}>
+  ${edit?'':`${tp?'':`<button type="button" class="pfx cpv" data-act="openCard" data-id="${esc(id)}" aria-label="Voltar à carta">${simb('voltar')}</button>`}<button type="button" class="pfx cpe" data-act="editCopia" ${da} aria-label="Editar">${simb('caneta')}</button>`}
+  ${tp?`<h3 class="cnome">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</h3>`:`<h3 class="cnome">${i+1}.ª cópia · ${esc(fin)}</h3><p class="rcarta">#${esc(c.num)} ${c.name?'· '+esc(c.name):''}</p>`}<p class="note cera">${s?esc(s.name)+(s.catalog&&s.series?' · '+esc(s.series):''):''}</p>${tp&&!edit?topSetas(c,s,a,fin):''}
   <form id="copform" class="${edit?'':'bloq'}" autocomplete="off">${camposCopia({fl,a,fin,edit})}
   ${edit?`<div class="btns cpb"><button type="button" class="simbt" data-act="delAcq" ${da} aria-label="Apagar cópia">${simb('lixo')}</button><button type="button" class="btn alt" data-act="openCopia" ${da}>Cancelar</button><button class="btn" type="submit" id="r-ok">Guardar</button></div>`:''}</form></div>`);
   fotoEscolher();
@@ -864,7 +875,7 @@ function openCopia(id,aid,edit){
     try{await rfGuarda(c,a)}catch(x){if($('#r-ok'))$('#r-ok').disabled=false;return toast('Não consegui guardar a foto. Nada foi alterado.')}
     Object.assign(a,v);persist();keepY(render);precosJa();if($('#copform'))openCopia(id,aid);toast('Registo guardado');
   };
-  mktRender(c);rfDesenha(edit);
+  mktRender(c);rfDesenha(edit,tp&&!edit?c:null);
 }
 function quickAdd(setId,num){
   const s=getSet(setId);if(!s)return;
@@ -947,6 +958,7 @@ const A={
   chip(t){const s=getSet(S.setId),num=t.dataset.num,id=s.id+'_'+num;if(S.cards[id]||cartaDe(id)){const l=setRows(s);psAbre(l.filter(r=>!r.extra).concat(l.filter(r=>r.extra)).map(r=>s.id+'_'+r.num));openCard(id);psPrepara()}else openAdd({setId:s.id,num})/* set pessoal: a carta ainda não tem nome */},
   quick(t){quickAdd(S.setId,t.dataset.num)},
   openCard(t){openCard(t.dataset.id)},
+  openTop(t){openTop(t.dataset.id,t.dataset.f)},
   filter(t){S.filter=t.dataset.f;keepY(render)},
   mktAll(){if(PR.run)return toast('Já estou a atualizar');atualizarPrecos(true)},
   info(t){infAbre(t)},
@@ -963,7 +975,7 @@ const A={
   cpMais(t){cpMuda(t.dataset.id,t.dataset.f,1)},
   cpMenos(t){cpMuda(t.dataset.id,t.dataset.f,-1)},
   editCopia(t){const y=$('#sheet .panel').scrollTop;openCopia(t.dataset.id,t.dataset.a,true);$('#sheet .panel').scrollTop=y},
-  delAcq(t){const c=S.cards[t.dataset.id],a=c&&c.acqs.find(a=>a.id===t.dataset.a);if(!a)return;confirmSheet('Apagar este registo?',a.fotos?'Remove esta cópia da coleção e apaga as fotos dela.':'Remove esta cópia da coleção.','Apagar',()=>{copiaApaga(c,a.id);persist();keepY(render);if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
+  delAcq(t){const c=S.cards[t.dataset.id],a=c&&c.acqs.find(a=>a.id===t.dataset.a);if(!a)return;confirmSheet('Apagar este registo?',a.fotos?'Remove esta cópia da coleção e apaga as fotos dela.':'Remove esta cópia da coleção.','Apagar',()=>{copiaApaga(c,a.id);persist();keepY(render);const f=finOf(a,c,getSet(c.setId));if(TOPC===c.id){if(S.cards[c.id]&&topCopias(c,getSet(c.setId),f).length)openTop(c.id,f);else{closeSheet();toast('Carta removida')}}else if(S.cards[c.id])openCard(c.id);else toast('Carta removida')})},
   copyMissing(){const s=getSet(S.setId);copy('Faltam-me ('+s.name+'): '+rowsFor(s).filter(r=>noTotal(s,r.num)).map(r=>{if(!s.catalog)return r.card?'':r.num;const sl=slotsOf(s,kOf(s,r.num)),m=r.card?versoes(r.card,s).miss:sl;return!m.length?'':r.num+(sl.length>1?' ('+m.join(', ')+')':'')}).filter(Boolean).join(', '),'Lista copiada')},
   copyDupes(){copy('Repetidas:\n'+dupRows().map(({s,cs})=>s.name+': '+cs.map(c=>'#'+c.num+(c.name?' '+c.name:'')+' ('+dupTxt(c,s)+')').join(', ')).join('\n'),'Lista copiada')},
   async exportJson(t){t.disabled=true;try{await exportarTudo()}catch(e){toast('Não consegui criar a cópia. Tenta de novo.')}t.disabled=false},

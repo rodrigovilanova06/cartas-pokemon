@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-30.1',d:'2026-12-30',
+   pt:['Top 16 em grelha','O Top 10 passou a Top 16, com a imagem, o lugar e o valor de cada carta, tudo num só ecrã. Toca numa carta para veres logo a informação dela. Se tiveres repetidas dessa versão, usa as setas para passar de uma cópia à outra.'],
+   en:['Top 16 in a grid','Top 10 is now Top 16, with the image, rank and value of each card on a single screen. Tap a card to go straight to its details. If you have duplicates of that version, use the arrows to move between copies.'],
+   es:['Top 16 en cuadrícula','El Top 10 ahora es Top 16, con la imagen, el puesto y el valor de cada carta en una sola pantalla. Toca una carta para ver directamente su información. Si tienes repetidas de esa versión, usa las flechas para pasar de una copia a otra.'],
+   fr:['Top 16 en grille','Le Top 10 devient Top 16, avec l\'image, le rang et la valeur de chaque carte sur un seul écran. Touche une carte pour voir directement ses informations. Si tu as des doubles de cette version, utilise les flèches pour passer d\'un exemplaire à l\'autre.']},
   {v:'2026-12-29.5',d:'2026-12-29',
    pt:['Sets & Cartas','A página Eras & Sets chama-se agora Sets & Cartas e está mais simples. As imagens deixaram de ter fundo branco, as eras mostram só o período e cada set tem a data e as cartas na mesma linha. A pesquisa funciona como antes.'],
    en:['Sets & Cards','The Eras & Sets page is now called Sets & Cards and looks simpler. Images no longer have a white background, eras show only their dates, and each set has its date and cards on one line. Search works as before.'],

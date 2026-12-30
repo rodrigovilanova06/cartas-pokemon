@@ -44,7 +44,7 @@ with P() as p:
     set_('miss');toca('29');dedo(300,Y,120,Y);k=qual();g.locator('[data-act=cpMais]').first.click();g.wait_for_timeout(100);assert qual()==k;dedo(80,Y,260,Y);assert qual()=='29';dedo(300,Y,120,Y);assert qual()==k
     # no registo de uma cópia não passa; ao voltar à carta, sim
     g.locator('.acbt').first.click();dedo(300,Y,120,Y);assert g.locator('#copform').count()==1;g.click('.cpv');dedo(80,Y,260,Y);assert qual()=='29'
-    # fora de um set (Top 10, histórico) o gesto não faz nada
+    # fora de um set (Top 16, histórico) o gesto não faz nada
     g.evaluate("closeSheet();S.view='history';render();openCard('sv3pt5_25')");g.wait_for_timeout(450);dedo(300,Y,120,Y);assert qual()=='25'
     assert not E,E
 print('ok passar de carta')
