@@ -2,6 +2,11 @@
 /* NOVIDADES DA APP: o sininho em Mais. REGRA DO DONO: cada versão publicada tem aqui uma entrada nova, em cima de todas, com o mesmo número de VERSAO.
    Título curto e uma a três frases simples sobre o que mudou para quem usa a app, nos quatro idiomas. O teste t29 falha se faltar. */
 const NOVIDADES=[
+  {v:'2026-12-30.2',d:'2026-12-30',
+   pt:['Top 16 mais limpo','O Top 16 mostra agora só as cartas. Para saberes quando os preços foram atualizados, vai a Mais, Definições.'],
+   en:['A cleaner Top 16','Top 16 now shows only the cards. To see when prices were last updated, go to More, Settings.'],
+   es:['Top 16 más limpio','El Top 16 ahora muestra solo las cartas. Para saber cuándo se actualizaron los precios, ve a Más, Ajustes.'],
+   fr:['Un Top 16 plus épuré','Le Top 16 montre maintenant seulement les cartes. Pour savoir quand les prix ont été mis à jour, va dans Plus, Réglages.']},
   {v:'2026-12-30.1',d:'2026-12-30',
    pt:['Top 16 em grelha','O Top 10 passou a Top 16, com a imagem, o lugar e o valor de cada carta, tudo num só ecrã. Toca numa carta para veres logo a informação dela. Se tiveres repetidas dessa versão, usa as setas para passar de uma cópia à outra.'],
    en:['Top 16 in a grid','Top 10 is now Top 16, with the image, rank and value of each card on a single screen. Tap a card to go straight to its details. If you have duplicates of that version, use the arrows to move between copies.'],

@@ -1,5 +1,5 @@
 'use strict';
-const VERSAO='2026-12-30.1';
+const VERSAO='2026-12-30.2';
 const METHODS=['Compra','Troca','Presente','Booster aberto','Pack especial','Evento / prémio','Outro'];
 const FIN_GEN=['Normal','Reverse Holo','Holo','1ª Edição','Outra'];
 const FIRST_ED=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4'];
@@ -298,7 +298,7 @@ function topCartas(){
 function topH(){
   const l=topCartas();
   if(!l.length)return`<div class="empty">${BALL}<h2>Ainda sem preços</h2><p>As tuas cartas mais valiosas aparecem aqui assim que houver preços.</p><p class="prline">${priceLine()}</p></div>`;
-  return`<div class="tg">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num],v=x.p<1000?eur(x.p):new Intl.NumberFormat(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x.p);return`<button type="button" class="tgc" data-act="openTop" data-id="${esc(x.c.id)}" data-f="${esc(x.f)}" aria-label="${i+1}. ${esc(x.c.name||'Sem nome')}, ${esc(x.f)}, ${v}">${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="tgp">${i+1}</span><span class="tgv">${v}</span></button>`}).join('')}</div><p class="note prline tgl">${priceLine()}</p>`;
+  return`<div class="tg">${l.map((x,i)=>{const k=x.s&&x.s.byNum&&x.s.byNum[x.c.num],v=x.p<1000?eur(x.p):new Intl.NumberFormat(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x.p);return`<button type="button" class="tgc" data-act="openTop" data-id="${esc(x.c.id)}" data-f="${esc(x.f)}" aria-label="${i+1}. ${esc(x.c.name||'Sem nome')}, ${esc(x.f)}, ${v}">${cardMini(x.s,x.c.num,true,k&&k.rarity)}<span class="tgp">${i+1}</span><span class="tgv">${v}</span></button>`}).join('')}</div>`;
 }
 function rHome(){
   const byDate=(a,b)=>{const k=s=>s.date||(s.createdAt?new Date(s.createdAt).toISOString().slice(0,10):'');return k(b).localeCompare(k(a))||a.name.localeCompare(b.name,'pt')};
